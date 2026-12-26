@@ -16,7 +16,7 @@ from models import AdBlock, JobVacancy
 EMAIL_RE = re.compile(r"\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b")
 PHONE_RE = re.compile(r"(?:\+91[\s-]?)?(?:0832[\s-]?\d{6,7}|\b[6-9]\d{4}[\s-]?\d{5}\b)")
 SALARY_RE = re.compile(
-    r"(?:rs\.?|inr|₹)\s*[\d,]+(?:\s*(?:-|to)\s*(?:rs\.?|inr|₹)?\s*[\d,]+)?(?:\s*(?:p\.?m\.?|per\s+month|per\s+annum|lpa|k))?"
+    r"(?:\b(?:rs\.?|inr)|₹)\s*\d[\d,]*(?:\s*(?:-|to)\s*(?:\b(?:rs\.?|inr)|₹)?\s*\d[\d,]*)?(?:\s*(?:p\.?m\.?|per\s+month|per\s+annum|lpa|k))?"
     r"|\b\d{2,3}k\s*(?:-|to)\s*\d{2,3}k\b",
     re.IGNORECASE,
 )
@@ -197,7 +197,8 @@ def extract_jobs_from_ad(
         salary_match = SALARY_RE.search(role_context) or (
             SALARY_RE.search(cleaned) if len(roles) == 1 else None
         )
-        salary = salary_match.group(0).strip() if salary_match else None
+        salary_candidate = salary_match.group(0).strip(" ,.") if salary_match else None
+        salary = salary_candidate if (salary_candidate and re.search(r"\d", salary_candidate)) else None
 
         exp_match = EXPERIENCE_RE.search(role_context) or (
             EXPERIENCE_RE.search(cleaned) if len(roles) == 1 else None

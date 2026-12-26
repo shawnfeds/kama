@@ -76,6 +76,21 @@ def test_multi_role_ad_splits_into_linked_vacancies():
     assert jobs[1].salary_available is False
 
 
+def test_salary_regex_does_not_match_years_comma():
+    ad = AdBlock(
+        ad_id="ad-2026-12-26-p10-09",
+        page_number=10,
+        source_url="https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-26/page/10",
+        section_heading="WANTED",
+        raw_text="Wanted Supervisor, 2 yrs, good communication skills. Ph: 9822012345",
+        ocr_confidence=0.85,
+    )
+    jobs = extract_jobs_from_ad(ad, "2026-12-26")
+    assert len(jobs) == 1
+    assert jobs[0].salary is None
+    assert jobs[0].salary_available is False
+
+
 def test_validators_and_feed_schema():
     assert is_valid_email("hr@kama.in")
     assert not is_valid_email("invalid-email")
