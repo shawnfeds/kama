@@ -7,7 +7,9 @@ import com.kama.app.data.model.GitHubReleaseInfo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
-import org.json.JSONObject
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
@@ -73,21 +75,24 @@ class KamaApiClient(
     }
 
     companion object {
+        private val releaseJson = Json { ignoreUnknownKeys = true }
+
         fun parseGitHubReleaseJson(raw: String): GitHubReleaseInfo {
-            val obj = JSONObject(raw)
-            val tagName = obj.optString("tag_name", "")
+            val obj = releaseJson.parseToJsonElement(raw).jsonObject
+            val tagName = obj["tag_name"]?.jsonPrimitive?.content ?: ""
             val versionName = tagName.removePrefix("v").trim()
-            val body = obj.optString("body", "")
-            val publishedAt = obj.optString("published_at", "")
-            val assets = obj.optJSONArray("assets")
+            val body = obj["body"]?.jsonPrimitive?.content ?: ""
+            val publishedAt = obj["published_at"]?.jsonPrimitive?.content ?: ""
+            val assets = obj["assets"]?.jsonArray
             var apkUrl: String? = null
             var apkName: String? = null
             if (assets != null) {
-                for (i in 0 until assets.length()) {
-                    val asset = assets.getJSONObject(i)
-                    val name = asset.optString("name", "")
+                for (element in assets) {
+                    val asset = element.jsonObject
+                    val name = asset["name"]?.jsonPrimitive?.content ?: ""
                     if (name.endsWith(".apk", ignoreCase = true)) {
-                        apkUrl = asset.optString("browser_download_url", "").takeIf { it.startsWith("https://") }
+                        apkUrl = asset["browser_download_url"]?.jsonPrimitive?.content
+                            ?.takeIf { it.startsWith("https://") }
                         apkName = name
                         break
                     }
