@@ -1,0 +1,2 @@
+-keep class com.kama.app.data.model.** { *; }
+-keepattributes *Annotation*

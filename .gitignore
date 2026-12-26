@@ -1,0 +1,22 @@
+# Python
+scraper/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Android / Gradle
+android/.gradle/
+android/local.properties
+android/app/build/
+android/build/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+_site/

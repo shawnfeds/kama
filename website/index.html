@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>kāma — Goa's daily job listings</title>
+  <meta name="description" content="kāma extracts daily job advertisements from O Heraldo ePaper (Goa) into a clean, searchable listing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">k</span>
+        <div>
+          <h1 class="brand-name">kāma</h1>
+          <p class="brand-tagline">Goa's daily job listings</p>
+        </div>
+      </div>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#listings">Jobs</a>
+        <a href="#saved" id="savedNavLink">Saved (<span id="savedCount">0</span>)</a>
+        <a href="#download">Android App</a>
+        <a href="https://github.com/shawnfeds/kama#readme" target="_blank" rel="noopener noreferrer">Docs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="availabilityBanner" class="banner hidden" role="status" aria-live="polite"></section>
+
+    <section id="listings" class="controls-panel" aria-label="Search and filter jobs">
+      <div class="search-row">
+        <label for="searchInput" class="sr-only">Search jobs</label>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search title, company, location, qualification..."
+          autocomplete="off"
+        />
+        <select id="editionSelect" aria-label="Select newspaper edition date">
+          <option value="latest">Latest edition</option>
+        </select>
+        <select id="sortSelect" aria-label="Sort job listings">
+          <option value="latest">Latest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="relevance">Most relevant</option>
+        </select>
+      </div>
+
+      <div class="filter-row">
+        <select id="locationFilter" aria-label="Filter by location">
+          <option value="">All Goa locations</option>
+        </select>
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="">All categories</option>
+        </select>
+        <label class="chip-toggle">
+          <input type="checkbox" id="fresherFilter" />
+          <span>Fresher friendly</span>
+        </label>
+        <label class="chip-toggle">
+          <input type="checkbox" id="salaryFilter" />
+          <span>Salary listed</span>
+        </label>
+        <label class="chip-toggle">
+          <input type="checkbox" id="walkInFilter" />
+          <span>Walk-in</span>
+        </label>
+        <button type="button" id="resetFiltersBtn" class="btn-secondary">Reset</button>
+      </div>
+
+      <div class="meta-bar">
+        <span id="resultsSummary">Loading listings...</span>
+        <span id="editionMeta"></span>
+      </div>
+    </section>
+
+    <section id="jobGrid" class="job-grid" aria-live="polite"></section>
+
+    <section id="saved" class="saved-section hidden">
+      <div class="section-header">
+        <h2>Saved Jobs</h2>
+        <button type="button" id="backToAllBtn" class="btn-secondary">Back to all jobs</button>
+      </div>
+      <div id="savedGrid" class="job-grid"></div>
+    </section>
+
+    <section id="download" class="download-card">
+      <div>
+        <h2>Get the kāma Android App</h2>
+        <p>
+          Browse daily O Heraldo job listings offline, save bookmarks locally, and check for updates directly from GitHub Releases.
+          No account, no ads, no tracking.
+        </p>
+        <p class="apk-meta">Latest release asset: <code>kama-v1.0.0.apk</code> • Package: <code>com.kama.app</code></p>
+      </div>
+      <div class="download-actions">
+        <a
+          class="btn-primary"
+          href="https://github.com/shawnfeds/kama/releases/latest"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Download APK (GitHub Releases)
+        </a>
+        <a
+          class="btn-secondary"
+          href="https://github.com/shawnfeds/kama/blob/main/USER_GUIDE.md"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          User Guide
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>kāma</strong> — Goa's daily job listings from O Heraldo ePaper.</p>
+      <p>
+        <a href="https://github.com/shawnfeds/kama" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+        <a href="https://github.com/shawnfeds/kama/blob/main/DATA_SCHEMA.md" target="_blank" rel="noopener noreferrer">Data Schema</a> ·
+        <a href="https://github.com/shawnfeds/kama/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Architecture</a>
+      </p>
+    </div>
+  </footer>
+
+  <dialog id="jobModal" class="job-modal" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle"></h2>
+          <p id="modalCompany" class="modal-company"></p>
+        </div>
+        <button type="button" id="closeModalBtn" class="icon-btn" aria-label="Close details">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalActions" class="modal-actions"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
