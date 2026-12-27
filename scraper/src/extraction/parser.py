@@ -170,15 +170,24 @@ def classify_category(text: str) -> str:
 
 
 def extract_company(lines: List[str]) -> Optional[str]:
-    """Extract employer name if explicitly present via corporate suffixes or header lines."""
+    """Extract employer name if explicitly present via corporate suffixes, skipping landmarks/news."""
     corp_re = re.compile(
-        r"([A-Z][A-Za-z0-9 &.,'-]{2,55}\b(?:Pvt\.?\s*Ltd\.?|Private\s+Limited|Ltd\.?|LLP|Resort|Resorts|Hotel|Hotels|Hospital|School|College|Enterprises|Industries|Associates|Group|Clinic|Systems|Solutions))",
+        r"([A-Z][A-Za-z0-9 &.,'-]{2,55}\b(?:Pvt\.?\s*Ltd\.?|Private\s+Limited|Ltd\.?|LLP|Resorts|Resort|Hotels|Hotel|Hospital|School|College|Enterprises|Industries|Associates|Group|Clinic|Systems|Solutions))",
+    )
+    non_employer_context_re = re.compile(
+        r"\b(?:near|opp\.?|opposite|behind|beside|next\s+to|complaint|lodged\s+by|stolen|police|accused|festival)\b",
+        re.IGNORECASE,
     )
     for line in lines:
+        if non_employer_context_re.search(line):
+            continue
         match = corp_re.search(line)
         if match:
             val = match.group(1).strip(" ,-:")
-            return val
+            # Strip leading prepositions such as "For " or "At "
+            val = re.sub(r"^(?:for|at|in|by)\s+(?:a\s+|an\s+|the\s+)?", "", val, flags=re.IGNORECASE).strip(" ,-:")
+            if len(val) >= 3:
+                return val
     return None
 
 

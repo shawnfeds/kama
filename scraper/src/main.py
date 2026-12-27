@@ -73,6 +73,14 @@ def process_page_image(
         )
 
         if clf.review_status == "excluded":
+            logger.info(
+                "Candidate p%02d-%s -> REJECTED (%s, conf=%.2f, neg=%s)",
+                page_number,
+                region.layout_type,
+                clf.ad_category,
+                clf.confidence,
+                "; ".join(clf.negative_evidence),
+            )
             if metrics is not None:
                 metrics.ads_excluded_non_job += 1
             continue
@@ -116,6 +124,15 @@ def process_page_image(
         )
 
         if review_status == "review_required" or not clf.is_job:
+            logger.info(
+                "Candidate %s -> REVIEW_REQUIRED (%s, det=%.2f, clf=%.2f, pos=%s, neg=%s)",
+                ad_id,
+                clf.ad_category,
+                region.detection_confidence,
+                clf.confidence,
+                "; ".join(clf.positive_evidence) or "none",
+                "; ".join(clf.negative_evidence) or "none",
+            )
             # Keep for review/verification without publishing to confirmed vacancies
             if metrics is not None:
                 metrics.ads_marked_review += 1
@@ -126,6 +143,16 @@ def process_page_image(
         jobs = extract_jobs_from_ad(ad, publication_date, cfg.low_confidence_threshold)
         if jobs:
             ad.extraction_confidence = sum(j.extraction_confidence for j in jobs) / len(jobs)
+            logger.info(
+                "Candidate %s -> CONFIRMED (%s, jobs=%d, det=%.2f, clf=%.2f, ext=%.2f, pos=%s)",
+                ad_id,
+                clf.ad_category,
+                len(jobs),
+                region.detection_confidence,
+                clf.confidence,
+                ad.extraction_confidence,
+                "; ".join(clf.positive_evidence),
+            )
             if metrics is not None:
                 metrics.ads_classified_job += 1
             ads.append(ad)

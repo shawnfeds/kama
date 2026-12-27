@@ -96,6 +96,28 @@ def _semantic_equal(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
 
 def publish_feed(feed: Dict[str, Any], data_dir: Path) -> bool:
     """Validate and atomically publish edition JSON, latest.json, and index.json."""
+    # Publishing safety gate: only publish jobs whose source advertisement is confirmed
+    ads_status = {
+        ad.get("adId"): ad.get("reviewStatus", "confirmed")
+        for ad in feed.get("advertisements", [])
+        if isinstance(ad, dict) and ad.get("adId")
+    }
+    if ads_status:
+        filtered_jobs = [
+            job for job in feed.get("jobs", [])
+            if ads_status.get(job.get("adId"), job.get("reviewStatus", "confirmed")) == "confirmed"
+            and job.get("reviewStatus", "confirmed") == "confirmed"
+        ]
+        if len(filtered_jobs) != len(feed.get("jobs", [])):
+            logger.warning(
+                "Publishing safety gate filtered %d non-confirmed job(s).",
+                len(feed.get("jobs", [])) - len(filtered_jobs),
+            )
+            feed["jobs"] = filtered_jobs
+            if isinstance(feed.get("metrics"), dict):
+                feed["metrics"]["vacanciesExtracted"] = len(filtered_jobs)
+                feed["metrics"]["adsClassifiedJob"] = len({j.get("adId") for j in filtered_jobs})
+
     is_valid, errors = validate_feed(feed, data_dir=data_dir)
     if not is_valid:
         raise ValueError("Refusing to publish invalid feed: " + "; ".join(errors))
