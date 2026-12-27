@@ -12,6 +12,7 @@ from config import (
     NEWSPAPER_SOURCE,
 )
 from models import AdBlock, JobVacancy
+from validation.validator import is_valid_email, is_valid_phone
 
 EMAIL_RE = re.compile(r"\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b")
 PHONE_RE = re.compile(r"(?:\+91[\s-]?)?(?:0832[\s-]?\d{6,7}|\b[6-9]\d{4}[\s-]?\d{5}\b)")
@@ -40,9 +41,28 @@ MULTI_ROLE_LINE_RE = re.compile(
     r"^\s*(?:(?:\d+[.)]|[-•*])\s+)([A-Z][A-Za-z0-9 &/()\-]{2,60})$"
 )
 WANTED_PREFIX_RE = re.compile(
-    r"^(?:wanted|required|hiring|urgent(?:ly)?\s+(?:required|wanted|hiring)|opening\s+for|vacancy\s+for)\s*[:\-]?\s*",
+    r"^(?:we(?:'re|\s+re|\s+are)?\s+hiring|wanted|required|hiring|looking\s+for|"
+    r"urgent(?:ly)?\s+(?:required|wanted|hiring|needed|requirement(?:\s+(?:for|of))?)|"
+    r"opening(?:s)?\s+(?:for|of)|vacanc(?:y|ies)\s+(?:for|of)|applications?\s+(?:are\s+)?invited\s+for)\s*[:\-–—]?\s*",
     re.IGNORECASE,
 )
+DEMOGRAPHIC_PREFIX_RE = re.compile(
+    r"^(?:young\s+(?:male|female|lady|ladies|boys?|girls?)|(?:male|female|m/f|lady)\s*(?:candidate|staff)?|"
+    r"smart\s*(?:&|and)?\s*(?:dynamic|energetic)?|freshers?)\b[\s,:\-–]*",
+    re.IGNORECASE,
+)
+CORP_SUFFIX_RE = re.compile(
+    r"\b(?:pvt\.?\s*ltd\.?|private\s+limited|ltd\.?|llp|resorts?|hotels?|hospital|school|college|enterprises|industries|associates|clinic|systems|solutions)\b",
+    re.IGNORECASE,
+)
+GENERIC_PHRASE_TITLES = {
+    "wanted", "vacancies", "appointments", "job vacancies", "recruitment", "hiring",
+    "situations vacant", "vehicles available", "general vacancy", "urgent requirement",
+    "urgent requirement for", "urgently required", "urgently requirement for",
+    "young female", "young male", "male", "female", "freshers", "walk-in interview",
+    "walk in interview", "contact", "apply now", "immediate joining",
+}
+GOA_LOCATION_SET = {loc.lower() for loc in GOA_LOCATIONS}
 
 
 # Conservative whole-word OCR corrections for domain terms only.
@@ -127,13 +147,18 @@ def clean_ocr_text(raw_text: str) -> str:
 
 
 def extract_emails(text: str) -> List[str]:
-    found = [m.group(0).lower() for m in EMAIL_RE.finditer(text)]
+    found = [m.group(0).lower() for m in EMAIL_RE.finditer(text) if is_valid_email(m.group(0))]
     return list(dict.fromkeys(found))
 
 
 def extract_phones(text: str) -> List[str]:
     phones: List[str] = []
+    # Mask out 10-digit O Heraldo booking IDs (2026xxxxxx) and long digit runs (>10 digits without +91)
     for m in PHONE_RE.finditer(text):
+        start, end = m.span()
+        # Reject if immediately adjacent to extra digits (e.g., 11-digit OCR typo 98222907338)
+        if (start > 0 and text[start - 1].isdigit()) or (end < len(text) and text[end].isdigit()):
+            continue
         cleaned = re.sub(r"[\s-]+", "", m.group(0))
         if cleaned.startswith("0832"):
             normalized = cleaned
@@ -143,9 +168,34 @@ def extract_phones(text: str) -> List[str]:
             normalized = f"+91{cleaned}"
         else:
             normalized = cleaned
-        if normalized not in phones:
+        if is_valid_phone(normalized) and normalized not in phones:
             phones.append(normalized)
     return phones
+
+
+def validate_contacts(text: str, phones: List[str], emails: List[str]) -> dict:
+    """Validate extracted contacts and distinguish missing vs invalid contact info."""
+    valid_phones = [p for p in phones if is_valid_phone(p)]
+    valid_emails = [e for e in emails if is_valid_email(e)]
+    # Detect raw digit sequences that look like attempted phone numbers but failed validation
+    invalid_phone_candidates: List[str] = []
+    for m in re.finditer(r"(?<!\d)(?:\+?\d[\d\s\-]{6,15}\d)(?!\d)", text):
+        digits = re.sub(r"\D", "", m.group(0))
+        if re.match(r"^20\d{8}$", digits) or re.match(r"^403\d{3}$", digits):
+            continue
+        if 8 <= len(digits) <= 13 and not is_valid_phone(digits):
+            invalid_phone_candidates.append(m.group(0).strip())
+    has_valid = bool(valid_phones or valid_emails)
+    exclusion_reason = None
+    if not has_valid:
+        exclusion_reason = "invalid_contact_information" if invalid_phone_candidates else "missing_contact_information"
+    return {
+        "validPhones": valid_phones,
+        "validEmails": valid_emails,
+        "invalidPhoneCandidates": invalid_phone_candidates,
+        "hasValidContact": has_valid,
+        "contactExclusionReason": exclusion_reason,
+    }
 
 
 def extract_location(text: str) -> Optional[str]:
@@ -184,9 +234,11 @@ def extract_company(lines: List[str]) -> Optional[str]:
         match = corp_re.search(line)
         if match:
             val = match.group(1).strip(" ,-:")
-            # Strip leading prepositions such as "For " or "At "
-            val = re.sub(r"^(?:for|at|in|by)\s+(?:a\s+|an\s+|the\s+)?", "", val, flags=re.IGNORECASE).strip(" ,-:")
-            if len(val) >= 3:
+            # If the match accidentally swept up leading role/ad-prefix text before "in/at/for", trim to the employer
+            split_prep = re.split(r"\b(?:to\s+work\s+in|work\s+in|for|at|in|by|with)\s+(?:a\s+|an\s+|the\s+)?", val, flags=re.IGNORECASE)
+            if len(split_prep) > 1 and len(split_prep[-1].strip()) >= 3:
+                val = split_prep[-1].strip(" ,-:")
+            if len(val) >= 3 and not WANTED_PREFIX_RE.match(val):
                 return val
     return None
 
@@ -229,29 +281,109 @@ def _split_multi_roles(cleaned_text: str) -> List[Tuple[str, str]]:
     return [(title, cleaned_text)]
 
 
+def is_reliable_title(title: str) -> bool:
+    """Return True if title is a specific, plausible job role rather than a fallback, location, or generic phrase."""
+    cleaned = title.strip(" .,-:|")
+    if len(cleaned) < 3 or len(cleaned) > 75:
+        return False
+    lowered = cleaned.lower()
+    if lowered in GENERIC_PHRASE_TITLES or lowered in GOA_LOCATION_SET:
+        return False
+    if any(lowered == f"{loc}, goa" for loc in GOA_LOCATION_SET):
+        return False
+    if EMAIL_RE.search(cleaned) or PHONE_RE.search(cleaned):
+        return False
+    alpha = sum(1 for ch in cleaned if ch.isalpha())
+    digit = sum(1 for ch in cleaned if ch.isdigit())
+    if alpha < 3 or digit > alpha:
+        return False
+    # Reject pure corporate names unless they also contain a clear role word
+    if CORP_SUFFIX_RE.search(cleaned) and not re.search(
+        r"\b(?:staff|manager|assistant|operator|driver|waiter|chef|cook|nurse|engineer|executive|clerk|accountant|receptionist|supervisor|technician|sales|helper|guard|teacher|pharmacist|candidate|intern|trainee)\b",
+        lowered,
+    ):
+        return False
+    return True
+
+
+def _is_non_title_line(text: str) -> bool:
+    upper = text.strip().upper()
+    if upper in {"WANTED", "VACANCIES", "APPOINTMENTS", "JOB VACANCIES", "RECRUITMENT", "HIRING", "SITUATIONS VACANT", "VEHICLES AVAILABLE"}:
+        return True
+    if any(tok in upper for tok in ("SITUAT", "VACAN", "ACARI", "WACAN", "VEHICLES AVAIL")) and len(upper.split()) <= 3:
+        return True
+    if text.strip().lower() in GOA_LOCATION_SET:
+        return True
+    return False
+
+
+def _clean_title_candidate(raw: str) -> str:
+    candidate = raw.strip(" :-•*|,.")
+    for _ in range(3):
+        candidate = WANTED_PREFIX_RE.sub("", candidate).strip(" :-•*|,.")
+        candidate = DEMOGRAPHIC_PREFIX_RE.sub("", candidate).strip(" :-•*|,.")
+    # Cut trailing clauses that describe employer, location, salary, or contact
+    candidate = re.split(
+        r"\s+(?:to\s+work\s+(?:in|at)|(?:for|near|around)\s+(?:a\s+|an\s+|the\s+)?[A-Z0-9]|for\s+(?:a|an|the)\s+|(?:in|at)\s+[A-Z]|with\s+\d)\b",
+        candidate,
+        maxsplit=1,
+    )[0].strip(" .,-|:")
+    candidate = re.split(
+        r"\s+(?:near|around|for\s+a|for\s+an|for\s+the)\s+",
+        candidate,
+        maxsplit=1,
+        flags=re.IGNORECASE,
+    )[0].strip(" .,-|:")
+    candidate = re.split(
+        r"\b(?:email|e-mail|ph|phone|call|contact|mob|whatsapp|salary|minimum|min\.?|qualification|freshers|day\s+job|food\s+and)\b",
+        candidate,
+        maxsplit=1,
+        flags=re.IGNORECASE,
+    )[0].strip(" .,-|:")
+    # Normalize "a Receptionist tor" -> "Receptionist"
+    candidate = re.sub(r"^(?:a|an)\s+", "", candidate, flags=re.IGNORECASE)
+    candidate = re.sub(r"\s+(?:tor|to|for)$", "", candidate, flags=re.IGNORECASE).strip(" .,-|:")
+    # If separated by " - " (e.g. "dishwasher/ kitchen helper - waiter"), replace " - " with " / " for short role lists
+    if " - " in candidate and len(candidate) <= 60:
+        parts = [p.strip() for p in candidate.split(" - ") if p.strip()]
+        if all(len(p.split()) <= 4 for p in parts):
+            candidate = " / ".join(parts)
+    return candidate
+
+
 def _infer_single_title(lines: List[str]) -> str:
-    for line in lines[:4]:
-        stripped = WANTED_PREFIX_RE.sub("", line).strip(" :-•*")
-        if not stripped:
-            continue
-        upper = stripped.upper()
-        if upper in {"WANTED", "VACANCIES", "APPOINTMENTS", "JOB VACANCIES", "RECRUITMENT", "HIRING", "SITUATIONS VACANT", "VEHICLES AVAILABLE"}:
-            continue
-        if any(tok in upper for tok in ("SITUAT", "VACAN", "ACARI", "WACAN", "VEHICLES AVAIL")) and len(upper.split()) <= 3:
-            continue
-        # Strip trailing contact clauses before checking if the line is purely contact info
-        no_contact = re.split(r"\b(?:email|e-mail|ph|phone|call|contact|mob)\s*[:\-]?", stripped, flags=re.IGNORECASE)[0].strip(" .,-|")
-        candidate = no_contact if no_contact else stripped
-        if EMAIL_RE.search(candidate) or PHONE_RE.search(candidate):
-            continue
-        alpha_count = sum(1 for ch in candidate if ch.isalpha())
-        digit_count = sum(1 for ch in candidate if ch.isdigit())
-        if alpha_count < 3 or digit_count > alpha_count:
-            continue
-        # Take first clause if separated by dash/pipe
-        head = re.split(r"\s+[|\-–]\s+", candidate)[0].strip()
-        if 2 <= len(head) <= 70 and sum(1 for ch in head if ch.isalpha()) >= 3:
-            return head
+    # Filter out pure section headers and booking IDs at the top
+    meaningful = [
+        ln.strip() for ln in lines[:6]
+        if ln.strip() and not _is_non_title_line(ln) and not re.match(r"^20\d{8}\b", ln.strip())
+    ]
+    if not meaningful:
+        return "General Vacancy"
+
+    # 1. Handle "<Employer> is hiring / needs / requires <Role>"
+    joined_top = " ".join(meaningful[:3])
+    hiring_clause = re.search(
+        r"\b(?:is\s+hiring|are\s+hiring|hiring|needs|requires|looking\s+for)\s+([^\n.;]{3,75})",
+        joined_top,
+        re.IGNORECASE,
+    )
+    if hiring_clause:
+        cand = _clean_title_candidate(hiring_clause.group(1))
+        if is_reliable_title(cand):
+            return cand
+
+    # 2. Try 2-line joined header first so wrapped titles ("Pharmacy\nSales Staff", "Young Female\nFront Office Assistant") stay intact
+    if len(meaningful) >= 2:
+        two_line = _clean_title_candidate(f"{meaningful[0]} {meaningful[1]}")
+        if is_reliable_title(two_line):
+            return two_line
+
+    # 3. Fallback line-by-line
+    for line in meaningful[:4]:
+        cand = _clean_title_candidate(line)
+        if is_reliable_title(cand):
+            return cand
+
     return "General Vacancy"
 
 

@@ -11,7 +11,8 @@ from config import AMBIGUOUS_SECTION_HEADINGS, CATEGORY_KEYWORDS, MIN_CLASSIFICA
 PROPERTY_PATTERNS: Tuple[str, ...] = (
     r"\b[1-5]\s*bhk\b",
     r"\b(?:flat|flats|apartments?)\s+(?:for\s+(?:rent|sale)|wanted|available|in|around)\b",
-    r"\bwanted\s+(?:a\s+)?(?:[1-5]\s*bhk\s+)?(?:flat|flats|apartments?|house|bungalow|villa|plot|plots|shop|shops|office\s+space|land)\b",
+    r"\bwanted\s+(?:a\s+)?(?:[1-5]\s*bhk\s+)?(?:flat|flats|apartments?|house|bungalow|villa|plot|plots|shop|shops|office\s+space|land|premises|showroom|godown|warehouse|commercial\s+space)\b",
+    r"\b(?:wanted|required|looking\s+for)\s+(?:on|for)\s+(?:rent|lease|outright\s+purchase|sale)\b",
     r"\b(?:[fr]or\s+rent|[fr]or\s+sale|on\s+rent|to\s+let|on\s+lease|outright\s+purchase|pg\s+accommodation|paying\s+guest)\b",
     r"\b(?:sq\.?\s*m(?:t|trs?)?|sq\.?\s*ft|square\s+feet|square\s+metres|square\s+meter)\b",
     r"\b(?:real\s+estate|realtors|prime\s+properties|godowns?)\b",
@@ -43,7 +44,8 @@ BUSINESS_PATTERNS: Tuple[str, ...] = (
     r"\b(?:franchise|dealership|distributorship|super\s+stockist|working\s+capital|project\s+loan)\b",
     r"\b(?:e-?tender|tender\s+notice|public\s+notice|auction\s+notice|loss\s+of\s+document)\b",
     r"\b(?:change\s+of\s+name|partnership\s+deed|inviting\s+bids|sealed\s+tenders)\b",
-    r"\b(?:car\s+for\s+sale|bike\s+for\s+sale|second\s+hand|used\s+cars?|single\s+owner|km\s+run|kms?\s+driven)\b",
+    r"\b(?:car\s+for\s+sale|bike\s+for\s+sale|scooter\s+for\s+sale|vehicle\s+for\s+sale|second\s+hand|used\s+cars?|single\s+owner|first\s+owner|km\s+run|kms?\s+driven|showroom\s+condition|mint\s+condition)\b",
+    r"\b(?:model\s+20\d{2}|20\d{2}\s+model)\b.*\b(?:km|owner|insurance|petrol|diesel|cng|automatic|manual)\b",
     r"\b(?:sale\s+of\s+sofa|recliners|wardrobes|dining\s+tables?|teakwood)\b",
     r"\b(?:readers\s+are\s+recommended|herald\s+group\s+does\s+not\s+vouch)\b",
 )
@@ -241,12 +243,12 @@ def classify_advertisement(
             negative_evidence=negative_ev,
         )
 
-    if biz_hits and not (intent_hits and role_hits):
-        negative_ev.append(f"Business/tender indicators matched ({len(biz_hits)})")
+    if (biz_hits or (section_heading and "VEHICLES AVAILABLE" in section_heading.upper())) and not (intent_hits and role_hits):
+        negative_ev.append(f"Business/tender/vehicle-sale indicators matched ({len(biz_hits)})")
         return ClassificationResult(
             ad_category="business_advertisement",
             is_job=False,
-            confidence=min(0.92, 0.68 + 0.10 * len(biz_hits)),
+            confidence=min(0.92, 0.68 + 0.10 * max(1, len(biz_hits))),
             review_status="excluded",
             reasons=negative_ev,
             negative_evidence=negative_ev,

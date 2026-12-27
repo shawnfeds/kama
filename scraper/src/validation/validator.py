@@ -12,15 +12,36 @@ from typing import Any, Dict, List, Optional, Tuple
 
 EMAIL_VALID_RE = re.compile(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$")
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+BOOKING_ID_RE = re.compile(r"^20\d{8}$")
+PIN_CODE_RE = re.compile(r"^403\d{3}$")
+INDIAN_MOBILE_RE = re.compile(r"^(?:\+?91)?[6-9]\d{9}$")
+GOA_LANDLINE_RE = re.compile(r"^(?:0832|\+?91832)\d{6,7}$")
+GENERIC_LANDLINE_RE = re.compile(r"^0\d{9,10}$")
 
 
 def is_valid_email(email: str) -> bool:
-    return bool(EMAIL_VALID_RE.match(email.strip()))
+    cleaned = email.strip()
+    if not cleaned or ".." in cleaned:
+        return False
+    return bool(EMAIL_VALID_RE.match(cleaned))
 
 
 def is_valid_phone(phone: str) -> bool:
-    digits = re.sub(r"\D", "", phone)
-    return 7 <= len(digits) <= 15
+    raw = phone.strip()
+    if not raw:
+        return False
+    digits = re.sub(r"\D", "", raw)
+    if not digits or len(set(digits)) == 1:
+        return False
+    # Reject O Heraldo 10-digit booking IDs (e.g. 2026036977) and Goa PIN codes (403xxx)
+    if BOOKING_ID_RE.match(digits) or PIN_CODE_RE.match(digits):
+        return False
+    normalized = f"+{digits}" if raw.startswith("+") else digits
+    return bool(
+        INDIAN_MOBILE_RE.match(normalized)
+        or GOA_LANDLINE_RE.match(normalized)
+        or GENERIC_LANDLINE_RE.match(digits)
+    )
 
 
 def is_valid_iso_date(date_str: str) -> bool:
@@ -42,7 +63,11 @@ def is_valid_title(title: str) -> bool:
     return 2 <= len(cleaned) <= 100 and any(ch.isalpha() for ch in cleaned)
 
 
-def validate_feed(feed: Dict[str, Any], data_dir: Optional[Path] = None) -> Tuple[bool, List[str]]:
+def validate_feed(
+    feed: Dict[str, Any],
+    data_dir: Optional[Path] = None,
+    require_contact: bool = False,
+) -> Tuple[bool, List[str]]:
     """Validate an entire edition feed dictionary against the kāma v1.0.0 schema."""
     errors: List[str] = []
 
@@ -110,6 +135,11 @@ def validate_feed(feed: Dict[str, Any], data_dir: Optional[Path] = None) -> Tupl
             for phone in job.get("contactPhone", []):
                 if not is_valid_phone(phone):
                     errors.append(f"{prefix}.contactPhone contains invalid phone: {phone!r}")
+            if require_contact:
+                valid_phones = [p for p in job.get("contactPhone", []) if isinstance(p, str) and is_valid_phone(p)]
+                valid_emails = [e for e in job.get("contactEmail", []) if isinstance(e, str) and is_valid_email(e)]
+                if not valid_phones and not valid_emails:
+                    errors.append(f"{prefix} must contain at least one valid contactPhone or contactEmail.")
             if job.get("salary") and not is_valid_salary(job["salary"]):
                 errors.append(f"{prefix}.salary is invalid: {job.get('salary')!r}")
 

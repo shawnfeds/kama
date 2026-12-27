@@ -9,8 +9,9 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from config import EDITION_REGION, NEWSPAPER_SOURCE, PipelineConfig, SCHEMA_VERSION
+from extraction.parser import is_reliable_title
 from models import AdBlock, EditionInfo, JobVacancy, PipelineMetrics
-from validation.validator import validate_feed
+from validation.validator import is_valid_email, is_valid_phone, validate_feed
 
 logger = logging.getLogger(__name__)
 
@@ -97,35 +98,64 @@ def _semantic_equal(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
 def publish_feed(feed: Dict[str, Any], data_dir: Path) -> bool:
     """Validate and atomically publish edition JSON, latest.json, and index.json."""
     # Fail-closed publishing safety gate:
-    # Every published job must reference an existing advertisement in the same feed
-    # whose explicit reviewStatus is "confirmed", and the job's own reviewStatus must be "confirmed".
-    ads_status: Dict[str, str] = {}
+    # Every published job must reference an existing non-duplicate, non-ambiguous advertisement
+    # in the same feed whose explicit reviewStatus is "confirmed", have a confirmed job status,
+    # a reliable role title, and at least one valid phone or email contact.
+    ads_meta: Dict[str, Dict[str, Any]] = {}
     for ad in feed.get("advertisements", []):
         if isinstance(ad, dict):
             ad_id = ad.get("adId")
             status = ad.get("reviewStatus")
             if isinstance(ad_id, str) and ad_id.strip():
-                ads_status[ad_id] = status if isinstance(status, str) and status.strip() else "unknown"
+                ads_meta[ad_id] = {
+                    "status": status if isinstance(status, str) and status.strip() else "unknown",
+                    "is_duplicate": bool(ad.get("isDuplicate", False)),
+                    "ambiguous_overlap": bool(ad.get("ambiguousOverlap", False)),
+                    "multi_ad_ambiguous": bool(ad.get("multiAdAmbiguous", False)),
+                }
 
     original_jobs = feed.get("jobs", [])
     if isinstance(original_jobs, list):
         filtered_jobs = []
+        seen_signatures: set[tuple[str, tuple[str, ...], tuple[str, ...]]] = set()
         for job in original_jobs:
             if not isinstance(job, dict):
                 continue
             job_ad_id = job.get("adId")
             job_status = job.get("reviewStatus")
+            ad_info = ads_meta.get(job_ad_id) if isinstance(job_ad_id, str) else None
+            if not ad_info:
+                continue
             if (
-                isinstance(job_ad_id, str)
-                and job_ad_id in ads_status
-                and ads_status[job_ad_id] == "confirmed"
-                and job_status == "confirmed"
+                ad_info["status"] != "confirmed"
+                or ad_info["is_duplicate"]
+                or ad_info["ambiguous_overlap"]
+                or ad_info["multi_ad_ambiguous"]
             ):
-                filtered_jobs.append(job)
+                continue
+            if job_status != "confirmed" or job.get("isDuplicate", False):
+                continue
+
+            title = str(job.get("title") or "").strip()
+            if not is_reliable_title(title):
+                continue
+
+            valid_phones = [p for p in job.get("contactPhone", []) if isinstance(p, str) and is_valid_phone(p)]
+            valid_emails = [e for e in job.get("contactEmail", []) if isinstance(e, str) and is_valid_email(e)]
+            if not valid_phones and not valid_emails:
+                continue
+
+            sig = (title.lower(), tuple(sorted(valid_phones)), tuple(sorted(e.lower() for e in valid_emails)))
+            if sig in seen_signatures:
+                continue
+            seen_signatures.add(sig)
+            job["contactPhone"] = valid_phones
+            job["contactEmail"] = valid_emails
+            filtered_jobs.append(job)
 
         if len(filtered_jobs) != len(original_jobs):
             logger.warning(
-                "Publishing safety gate rejected %d unverified/non-confirmed job(s).",
+                "Publishing safety gate rejected %d unverified/ineligible job(s).",
                 len(original_jobs) - len(filtered_jobs),
             )
             feed["jobs"] = filtered_jobs
@@ -133,7 +163,7 @@ def publish_feed(feed: Dict[str, Any], data_dir: Path) -> bool:
                 feed["metrics"]["vacanciesExtracted"] = len(filtered_jobs)
                 feed["metrics"]["adsClassifiedJob"] = len({j.get("adId") for j in filtered_jobs})
 
-    is_valid, errors = validate_feed(feed, data_dir=data_dir)
+    is_valid, errors = validate_feed(feed, data_dir=data_dir, require_contact=True)
     if not is_valid:
         raise ValueError("Refusing to publish invalid feed: " + "; ".join(errors))
 

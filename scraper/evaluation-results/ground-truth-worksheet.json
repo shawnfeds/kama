@@ -522,7 +522,7 @@
       ]
     },
     {
-      "regionId": "2026-12-24-r028",
+      "regionId": "2026-12-24-r028-s1",
       "sourceImage": "2026-12-24.jpg",
       "editionDate": "2026-12-24",
       "pageNumber": 1,
@@ -532,7 +532,27 @@
         453,
         685
       ],
-      "ocrPreview": "Trimurti\nReal Estatesairsing\nOffers OFFER\nSpacious 3 BHK Flats with 2\nParking Per Flat and Double\nHeighted 6 Shops of 50 Sq. Mis.\neach with attached Toilet\nsultable for Showroom, Financlal\ninstitutes etc. Near Santos\nGarage, Aquem, Madgaon.\n— Contact Ne. ———\n8554925616 / 9422576241\nRERA No. PRG005252422.\n2026035063-1\nAvailable a fast running liquor Bar",
+      "ocrPreview": "Trimurti\nReal Estatesairsing\nOffers OFFER\nSpacious 3 BHK Flats with 2\nParking Per Flat and Double\nHeighted 6 Shops of 50 Sq. Mis.\neach with attached Toilet\nsultable for Showroom, Financlal\ninstitutes etc. Near Santos\nGarage, Aquem, Madgaon.\n— Contact Ne. ———\n8554925616 / 9422576241\nRERA No. PRG005252422.\n2026035063-1",
+      "classifierPrediction": "excluded",
+      "human_label": null,
+      "allowed_labels": [
+        "genuine_job",
+        "non_job",
+        "ambiguous"
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r028-s2",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        548,
+        2997,
+        453,
+        685
+      ],
+      "ocrPreview": "Available a fast running liquor Bar",
       "classifierPrediction": "excluded",
       "human_label": null,
       "allowed_labels": [
@@ -1502,7 +1522,7 @@
       ]
     },
     {
-      "regionId": "2026-12-24-r077",
+      "regionId": "2026-12-24-r077-s1",
       "sourceImage": "2026-12-24.jpg",
       "editionDate": "2026-12-24",
       "pageNumber": 1,
@@ -1512,8 +1532,28 @@
         449,
         355
       ],
-      "ocrPreview": "Wanted caretaker for elderly lady\nin Margao. Contact- 9665004715\n2026036801\nWanted half day office assistant\n(10 to 1 p.m.) at Panjim for typing,\ndocument filing and outdoor work\nof Banks, Tax etc. whatsapp GV or\nmessage 982312225 /\n2026036938",
-      "classifierPrediction": "confirmed",
+      "ocrPreview": "Wanted caretaker for elderly lady\nin Margao. Contact- 9665004715\n2026036801",
+      "classifierPrediction": "review_required",
+      "human_label": null,
+      "allowed_labels": [
+        "genuine_job",
+        "non_job",
+        "ambiguous"
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r077-s2",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2050,
+        389,
+        449,
+        355
+      ],
+      "ocrPreview": "Wanted half day office assistant\n(10 to 1 p.m.) at Panjim for typing,\ndocument filing and outdoor work\nof Banks, Tax etc. whatsapp GV or\nmessage 982312225 /\n2026036938",
+      "classifierPrediction": "review_required",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -1682,7 +1722,7 @@
       ]
     },
     {
-      "regionId": "2026-12-24-r086",
+      "regionId": "2026-12-24-r086-s1",
       "sourceImage": "2026-12-24.jpg",
       "editionDate": "2026-12-24",
       "pageNumber": 1,
@@ -1692,8 +1732,28 @@
         449,
         431
       ],
-      "ocrPreview": "Urgently hiring a Receptionist tor\na Hotel near Madgaon Railway Station. Contact: 8147408517\n2026036977\nWanted for Hotel at Margao 1. Assistant receptionist (Male) 2. Assistant accounts clerk(Female) 3.\nHousekeeping(female) 4. Roomboys Contact/ WhatsApp:\n9822156785.\n2026037024",
-      "classifierPrediction": "confirmed",
+      "ocrPreview": "Urgently hiring a Receptionist tor\na Hotel near Madgaon Railway Station. Contact: 8147408517\n2026036977",
+      "classifierPrediction": "review_required",
+      "human_label": null,
+      "allowed_labels": [
+        "genuine_job",
+        "non_job",
+        "ambiguous"
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r086-s2",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2050,
+        2619,
+        449,
+        431
+      ],
+      "ocrPreview": "Wanted for Hotel at Margao 1. Assistant receptionist (Male) 2. Assistant accounts clerk(Female) 3.\nHousekeeping(female) 4. Roomboys Contact/ WhatsApp:\n9822156785.\n2026037024",
+      "classifierPrediction": "review_required",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -2282,7 +2342,7 @@
       ]
     },
     {
-      "regionId": "2026-12-24-r116",
+      "regionId": "2026-12-24-r116-s1",
       "sourceImage": "2026-12-24.jpg",
       "editionDate": "2026-12-24",
       "pageNumber": 1,
@@ -2292,8 +2352,28 @@
         481,
         316
       ],
-      "ocrPreview": "Wanted sales Executive Female -\nin Stationery Store at St. Cruz, Goa. :\nContact - 8/66624314 :\n2026037177 *\nWanted Barista / Store Handling :\nat Cafe in Panjim, Goa. Contact - :\n3/66624314 :\n2026037178 :",
-      "classifierPrediction": "confirmed",
+      "ocrPreview": "Wanted sales Executive Female -\nin Stationery Store at St. Cruz, Goa. :\nContact - 8/66624314 :\n2026037177 *",
+      "classifierPrediction": "review_required",
+      "human_label": null,
+      "allowed_labels": [
+        "genuine_job",
+        "non_job",
+        "ambiguous"
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r116-s2",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2550,
+        5215,
+        481,
+        316
+      ],
+      "ocrPreview": "Wanted Barista / Store Handling :\nat Cafe in Panjim, Goa. Contact - :\n3/66624314 :\n2026037178 :",
+      "classifierPrediction": "review_required",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -2342,7 +2422,7 @@
       ]
     },
     {
-      "regionId": "2026-12-24-r119",
+      "regionId": "2026-12-24-r119-s1",
       "sourceImage": "2026-12-24.jpg",
       "editionDate": "2026-12-24",
       "pageNumber": 1,
@@ -2354,6 +2434,146 @@
       ],
       "ocrPreview": "Three-day event;\nto showcase tra\ncultural heritage\nTeam Herald\nMARGAO: The Goa Saraswat Samaj will organise\nthe Saraswat Food and Cultural Festival 2026 at the\nSGPDA ground, Margao,\nfrom December 25 to 27,\noffering an opportunity to\nexperience the culinary\nheritage and cultural traditions of the Goan Saraswat\ncommunity.\nThe three-day festival,\nscheduled from Friday to\nSunday, aims to celebrate\ntraditional cuisine, cultural identity and artistic\ntalent while encouraging\ncommunity _ participation\n",
       "classifierPrediction": "excluded",
+      "human_label": null,
+      "allowed_labels": [
+        "genuine_job",
+        "non_job",
+        "ambiguous"
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r119-s2",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        3024,
+        147,
+        506,
+        5736
+      ],
+      "ocrPreview": ": Driver required for home use Re- :\n: quirements: Minimum 5 Years Ex- :\n> perience in Driving Automatic Cars :\n- Must have Valid Driving License :\n- Must be staying within 5 KM of :\n: Margao Contact: 9823611006\n2026037189:",
+      "classifierPrediction": "review_required",
+      "human_label": null,
+      "allowed_labels": [
+        "genuine_job",
+        "non_job",
+        "ambiguous"
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r119-s3",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        3024,
+        147,
+        506,
+        5736
+      ],
+      "ocrPreview": ": Wanted team member, shift heads :\n- for Marc Brown cake shop and cafe :\n- at Gogol, Margao. Morning and :\n- evening shift vacancies. Attractive :\n; Salary and benifits. Call on :\n; 8888265999\n2026037191:",
+      "classifierPrediction": "review_required",
+      "human_label": null,
+      "allowed_labels": [
+        "genuine_job",
+        "non_job",
+        "ambiguous"
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r119-s4",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        3024,
+        147,
+        506,
+        5736
+      ],
+      "ocrPreview": ": Wanted- Live-In Christian House- :\n: keeper/ Maid Looking for a Chris- :\n- tian lady to stay in and take care of :\n- household duties in and around :\n- Panjim, Goa. Interested candidates -\n- may contact: 9096582323 for :\n; more details, please contact during :\n- daytime hours only. Strictly no calls:\n- at night.\n2026037194:",
+      "classifierPrediction": "review_required",
+      "human_label": null,
+      "allowed_labels": [
+        "genuine_job",
+        "non_job",
+        "ambiguous"
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r119-s5",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        3024,
+        147,
+        506,
+        5736
+      ],
+      "ocrPreview": "; Wanted Office Executive, Recep- :\n; tionist Clerk, Marketing Executive, :\n- Tele Caller & Office Boy-Girl. Salary :\n- around 15000 to 25000, Timings 9 :\n- to 6.30. Experienced candidates at- :\n- tend interview at 10.amto 12.00or :\n- 4 to 6 within 3days at GCC, 104, :\n; First Floor, Avove Navtara Restau- -\n; rant, Opp KTC Bustand, Margao. :\n> WA cvon 98501-44444 :\n2026037202 :",
+      "classifierPrediction": "review_required",
+      "human_label": null,
+      "allowed_labels": [
+        "genuine_job",
+        "non_job",
+        "ambiguous"
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r119-s6",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        3024,
+        147,
+        506,
+        5736
+      ],
+      "ocrPreview": "3 Wanted urgently Pizza maker :\n- male/ female who has the knowl -\n- edge on Pizza cooking on woodfire. -\n- Also require one Helper. Near :\n: Christo Rie Chapel, Betalbatim. :\n; Please contact 8380009528 or :\n- 9763680683. :\n2026037203:",
+      "classifierPrediction": "review_required",
+      "human_label": null,
+      "allowed_labels": [
+        "genuine_job",
+        "non_job",
+        "ambiguous"
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r119-s7",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        3024,
+        147,
+        506,
+        5736
+      ],
+      "ocrPreview": ": Wanted one Undergraduate :\n, Teacher (B.A/B.Ed) for English & :\n; Social Science on contract against :\n; maternity leave vacancy. Walk-in :\n- interview on 04-01-2027 at 9:00\n; am at Sant Xavier Vidyalaya, Kor- :\n- gao, Pernem. Applicants bring :\n- along your application, testimoni- :\n: als, valid employment card, resi- :\n; dence certificate & GTET certifi- :\n; cate. :\n2026037207. °",
+      "classifierPrediction": "review_required",
+      "human_label": null,
+      "allowed_labels": [
+        "genuine_job",
+        "non_job",
+        "ambiguous"
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r119-s8",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        3024,
+        147,
+        506,
+        5736
+      ],
+      "ocrPreview": ": Wanted cook waiter Dishwasher\n- house Maid in around panjim food\n- accommodations provided call :\n; 9822102472 :\n2026037210 :",
+      "classifierPrediction": "review_required",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -2422,7 +2642,7 @@
       ]
     },
     {
-      "regionId": "2026-12-25-r004",
+      "regionId": "2026-12-25-r004-s1",
       "sourceImage": "2026-12-25.jpg",
       "editionDate": "2026-12-25",
       "pageNumber": 2,
@@ -2432,7 +2652,27 @@
         448,
         324
       ],
-      "ocrPreview": "house for rent in Anjuna 1 1/2\nBHK contact- 9763551189\n2026037026\nOne Bedroom Semi-Furnished flat\navailable on rent at Baiguinim. Old\nGoa near Navelkar Estate. Call\n9921367530\n2026037197",
+      "ocrPreview": "house for rent in Anjuna 1 1/2\nBHK contact- 9763551189\n2026037026",
+      "classifierPrediction": "excluded",
+      "human_label": null,
+      "allowed_labels": [
+        "genuine_job",
+        "non_job",
+        "ambiguous"
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r004-s2",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        41,
+        1007,
+        448,
+        324
+      ],
+      "ocrPreview": "One Bedroom Semi-Furnished flat\navailable on rent at Baiguinim. Old\nGoa near Navelkar Estate. Call\n9921367530\n2026037197",
       "classifierPrediction": "excluded",
       "human_label": null,
       "allowed_labels": [
@@ -3942,7 +4182,7 @@
       ]
     },
     {
-      "regionId": "2026-12-25-r084",
+      "regionId": "2026-12-25-r084-s1",
       "sourceImage": "2026-12-25.jpg",
       "editionDate": "2026-12-25",
       "pageNumber": 2,
@@ -3952,8 +4192,8 @@
         449,
         317
       ],
-      "ocrPreview": "Wanted Driver trom Panjim Area\nContact 8308108395\n2026037025\nSiddhanath Hallmarking Centre,\nMargao requires Male / Female\ncandidate, 1 Nos. Contact:\n8408089166\n2026037035",
-      "classifierPrediction": "confirmed",
+      "ocrPreview": "Wanted Driver trom Panjim Area\nContact 8308108395\n2026037025",
+      "classifierPrediction": "review_required",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -3962,7 +4202,27 @@
       ]
     },
     {
-      "regionId": "2026-12-25-r085",
+      "regionId": "2026-12-25-r084-s2",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2040,
+        1153,
+        449,
+        317
+      ],
+      "ocrPreview": "Siddhanath Hallmarking Centre,\nMargao requires Male / Female\ncandidate, 1 Nos. Contact:\n8408089166\n2026037035",
+      "classifierPrediction": "excluded",
+      "human_label": null,
+      "allowed_labels": [
+        "genuine_job",
+        "non_job",
+        "ambiguous"
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r085-s1",
       "sourceImage": "2026-12-25.jpg",
       "editionDate": "2026-12-25",
       "pageNumber": 2,
@@ -3972,8 +4232,8 @@
         449,
         585
       ],
-      "ocrPreview": "Wanted a Boy for Grocery shop,\nMinimum 8th pass in Navelim Salcete Goa. Cont No:. 8378972023\n2026037036\nUrgent requirements for: 5 star\nhotel calangute Housekeeping—\nRoom Boy— Male— 10, F&B Service— Captain/ Steward — 5, Store\nAssociate- 2, Front Office— Male -2,\nBakery— Commi | - 2 Must have\nHotel Experience Salary best in industry Email us athr @theaven\nuecalangute com Mobile:\n- 9021905042\n2026037039",
-      "classifierPrediction": "confirmed",
+      "ocrPreview": "Wanted a Boy for Grocery shop,\nMinimum 8th pass in Navelim Salcete Goa. Cont No:. 8378972023\n2026037036",
+      "classifierPrediction": "review_required",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -3982,7 +4242,27 @@
       ]
     },
     {
-      "regionId": "2026-12-25-r086",
+      "regionId": "2026-12-25-r085-s2",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2040,
+        1481,
+        449,
+        585
+      ],
+      "ocrPreview": "Urgent requirements for: 5 star\nhotel calangute Housekeeping—\nRoom Boy— Male— 10, F&B Service— Captain/ Steward — 5, Store\nAssociate- 2, Front Office— Male -2,\nBakery— Commi | - 2 Must have\nHotel Experience Salary best in industry Email us athr @theaven\nuecalangute com Mobile:\n- 9021905042\n2026037039",
+      "classifierPrediction": "review_required",
+      "human_label": null,
+      "allowed_labels": [
+        "genuine_job",
+        "non_job",
+        "ambiguous"
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r086-s1",
       "sourceImage": "2026-12-25.jpg",
       "editionDate": "2026-12-25",
       "pageNumber": 2,
@@ -3992,8 +4272,28 @@
         449,
         470
       ],
-      "ocrPreview": "Wanted tandoori! cook kitchen\nhelper and dish washer for om fast\nfood in Quepem call.. 9834592117\n2026037052\nWe are Looking for a Responsible\nand Hardworking Back office staff\nwith knowledge of Tally, Excel and\nWord in our Medical Company at\nTaleigao, Goa. Contact\n83/89/6506. Email:s ales @ar\nSanik.com\n2026037053",
-      "classifierPrediction": "confirmed",
+      "ocrPreview": "Wanted tandoori! cook kitchen\nhelper and dish washer for om fast\nfood in Quepem call.. 9834592117\n2026037052",
+      "classifierPrediction": "review_required",
+      "human_label": null,
+      "allowed_labels": [
+        "genuine_job",
+        "non_job",
+        "ambiguous"
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r086-s2",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2040,
+        2077,
+        449,
+        470
+      ],
+      "ocrPreview": "We are Looking for a Responsible\nand Hardworking Back office staff\nwith knowledge of Tally, Excel and\nWord in our Medical Company at\nTaleigao, Goa. Contact\n83/89/6506. Email:s ales @ar\nSanik.com\n2026037053",
+      "classifierPrediction": "review_required",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -4993,7 +5293,7 @@
         229
       ],
       "ocrPreview": "Merry Ohristmas to all of us Nri\nCeitron C3 ( topmodel) 2023 ,white\nonly 2/1538km 24kmpit abs airbags\nps pw cd cl showroom condition\n(exchange consider/ Finance availahle) 9326811763.",
-      "classifierPrediction": "review_required",
+      "classifierPrediction": "excluded",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -5702,7 +6002,7 @@
       ]
     },
     {
-      "regionId": "2026-12-26-r032",
+      "regionId": "2026-12-26-r032-s1",
       "sourceImage": "2026-12-26.jpg",
       "editionDate": "2026-12-26",
       "pageNumber": 3,
@@ -5712,7 +6012,27 @@
         453,
         719
       ],
-      "ocrPreview": "Trimurti\nAVAIL\nReal Estatesguvrity\nOffers Oren\nSpacious 3 BHK Flats with 2\nParking Per Flat and Double\nHeighted 6 Shops of 50 Sq. Mts.\neach with attached Toilet\nsuitable for Showroom, Financial\nInstitutes etc. Near Santos\nGarage, Aquem, Madgaon.\n— Contact Ne. ————\n8554925616 / 9422576241\nRERA No. PRG005252422.\n2026035063-3\nShop on Rent Osia Mall, Near KTC\nArea ?7m2. Contact: 9657124115.",
+      "ocrPreview": "Trimurti\nAVAIL\nReal Estatesguvrity\nOffers Oren\nSpacious 3 BHK Flats with 2\nParking Per Flat and Double\nHeighted 6 Shops of 50 Sq. Mts.\neach with attached Toilet\nsuitable for Showroom, Financial\nInstitutes etc. Near Santos\nGarage, Aquem, Madgaon.\n— Contact Ne. ————\n8554925616 / 9422576241\nRERA No. PRG005252422.\n2026035063-3",
+      "classifierPrediction": "excluded",
+      "human_label": null,
+      "allowed_labels": [
+        "genuine_job",
+        "non_job",
+        "ambiguous"
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r032-s2",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        537,
+        3513,
+        453,
+        719
+      ],
+      "ocrPreview": "Shop on Rent Osia Mall, Near KTC\nArea ?7m2. Contact: 9657124115.",
       "classifierPrediction": "excluded",
       "human_label": null,
       "allowed_labels": [
@@ -6142,7 +6462,7 @@
       ]
     },
     {
-      "regionId": "2026-12-26-r054",
+      "regionId": "2026-12-26-r054-s1",
       "sourceImage": "2026-12-26.jpg",
       "editionDate": "2026-12-26",
       "pageNumber": 3,
@@ -6152,7 +6472,7 @@
         449,
         393
       ],
-      "ocrPreview": "Gr Fir 1BAK Flat on sale at Gauravaddo. No Brokers. Call\n8850898632/ 9833362534\n2026036738\nNew 2BHK Flat on Cortalim-Chicalim Road, Double Height with Attic for Sale, No GST, Second floor, 2\nCar Parking. Green View.\n8855808084.\n2026036825",
+      "ocrPreview": "Gr Fir 1BAK Flat on sale at Gauravaddo. No Brokers. Call\n8850898632/ 9833362534\n2026036738",
       "classifierPrediction": "excluded",
       "human_label": null,
       "allowed_labels": [
@@ -6162,7 +6482,27 @@
       ]
     },
     {
-      "regionId": "2026-12-26-r055",
+      "regionId": "2026-12-26-r054-s2",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        1039,
+        4064,
+        449,
+        393
+      ],
+      "ocrPreview": "New 2BHK Flat on Cortalim-Chicalim Road, Double Height with Attic for Sale, No GST, Second floor, 2\nCar Parking. Green View.\n8855808084.\n2026036825",
+      "classifierPrediction": "excluded",
+      "human_label": null,
+      "allowed_labels": [
+        "genuine_job",
+        "non_job",
+        "ambiguous"
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r055-s1",
       "sourceImage": "2026-12-26.jpg",
       "editionDate": "2026-12-26",
       "pageNumber": 3,
@@ -6172,7 +6512,27 @@
         453,
         684
       ],
-      "ocrPreview": "PLOTS FOR SALE\n431m2 & 533m2\n(S1 ZONE)\n746.55m2\n(CI ZONE)\nWith Sanad & PDAApprovals.\nBank Loan Available.\nAt The Beach Village\nNear MES Junction,\nZUARINAGAR.\n- Kindly Contact -\n8073495015 | 8197767616\n2026036852-4\n1918 built, 490 sq. mtr Goan Por-",
+      "ocrPreview": "PLOTS FOR SALE\n431m2 & 533m2\n(S1 ZONE)\n746.55m2\n(CI ZONE)\nWith Sanad & PDAApprovals.\nBank Loan Available.\nAt The Beach Village\nNear MES Junction,\nZUARINAGAR.\n- Kindly Contact -\n8073495015 | 8197767616\n2026036852-4",
+      "classifierPrediction": "excluded",
+      "human_label": null,
+      "allowed_labels": [
+        "genuine_job",
+        "non_job",
+        "ambiguous"
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r055-s2",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        1037,
+        4457,
+        453,
+        684
+      ],
+      "ocrPreview": "1918 built, 490 sq. mtr Goan Por-",
       "classifierPrediction": "excluded",
       "human_label": null,
       "allowed_labels": [
@@ -6802,7 +7162,7 @@
       ]
     },
     {
-      "regionId": "2026-12-26-r087",
+      "regionId": "2026-12-26-r087-s1",
       "sourceImage": "2026-12-26.jpg",
       "editionDate": "2026-12-26",
       "pageNumber": 3,
@@ -6812,8 +7172,28 @@
         450,
         395
       ],
-      "ocrPreview": "Wanted a Boy for Grocery shop,\nMinimum 8th pass in Navelim Salcete Goa. Cont No:. 8378972023\n2026037036\nUrgently Required Young Female\nFront Office Assistant. Day Job, Attractive Salary offered. Freshers\nWelcome too. Contact Hotel Miramar on 9822290738\n2026037055",
-      "classifierPrediction": "confirmed",
+      "ocrPreview": "Wanted a Boy for Grocery shop,\nMinimum 8th pass in Navelim Salcete Goa. Cont No:. 8378972023\n2026037036",
+      "classifierPrediction": "review_required",
+      "human_label": null,
+      "allowed_labels": [
+        "genuine_job",
+        "non_job",
+        "ambiguous"
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r087-s2",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2038,
+        2011,
+        450,
+        395
+      ],
+      "ocrPreview": "Urgently Required Young Female\nFront Office Assistant. Day Job, Attractive Salary offered. Freshers\nWelcome too. Contact Hotel Miramar on 9822290738\n2026037055",
+      "classifierPrediction": "review_required",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -7262,7 +7642,7 @@
       ]
     },
     {
-      "regionId": "2026-12-26-r110",
+      "regionId": "2026-12-26-r110-s1",
       "sourceImage": "2026-12-26.jpg",
       "editionDate": "2026-12-26",
       "pageNumber": 3,
@@ -7272,8 +7652,28 @@
         449,
         285
       ],
-      "ocrPreview": "wanted office boy (Margao) contact 9822685843, 8668377300.\nlooking for civil engineer with 3-5\ncontact 9767887549 -",
-      "classifierPrediction": "confirmed",
+      "ocrPreview": "wanted office boy (Margao) contact 9822685843, 8668377300.",
+      "classifierPrediction": "review_required",
+      "human_label": null,
+      "allowed_labels": [
+        "genuine_job",
+        "non_job",
+        "ambiguous"
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r110-s2",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2539,
+        2628,
+        449,
+        285
+      ],
+      "ocrPreview": "looking for civil engineer with 3-5\ncontact 9767887549 -",
+      "classifierPrediction": "review_required",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
