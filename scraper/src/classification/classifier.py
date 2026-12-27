@@ -49,12 +49,13 @@ BUSINESS_PATTERNS: Tuple[str, ...] = (
 )
 
 GENERAL_NEWS_PATTERNS: Tuple[str, ...] = (
-    r"\b(?:panaji|panjim|margao|mapusa|vasco|poriem|ponda|new\s+delhi|mumbai)\s*:\s*",
+    r"\b(?:panaji|panjim|margao|mapusa|vasco|poriem|ponda|new\s+delhi|mumbai)\s*:\s*(?:the|a|an|in|on|police|chief|state|over|at\s+least|according|amid)\b",
     r"\b(?:pti,|chief\s+minister|high\s+court|legislative\s+assembly|police\s+inspector|press\s+release|fir\s+lodged)\b",
     r"\b(?:herald\s+news\s+network|team\s+herald|herald\s+pic|staff\s+reporter|our\s+correspondent)\b",
     r"\b(?:registered\s+a\s+theft\s+case|according\s+to\s+a\s+complaint|police\s+have\s+(?:identified|registered)|bns,\s*2023)\b",
     r"\b(?:celebrates\s+christmas|festive\s+spirit|devotees|temple|brahmotsav|chief\s+guest|ceremony\s+held)\b",
-    r"\b(?:editorial|opinion|commentary|cabinet\s+meeting|government\s+announced|youth\s+unemployment|economic\s+survey)\b",
+    r"\b(?:editorial|opinion|commentary)\s*:|\b(?:youth\s+unemployment|economic\s+survey|cabinet\s+meeting|announced\s+on\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b",
+    r"\b(?:announced\s+(?:a|an|that)\s+(?:recruitment|expansion|scheme|drive)|allegedly|petition|protest)\b",
 )
 
 COURSE_PROMO_PATTERNS: Tuple[str, ...] = (
@@ -264,20 +265,32 @@ def classify_advertisement(
         )
 
     word_count = len(cleaned.split())
+    has_contact = bool(re.search(r"(@|\b\d{10}\b|\b0832[\s-]?\d{6,7}\b)", lowered))
+    has_apply_instruction = bool(
+        re.search(
+            r"\b(?:apply\s+(?:in\s+person|within|before|by|now|to)|send\s+(?:your\s+)?(?:resume|cv|biodata)|email\s+(?:your\s+)?(?:resume|cv|biodata)|walk[-\s]?in\s+interview|contact\s*(?::|on|at)?)\b",
+            lowered,
+        )
+    )
     is_editorial = bool(re.search(r"\b(?:editorial|opinion|commentary)\s*:", lowered))
-    if ((news_hits or word_count > 180) and not intent_hits) or (is_editorial and not role_hits and not re.search(r"(@|\b\d{10}\b|\b0832[\s-]?\d{6,7}\b)", lowered)):
-        negative_ev.append("Editorial/news article structure without hiring intent")
+
+    # Pure editorial/news commentary without direct application cues or contacts
+    if ((news_hits or word_count > 180) and not intent_hits) or (
+        (is_editorial or (news_hits and not has_apply_instruction and not has_contact))
+    ):
+        negative_ev.append("Editorial/news article structure without direct recruitment application cues")
         return ClassificationResult(
             ad_category="general_news",
             is_job=False,
-            confidence=0.82 if news_hits else 0.70,
+            confidence=0.84 if news_hits or is_editorial else 0.70,
             review_status="excluded",
             reasons=negative_ev,
             negative_evidence=negative_ev,
         )
 
-    # Guard against multi-column merged regions where news stories are mixed with nearby job ads
-    if (len(news_hits) >= 2) or (news_hits and word_count > 140) or (word_count > 260):
+    # Short or long mixed-OCR guard: any news/editorial signal co-occurring with recruitment cues
+    # indicates merged columns or uncertain boundaries -> route to review_required, never confirm.
+    if news_hits or word_count > 260:
         negative_ev.append("Mixed editorial/news content detected alongside recruitment text; requires review")
         return ClassificationResult(
             ad_category="uncertain_review",
@@ -300,7 +313,6 @@ def classify_advertisement(
         score += min(0.22, 0.08 * len(support_hits))
         positive_ev.append(f"Employment attributes ({len(support_hits)})")
 
-    has_contact = bool(re.search(r"(@|\b\d{10}\b|\b0832[\s-]?\d{6,7}\b)", lowered))
     if has_contact and (role_hits or intent_hits):
         score += 0.12
         positive_ev.append("Contact details present")

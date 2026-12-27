@@ -96,22 +96,37 @@ def _semantic_equal(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
 
 def publish_feed(feed: Dict[str, Any], data_dir: Path) -> bool:
     """Validate and atomically publish edition JSON, latest.json, and index.json."""
-    # Publishing safety gate: only publish jobs whose source advertisement is confirmed
-    ads_status = {
-        ad.get("adId"): ad.get("reviewStatus", "confirmed")
-        for ad in feed.get("advertisements", [])
-        if isinstance(ad, dict) and ad.get("adId")
-    }
-    if ads_status:
-        filtered_jobs = [
-            job for job in feed.get("jobs", [])
-            if ads_status.get(job.get("adId"), job.get("reviewStatus", "confirmed")) == "confirmed"
-            and job.get("reviewStatus", "confirmed") == "confirmed"
-        ]
-        if len(filtered_jobs) != len(feed.get("jobs", [])):
+    # Fail-closed publishing safety gate:
+    # Every published job must reference an existing advertisement in the same feed
+    # whose explicit reviewStatus is "confirmed", and the job's own reviewStatus must be "confirmed".
+    ads_status: Dict[str, str] = {}
+    for ad in feed.get("advertisements", []):
+        if isinstance(ad, dict):
+            ad_id = ad.get("adId")
+            status = ad.get("reviewStatus")
+            if isinstance(ad_id, str) and ad_id.strip():
+                ads_status[ad_id] = status if isinstance(status, str) and status.strip() else "unknown"
+
+    original_jobs = feed.get("jobs", [])
+    if isinstance(original_jobs, list):
+        filtered_jobs = []
+        for job in original_jobs:
+            if not isinstance(job, dict):
+                continue
+            job_ad_id = job.get("adId")
+            job_status = job.get("reviewStatus")
+            if (
+                isinstance(job_ad_id, str)
+                and job_ad_id in ads_status
+                and ads_status[job_ad_id] == "confirmed"
+                and job_status == "confirmed"
+            ):
+                filtered_jobs.append(job)
+
+        if len(filtered_jobs) != len(original_jobs):
             logger.warning(
-                "Publishing safety gate filtered %d non-confirmed job(s).",
-                len(feed.get("jobs", [])) - len(filtered_jobs),
+                "Publishing safety gate rejected %d unverified/non-confirmed job(s).",
+                len(original_jobs) - len(filtered_jobs),
             )
             feed["jobs"] = filtered_jobs
             if isinstance(feed.get("metrics"), dict):
