@@ -8,6 +8,7 @@ export const DATA_CONFIG = {
   branch: "main",
   rawBaseUrl: "https://raw.githubusercontent.com/shawnfeds/kama/main/data",
   localBaseUrls: ["../data", "./data"],
+  pageSize: 10,
 };
 
 export function resolveDataUrls(hostname = "") {
@@ -43,6 +44,61 @@ export function isValidEditionFeed(feed) {
       typeof feed.edition.publicationDate === "string" &&
       Array.isArray(feed.jobs)
   );
+}
+
+export function getIndiaTodayIso(date = new Date()) {
+  try {
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(date);
+  } catch {
+    const istOffsetMs = 5.5 * 60 * 60 * 1000;
+    return new Date(date.getTime() + istOffsetMs).toISOString().slice(0, 10);
+  }
+}
+
+export function sanitizeSavedJobsMap(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return {};
+  }
+  const clean = {};
+  for (const [id, job] of Object.entries(raw)) {
+    if (
+      job &&
+      typeof job === "object" &&
+      !Array.isArray(job) &&
+      typeof job.id === "string" &&
+      job.id.trim() !== "" &&
+      typeof job.title === "string" &&
+      job.title.trim() !== "" &&
+      typeof job.publicationDate === "string"
+    ) {
+      clean[id] = job;
+    }
+  }
+  return clean;
+}
+
+export function paginateJobs(jobs, page = 1, pageSize = DATA_CONFIG.pageSize) {
+  const list = Array.isArray(jobs) ? jobs : [];
+  const size = Math.max(1, Number(pageSize) || DATA_CONFIG.pageSize);
+  const totalItems = list.length;
+  const totalPages = Math.max(1, Math.ceil(totalItems / size));
+  const currentPage = Math.min(Math.max(1, Math.floor(Number(page) || 1)), totalPages);
+  const start = (currentPage - 1) * size;
+  const items = list.slice(start, start + size);
+
+  return {
+    items,
+    currentPage,
+    totalPages,
+    totalItems,
+    hasPrev: currentPage > 1,
+    hasNext: currentPage < totalPages,
+  };
 }
 
 export function formatJobCopyText(job) {

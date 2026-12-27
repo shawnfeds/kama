@@ -61,6 +61,11 @@ jobs:
           fi
           python scraper/src/main.py $ARGS
 
+      - name: Validate data archive before commit
+        env:
+          PYTHONPATH: ${{ github.workspace }}/scraper/src
+        run: python scraper/src/validation/validator.py --data-dir data
+
       - name: Commit and push updated data
         run: |
           git config user.name "github-actions[bot]"

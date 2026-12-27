@@ -14,6 +14,11 @@ import kotlinx.coroutines.flow.map
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
+data class FeedLoadResult(
+    val feed: EditionFeed,
+    val isFromCache: Boolean
+)
+
 class JobRepository(
     private val jobDao: JobDao,
     private val bookmarkDao: BookmarkDao,
@@ -35,39 +40,44 @@ class JobRepository(
         return runCatching { json.decodeFromString<EditionFeed>(cached.feedJson) }.getOrNull()
     }
 
-    suspend fun refreshLatestFeed(): Result<EditionFeed> {
+    suspend fun refreshLatestFeed(): Result<FeedLoadResult> {
         val result = apiClient.fetchLatestFeed()
         result.onSuccess { feed ->
-            val now = System.currentTimeMillis()
-            val editionEntity = CachedEditionEntity(
-                publicationDate = feed.edition.publicationDate,
-                feedJson = json.encodeToString(feed),
-                cachedAtMillis = now
-            )
-            val jobEntities = feed.jobs.map { CachedJobEntity.fromDomain(it, now) }
-            jobDao.replaceEditionJobs(editionEntity, jobEntities)
+            cacheEditionFeed(feed)
+            return Result.success(FeedLoadResult(feed = feed, isFromCache = false))
         }
-        return result
+        val cached = getCachedLatestEdition()
+        if (cached != null) {
+            return Result.success(FeedLoadResult(feed = cached, isFromCache = true))
+        }
+        return Result.failure(result.exceptionOrNull() ?: IllegalStateException("Unable to load latest feed"))
     }
 
-    suspend fun loadEditionForDate(date: String): Result<EditionFeed> {
-        val cached = jobDao.getEditionByDate(date)
+    suspend fun loadEditionForDate(date: String): Result<FeedLoadResult> {
         val remote = apiClient.fetchEditionFeed(date)
         remote.onSuccess { feed ->
-            val now = System.currentTimeMillis()
-            val editionEntity = CachedEditionEntity(
-                publicationDate = feed.edition.publicationDate,
-                feedJson = json.encodeToString(feed),
-                cachedAtMillis = now
-            )
-            val jobEntities = feed.jobs.map { CachedJobEntity.fromDomain(it, now) }
-            jobDao.replaceEditionJobs(editionEntity, jobEntities)
+            cacheEditionFeed(feed)
+            return Result.success(FeedLoadResult(feed = feed, isFromCache = false))
         }
-        if (remote.isFailure && cached != null) {
-            val parsed = runCatching { json.decodeFromString<EditionFeed>(cached.feedJson) }
-            if (parsed.isSuccess) return parsed
+        val cached = jobDao.getEditionByDate(date)
+        if (cached != null) {
+            val parsed = runCatching { json.decodeFromString<EditionFeed>(cached.feedJson) }.getOrNull()
+            if (parsed != null) {
+                return Result.success(FeedLoadResult(feed = parsed, isFromCache = true))
+            }
         }
-        return remote
+        return Result.failure(remote.exceptionOrNull() ?: IllegalStateException("Edition $date unavailable"))
+    }
+
+    private suspend fun cacheEditionFeed(feed: EditionFeed) {
+        val now = System.currentTimeMillis()
+        val editionEntity = CachedEditionEntity(
+            publicationDate = feed.edition.publicationDate,
+            feedJson = json.encodeToString(feed),
+            cachedAtMillis = now
+        )
+        val jobEntities = feed.jobs.map { CachedJobEntity.fromDomain(it, now) }
+        jobDao.replaceEditionJobs(editionEntity, jobEntities)
     }
 
     suspend fun fetchEditionIndex(): Result<List<EditionIndexItem>> =

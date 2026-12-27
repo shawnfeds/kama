@@ -86,15 +86,18 @@ class KamaApiClient(
             val assets = obj["assets"]?.jsonArray
             var apkUrl: String? = null
             var apkName: String? = null
+            var sha256Url: String? = null
             if (assets != null) {
                 for (element in assets) {
                     val asset = element.jsonObject
                     val name = asset["name"]?.jsonPrimitive?.content ?: ""
-                    if (name.endsWith(".apk", ignoreCase = true)) {
-                        apkUrl = asset["browser_download_url"]?.jsonPrimitive?.content
-                            ?.takeIf { it.startsWith("https://") }
+                    val url = asset["browser_download_url"]?.jsonPrimitive?.content
+                        ?.takeIf { it.startsWith("https://") }
+                    if (name.endsWith(".apk", ignoreCase = true) && apkUrl == null) {
+                        apkUrl = url
                         apkName = name
-                        break
+                    } else if (name.endsWith(".sha256", ignoreCase = true) && sha256Url == null) {
+                        sha256Url = url
                     }
                 }
             }
@@ -104,7 +107,8 @@ class KamaApiClient(
                 releaseNotes = body,
                 publishedAt = publishedAt,
                 apkDownloadUrl = apkUrl,
-                apkFileName = apkName
+                apkFileName = apkName,
+                sha256AssetUrl = sha256Url
             )
         }
     }

@@ -1,5 +1,6 @@
 package com.kama.app.ui.screens
 
+import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -172,7 +173,11 @@ fun JobDetailScreen(
                 ) {
                     if (job.contactPhone.isNotEmpty()) {
                         Button(onClick = {
-                            context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:${job.contactPhone.first()}")))
+                            safeStartActivity(
+                                context,
+                                Intent(Intent.ACTION_DIAL, Uri.parse("tel:${job.contactPhone.first()}")),
+                                "No phone app available to place calls."
+                            )
                         }, shape = RoundedCornerShape(12.dp)) {
                             Icon(Icons.Default.Call, contentDescription = null)
                             Spacer(Modifier.width(6.dp))
@@ -182,7 +187,11 @@ fun JobDetailScreen(
 
                     if (job.contactEmail.isNotEmpty()) {
                         Button(onClick = {
-                            context.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:${job.contactEmail.first()}")))
+                            safeStartActivity(
+                                context,
+                                Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:${job.contactEmail.first()}")),
+                                "No email app available."
+                            )
                         }, shape = RoundedCornerShape(12.dp)) {
                             Icon(Icons.Default.Email, contentDescription = null)
                             Spacer(Modifier.width(6.dp))
@@ -207,7 +216,11 @@ fun JobDetailScreen(
                             type = "text/plain"
                             putExtra(Intent.EXTRA_TEXT, shareText)
                         }
-                        context.startActivity(Intent.createChooser(intent, "Share job"))
+                        safeStartActivity(
+                            context,
+                            Intent.createChooser(intent, "Share job"),
+                            "Unable to open share menu."
+                        )
                     }, shape = RoundedCornerShape(12.dp)) {
                         Icon(Icons.Default.Share, contentDescription = null)
                         Spacer(Modifier.width(6.dp))
@@ -217,7 +230,11 @@ fun JobDetailScreen(
                     if (!job.adCropRef.isNullOrBlank()) {
                         FilledTonalButton(onClick = {
                             val cropUrl = "${BuildConfig.DATA_BASE_URL}/${job.adCropRef}"
-                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(cropUrl)))
+                            safeStartActivity(
+                                context,
+                                Intent(Intent.ACTION_VIEW, Uri.parse(cropUrl)),
+                                "No browser app available to view ad crop."
+                            )
                         }, shape = RoundedCornerShape(12.dp)) {
                             Icon(Icons.Default.Image, contentDescription = null)
                             Spacer(Modifier.width(6.dp))
@@ -227,7 +244,11 @@ fun JobDetailScreen(
 
                     if (job.sourceUrl.startsWith("https://")) {
                         FilledTonalButton(onClick = {
-                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(job.sourceUrl)))
+                            safeStartActivity(
+                                context,
+                                Intent(Intent.ACTION_VIEW, Uri.parse(job.sourceUrl)),
+                                "No browser app available to view source ad."
+                            )
                         }, shape = RoundedCornerShape(12.dp)) {
                             Icon(Icons.Default.OpenInBrowser, contentDescription = null)
                             Spacer(Modifier.width(6.dp))
@@ -270,5 +291,15 @@ private fun DetailRow(label: String, value: String) {
     Column {
         Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(value, style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+private fun safeStartActivity(context: Context, intent: Intent, fallbackMessage: String) {
+    try {
+        context.startActivity(intent)
+    } catch (_: ActivityNotFoundException) {
+        Toast.makeText(context, fallbackMessage, Toast.LENGTH_SHORT).show()
+    } catch (_: SecurityException) {
+        Toast.makeText(context, fallbackMessage, Toast.LENGTH_SHORT).show()
     }
 }

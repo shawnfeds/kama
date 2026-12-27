@@ -36,6 +36,7 @@ fun HomeScreen(
     onResetFilters: () -> Unit,
     onSortChange: (SortOrder) -> Unit,
     onRefresh: () -> Unit,
+    onLoadMore: () -> Unit,
     onJobClick: (JobVacancy) -> Unit,
     onToggleBookmark: (JobVacancy) -> Unit
 ) {
@@ -211,7 +212,7 @@ fun HomeScreen(
                 ) {
                     item(key = "summary") {
                         DailyVacancySummaryCard(
-                            jobCount = state.jobs.size,
+                            jobCount = state.totalMatchingJobs,
                             editionDate = state.latestEditionDate,
                             isTodayAvailable = state.isTodayEditionAvailable
                         )
@@ -223,6 +224,17 @@ fun HomeScreen(
                             onClick = { onJobClick(job) },
                             onToggleBookmark = { onToggleBookmark(job) }
                         )
+                    }
+                    if (state.hasMoreJobs) {
+                        item(key = "load_more") {
+                            OutlinedButton(
+                                onClick = onLoadMore,
+                                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Text("Load More (${state.jobs.size} of ${state.totalMatchingJobs})")
+                            }
+                        }
                     }
                 }
             }

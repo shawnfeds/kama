@@ -92,3 +92,7 @@ def test_publish_feed_and_preserve_on_invalid(tmp_path: Path):
         pass
     latest = json.loads((data_dir / "latest.json").read_text(encoding="utf-8"))
     assert latest["schemaVersion"] == "1.0.0"
+
+    from validation.validator import validate_data_archive
+    ok, errs = validate_data_archive(data_dir)
+    assert ok, errs

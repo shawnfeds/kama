@@ -21,7 +21,7 @@ import com.kama.app.update.UpdateCheckResult
 fun SettingsAboutScreen(
     state: KamaUiState,
     onCheckUpdates: () -> Unit,
-    onDownloadUpdate: (url: String, fileName: String) -> Unit,
+    onDownloadUpdate: (url: String, fileName: String, sha256Url: String?) -> Unit,
     onDismissUpdate: () -> Unit
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
@@ -110,6 +110,19 @@ fun SettingsAboutScreen(
                 text = {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(update.release.releaseNotes.ifBlank { "A newer version of kāma is available." })
+                        if (state.isDownloadingUpdate) {
+                            val progress = state.downloadProgress
+                            if (progress != null) {
+                                LinearProgressIndicator(
+                                    progress = { progress },
+                                    modifier = Modifier.fillMaxWidth()
+                                )
+                                Text("Downloading & verifying SHA-256... ${(progress * 100).toInt()}%", style = MaterialTheme.typography.labelMedium)
+                            } else {
+                                LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                                Text("Downloading & verifying SHA-256...", style = MaterialTheme.typography.labelMedium)
+                            }
+                        }
                         if (state.updateMessage != null) {
                             Text(state.updateMessage, color = MaterialTheme.colorScheme.error)
                         }
@@ -122,7 +135,7 @@ fun SettingsAboutScreen(
                         enabled = apkUrl != null && !state.isDownloadingUpdate,
                         onClick = {
                             if (apkUrl != null) {
-                                onDownloadUpdate(apkUrl, fileName)
+                                onDownloadUpdate(apkUrl, fileName, update.release.sha256AssetUrl)
                             }
                         }
                     ) {

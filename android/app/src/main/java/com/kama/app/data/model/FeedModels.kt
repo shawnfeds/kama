@@ -133,5 +133,6 @@ data class GitHubReleaseInfo(
     val releaseNotes: String,
     val publishedAt: String,
     val apkDownloadUrl: String?,
-    val apkFileName: String?
+    val apkFileName: String?,
+    val sha256AssetUrl: String? = null
 )

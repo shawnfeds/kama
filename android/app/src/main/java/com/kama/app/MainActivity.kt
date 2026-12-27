@@ -96,6 +96,7 @@ class MainActivity : ComponentActivity() {
                                             onResetFilters = vm::resetFilters,
                                             onSortChange = vm::setSortOrder,
                                             onRefresh = vm::refresh,
+                                            onLoadMore = vm::loadMoreJobs,
                                             onJobClick = { selectedJob = it },
                                             onToggleBookmark = vm::toggleBookmark
                                         )
@@ -118,8 +119,8 @@ class MainActivity : ComponentActivity() {
                                         KamaTab.ABOUT -> SettingsAboutScreen(
                                             state = state,
                                             onCheckUpdates = vm::checkForUpdates,
-                                            onDownloadUpdate = { url, name ->
-                                                vm.downloadAndInstallUpdate(context, url, name)
+                                            onDownloadUpdate = { url, name, sha256Url ->
+                                                vm.downloadAndInstallUpdate(context, url, name, sha256Url)
                                             },
                                             onDismissUpdate = vm::dismissUpdateDialog
                                         )

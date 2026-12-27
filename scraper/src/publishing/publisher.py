@@ -96,7 +96,7 @@ def _semantic_equal(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
 
 def publish_feed(feed: Dict[str, Any], data_dir: Path) -> bool:
     """Validate and atomically publish edition JSON, latest.json, and index.json."""
-    is_valid, errors = validate_feed(feed)
+    is_valid, errors = validate_feed(feed, data_dir=data_dir)
     if not is_valid:
         raise ValueError("Refusing to publish invalid feed: " + "; ".join(errors))
 
@@ -104,6 +104,17 @@ def publish_feed(feed: Dict[str, Any], data_dir: Path) -> bool:
     edition_path = data_dir / "editions" / f"{pub_date}.json"
     latest_path = data_dir / "latest.json"
     index_path = data_dir / "index.json"
+
+    # Never overwrite an existing non-empty edition feed with an empty job list
+    if not feed.get("jobs") and edition_path.exists():
+        try:
+            existing_ed = json.loads(edition_path.read_text(encoding="utf-8"))
+            if existing_ed.get("jobs"):
+                raise ValueError(
+                    f"Refusing to overwrite non-empty edition {pub_date} with an empty feed."
+                )
+        except (OSError, json.JSONDecodeError):
+            pass
 
     changed = _write_if_changed(edition_path, feed)
 

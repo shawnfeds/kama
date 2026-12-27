@@ -84,4 +84,12 @@ class FeedParserAndFilterTest {
         assertEquals(1, walkInLast7.size)
         assertEquals("2", walkInLast7[0].id)
     }
+
+    @Test
+    fun calendarDateValidationRejectsImpossibleDates() {
+        assertTrue(KamaViewModel.isValidCalendarDate("2026-12-27"))
+        org.junit.Assert.assertFalse(KamaViewModel.isValidCalendarDate("2026-02-30"))
+        org.junit.Assert.assertFalse(KamaViewModel.isValidCalendarDate("2026-13-01"))
+        org.junit.Assert.assertFalse(KamaViewModel.isValidCalendarDate("not-a-date"))
+    }
 }

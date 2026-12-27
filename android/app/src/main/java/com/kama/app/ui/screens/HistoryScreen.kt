@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import com.kama.app.ui.components.KamaBrandHeader
 import com.kama.app.ui.viewmodel.DatePreset
 import com.kama.app.ui.viewmodel.KamaUiState
+import com.kama.app.ui.viewmodel.KamaViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -24,6 +25,7 @@ fun HistoryScreen(
     onSelectEditionDate: (String) -> Unit
 ) {
     var customDateInput by remember { mutableStateOf(state.filters.customDate ?: "") }
+    var dateValidationError by remember { mutableStateOf<String?>(null) }
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
@@ -49,8 +51,12 @@ fun HistoryScreen(
             ) {
                 OutlinedTextField(
                     value = customDateInput,
-                    onValueChange = { customDateInput = it },
+                    onValueChange = {
+                        customDateInput = it
+                        dateValidationError = null
+                    },
                     label = { Text("Custom date (YYYY-MM-DD)") },
+                    isError = dateValidationError != null,
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(12.dp),
                     singleLine = true
@@ -58,14 +64,24 @@ fun HistoryScreen(
                 Button(
                     onClick = {
                         val trimmed = customDateInput.trim()
-                        if (trimmed.matches(Regex("^\\d{4}-\\d{2}-\\d{2}$"))) {
+                        if (KamaViewModel.isValidCalendarDate(trimmed)) {
+                            dateValidationError = null
                             onSelectEditionDate(trimmed)
+                        } else {
+                            dateValidationError = "Enter a valid calendar date in YYYY-MM-DD format."
                         }
                     },
                     shape = RoundedCornerShape(12.dp)
                 ) {
                     Text("Load")
                 }
+            }
+            if (dateValidationError != null) {
+                Text(
+                    text = dateValidationError!!,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.error
+                )
             }
 
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)

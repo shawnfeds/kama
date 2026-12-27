@@ -21,6 +21,11 @@ jobs:
       - working-directory: scraper
         run: pytest
 
+      - name: Validate repository data archive
+        env:
+          PYTHONPATH: ${{ github.workspace }}/scraper/src
+        run: python scraper/src/validation/validator.py --data-dir data
+
   website-tests:
     runs-on: ubuntu-latest
     steps:

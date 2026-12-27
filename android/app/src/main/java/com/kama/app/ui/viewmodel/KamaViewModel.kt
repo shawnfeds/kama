@@ -65,6 +65,8 @@ data class KamaUiState(
     val filters: FilterState = FilterState(),
     val sortOrder: SortOrder = SortOrder.LATEST_FIRST,
     val jobs: List<JobVacancy> = emptyList(),
+    val totalMatchingJobs: Int = 0,
+    val hasMoreJobs: Boolean = false,
     val allCachedJobs: List<JobVacancy> = emptyList(),
     val editionIndex: List<EditionIndexItem> = emptyList(),
     val bookmarkedIds: Set<String> = emptySet(),
@@ -72,6 +74,7 @@ data class KamaUiState(
     val updateState: UpdateCheckResult? = null,
     val isCheckingUpdate: Boolean = false,
     val isDownloadingUpdate: Boolean = false,
+    val downloadProgress: Float? = null,
     val updateMessage: String? = null
 )
 
@@ -84,6 +87,7 @@ class KamaViewModel(
     private val _searchQuery = MutableStateFlow("")
     private val _filters = MutableStateFlow(FilterState())
     private val _sortOrder = MutableStateFlow(SortOrder.LATEST_FIRST)
+    private val _visibleLimit = MutableStateFlow(PAGE_SIZE)
     private val _meta = MutableStateFlow(MetaState())
 
     private data class MetaState(
@@ -95,6 +99,7 @@ class KamaViewModel(
         val updateState: UpdateCheckResult? = null,
         val isCheckingUpdate: Boolean = false,
         val isDownloadingUpdate: Boolean = false,
+        val downloadProgress: Float? = null,
         val updateMessage: String? = null
     )
 
@@ -105,6 +110,7 @@ class KamaViewModel(
         _searchQuery,
         _filters,
         _sortOrder,
+        _visibleLimit,
         _meta
     ) { values ->
         @Suppress("UNCHECKED_CAST")
@@ -116,11 +122,13 @@ class KamaViewModel(
         val query = values[3] as String
         val filters = values[4] as FilterState
         val sort = values[5] as SortOrder
-        val meta = values[6] as MetaState
+        val visibleLimit = values[6] as Int
+        val meta = values[7] as MetaState
 
         val todayStr = todayProvider().toString()
         val latestDate = meta.latestEditionDate ?: allJobs.maxOfOrNull { it.publicationDate }
         val filtered = applySearchFilterSort(allJobs, query, filters, sort, latestDate, todayProvider())
+        val visibleJobs = filtered.take(visibleLimit)
 
         KamaUiState(
             isLoading = meta.isLoading,
@@ -131,7 +139,9 @@ class KamaViewModel(
             searchQuery = query,
             filters = filters,
             sortOrder = sort,
-            jobs = filtered,
+            jobs = visibleJobs,
+            totalMatchingJobs = filtered.size,
+            hasMoreJobs = visibleJobs.size < filtered.size,
             allCachedJobs = allJobs,
             editionIndex = meta.editionIndex,
             bookmarkedIds = bookmarkedIds,
@@ -139,6 +149,7 @@ class KamaViewModel(
             updateState = meta.updateState,
             isCheckingUpdate = meta.isCheckingUpdate,
             isDownloadingUpdate = meta.isDownloadingUpdate,
+            downloadProgress = meta.downloadProgress,
             updateMessage = meta.updateMessage
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), KamaUiState())
@@ -159,13 +170,14 @@ class KamaViewModel(
             val indexResult = repository.fetchEditionIndex()
 
             feedResult.fold(
-                onSuccess = { feed ->
+                onSuccess = { loadResult ->
+                    _visibleLimit.value = PAGE_SIZE
                     _meta.update {
                         it.copy(
                             isLoading = false,
-                            isOffline = false,
+                            isOffline = loadResult.isFromCache,
                             errorMessage = null,
-                            latestEditionDate = feed.edition.publicationDate,
+                            latestEditionDate = loadResult.feed.edition.publicationDate,
                             editionIndex = indexResult.getOrDefault(it.editionIndex)
                         )
                     }
@@ -185,13 +197,26 @@ class KamaViewModel(
     }
 
     fun loadEditionByDate(date: String) {
+        if (!isValidCalendarDate(date)) {
+            _meta.update {
+                it.copy(isLoading = false, errorMessage = "Invalid calendar date: $date")
+            }
+            return
+        }
         viewModelScope.launch {
             _meta.update { it.copy(isLoading = true, errorMessage = null) }
             val result = repository.loadEditionForDate(date)
             result.fold(
-                onSuccess = {
+                onSuccess = { loadResult ->
+                    _visibleLimit.value = PAGE_SIZE
                     _filters.update { f -> f.copy(datePreset = DatePreset.CUSTOM, customDate = date) }
-                    _meta.update { it.copy(isLoading = false, isOffline = false) }
+                    _meta.update {
+                        it.copy(
+                            isLoading = false,
+                            isOffline = loadResult.isFromCache,
+                            errorMessage = null
+                        )
+                    }
                 },
                 onFailure = { err ->
                     _meta.update {
@@ -202,21 +227,29 @@ class KamaViewModel(
         }
     }
 
+    fun loadMoreJobs() {
+        _visibleLimit.update { it + PAGE_SIZE }
+    }
+
     fun setSearchQuery(query: String) {
         _searchQuery.value = query
+        _visibleLimit.value = PAGE_SIZE
     }
 
     fun updateFilters(transform: (FilterState) -> FilterState) {
         _filters.update(transform)
+        _visibleLimit.value = PAGE_SIZE
     }
 
     fun resetFilters() {
         _filters.value = FilterState()
         _searchQuery.value = ""
+        _visibleLimit.value = PAGE_SIZE
     }
 
     fun setSortOrder(order: SortOrder) {
         _sortOrder.value = order
+        _visibleLimit.value = PAGE_SIZE
     }
 
     fun toggleBookmark(job: JobVacancy) {
@@ -235,19 +268,38 @@ class KamaViewModel(
         }
     }
 
-    fun downloadAndInstallUpdate(context: Context, url: String, fileName: String) {
+    fun downloadAndInstallUpdate(
+        context: Context,
+        url: String,
+        fileName: String,
+        sha256AssetUrl: String? = null
+    ) {
         viewModelScope.launch {
-            _meta.update { it.copy(isDownloadingUpdate = true, updateMessage = null) }
-            val res = updateManager.downloadApk(context, url, fileName)
+            _meta.update { it.copy(isDownloadingUpdate = true, downloadProgress = 0f, updateMessage = null) }
+            val res = updateManager.downloadApk(
+                context = context,
+                downloadUrl = url,
+                fileName = fileName,
+                sha256AssetUrl = sha256AssetUrl,
+                onProgress = { progress ->
+                    _meta.update { it.copy(downloadProgress = progress) }
+                }
+            )
             res.fold(
                 onSuccess = { file ->
-                    _meta.update { it.copy(isDownloadingUpdate = false) }
-                    updateManager.launchPackageInstaller(context, file)
+                    _meta.update { it.copy(isDownloadingUpdate = false, downloadProgress = 1f) }
+                    val launchRes = updateManager.launchPackageInstaller(context, file)
+                    launchRes.onFailure { err ->
+                        _meta.update {
+                            it.copy(updateMessage = err.message ?: "Unable to launch installer")
+                        }
+                    }
                 },
                 onFailure = { err ->
                     _meta.update {
                         it.copy(
                             isDownloadingUpdate = false,
+                            downloadProgress = null,
                             updateMessage = err.message ?: "Download failed"
                         )
                     }
@@ -257,10 +309,17 @@ class KamaViewModel(
     }
 
     fun dismissUpdateDialog() {
-        _meta.update { it.copy(updateState = null, updateMessage = null) }
+        _meta.update { it.copy(updateState = null, downloadProgress = null, updateMessage = null) }
     }
 
     companion object {
+        const val PAGE_SIZE = 10
+
+        fun isValidCalendarDate(raw: String): Boolean =
+            runCatching {
+                LocalDate.parse(raw.trim())
+                true
+            }.getOrDefault(false)
         fun applySearchFilterSort(
             jobs: List<JobVacancy>,
             query: String,
