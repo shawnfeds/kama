@@ -1,0 +1,4601 @@
+{
+  "evaluatedAt": "2026-12-27T14:20:48Z",
+  "classifierVersion": "1.0.0",
+  "gitCommitSha": "f53c2343d0b4f7fa3e453541d2bb1ae2a09ff1d4",
+  "fixturesDir": "scraper\\tests\\fixtures\\pages",
+  "fixtures": [
+    {
+      "filename": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "width": 3530,
+      "height": 6191,
+      "sha256": "14ee99e566a05da657ecc91973c50e1e1e0cb5ea9e9fcd9a0cccd281c9419663"
+    },
+    {
+      "filename": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "width": 3519,
+      "height": 6191,
+      "sha256": "411cb7096c01679b55ef12dd4922eb4efdeee49759b46541c0dd2e18d728a97e"
+    },
+    {
+      "filename": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "width": 4016,
+      "height": 6191,
+      "sha256": "cfce622d2eb7d1868ee1255a1b7d9808c46339e41a61e32d0dd7c9b7a71d4f0a"
+    }
+  ],
+  "summary": {
+    "pagesProcessed": 3,
+    "regionsDetected": 398,
+    "confirmedJobs": 96,
+    "reviewRequired": 20,
+    "rejectedNonJobs": 282,
+    "extractedJobRecords": 96,
+    "ocrErrors": 0
+  },
+  "confidenceDistribution": {
+    "0.35-0.59": 20,
+    "0.60-0.79": 32,
+    "0.80-1.00": 346
+  },
+  "commonRejectionReasons": [
+    [
+      "No employment indicators found",
+      113
+    ],
+    [
+      "Property indicators matched (1)",
+      67
+    ],
+    [
+      "Property indicators matched (2)",
+      48
+    ],
+    [
+      "Property indicators matched (3)",
+      22
+    ],
+    [
+      "Business/tender indicators matched (1)",
+      9
+    ],
+    [
+      "Service advertisement indicators matched (1) without hiring intent",
+      5
+    ],
+    [
+      "Property indicators matched (4)",
+      5
+    ],
+    [
+      "Low OCR coherence; high symbol/noise ratio",
+      4
+    ],
+    [
+      "Matrimonial indicators matched (1)",
+      3
+    ],
+    [
+      "Course/training promotion matched (1) without faculty hiring",
+      2
+    ]
+  ],
+  "commonReviewReasons": [
+    [
+      "Below confirmation threshold; marked for review",
+      20
+    ],
+    [
+      "Ambiguous 'wanted' without clear job role or requirements",
+      1
+    ]
+  ],
+  "groundTruthMetrics": {
+    "status": "NOT AVAILABLE",
+    "reason": "Awaiting human ground-truth labels in ground-truth-worksheet.json",
+    "labelledCount": 0,
+    "excludedAmbiguousOrUnlabelled": 398,
+    "truePositives": null,
+    "falsePositives": null,
+    "falseNegatives": null,
+    "trueNegatives": null,
+    "precision": null,
+    "recall": null,
+    "f1Score": null
+  },
+  "confirmedCandidates": [
+    {
+      "regionId": "2026-12-24-r072",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        1551,
+        4829,
+        448,
+        312
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8565,
+      "classificationConfidence": 0.99,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: sales",
+        "Employment attributes (2)",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Urgently required Pharmacy\nSales Staff for D’Mello Chemist.and\nDruggist, Cavelossim. Minimum 2\nyear experience. Salary Rs.\n15,000/- onwards. 8855928664.\n2026034852",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r072-01",
+          "title": "Pharmacy",
+          "company": null,
+          "location": null,
+          "contactPhone": [
+            "+918855928664"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8033
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r073",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        1551,
+        5152,
+        448,
+        344
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8323,
+      "classificationConfidence": 0.62,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Job roles matched: cook",
+        "Employment attributes (1)",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Required. Day/ Night Reception\nsalary. 17000, Roomboys Salary\n15000, Assistants. cooks ‘Salary\n17000, Breakfast ‘cook: partime.\nContact Mayflower Beach Resort.\nTito’s. lane, Galangute, Baga. Between 10am to 4pm. Contact\n9822685690.",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r073-01",
+          "title": "Day/ Night Reception",
+          "company": "Contact Mayflower Beach Resort",
+          "location": "Baga, Goa",
+          "contactPhone": [
+            "+919822685690"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8411
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r075",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        1551,
+        5862,
+        448,
+        230
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.831,
+      "classificationConfidence": 0.92,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: field officer",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Urgently Required Field officer,\ntion available: Phone 7507481397,\n9777343241, 9096353001",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r075-01",
+          "title": "Field officer",
+          "company": null,
+          "location": null,
+          "contactPhone": [
+            "+917507481397",
+            "+919777343241",
+            "+919096353001"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.7155
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r077",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2050,
+        389,
+        449,
+        355
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.9015,
+      "classificationConfidence": 0.93,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: caretaker, office assistant",
+        "Employment attributes (1)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted caretaker for elderly lady\nin Margao. Contact- 9665004715\n2026036801\nWanted half day office assistant\n(10 to 1 p.m.) at Panjim for typing,\ndocument filing and outdoor work\nof Banks, Tax etc. whatsapp GV or\nmessage 982312225 /\n2026036938",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r077-01",
+          "title": "caretaker for elderly lady",
+          "company": null,
+          "location": "Panjim, Goa",
+          "contactPhone": [
+            "+919665004715"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8258
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r079",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2048,
+        916,
+        453,
+        189
+      ],
+      "layoutType": "bordered_box",
+      "sectionHeading": "HIRING",
+      "detectionConfidence": 0.9,
+      "ocrConfidence": 0.8493,
+      "classificationConfidence": 0.62,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Job roles matched: housekeeping",
+        "Employment attributes (1)",
+        "Contact details present",
+        "Job section heading: HIRING"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "2026056944:\nHiring Housekeeping Staff (Male/\ndates aged 21-40 years preferred,\nwith preference for applicants: from",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r079-01",
+          "title": "Housekeeping Staff (Male/",
+          "company": null,
+          "location": null,
+          "contactPhone": [],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.6497
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r081",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2050,
+        1503,
+        449,
+        191
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.9135,
+      "classificationConfidence": 0.7,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Job roles matched: accountant",
+        "Employment attributes (2)",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Need an Accountant Area- Navelim Margoa Goa Expected salary\ndepends on the experience but\nabove 15000. call 9763558340\n2026036948",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r081-01",
+          "title": "Need an Accountant Area- Navelim Margoa Goa Expected salary",
+          "company": null,
+          "location": "Goa",
+          "contactPhone": [
+            "+919763558340"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8317
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r083",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2050,
+        1706,
+        449,
+        496
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "EMPLOYMENT",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8996,
+      "classificationConfidence": 0.78,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Employment attributes (2)",
+        "Contact details present",
+        "Job section heading: EMPLOYMENT"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "We re Hiring Visa Executive fravel Diaries— Margao, Goa Looking\nfor a responsible, detail-oriented\ncandidate to handle visa processing, documentation, applications\nand client coordination. Prior experience preferred. Good communication and computer skills required.\nLocation: Davorlim, Margao Employment: Full-time/ Office-based\noalary: Based on experience. Contact: +91 9823828143\n2026036954",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r083-01",
+          "title": "We re Hiring Visa Executive fravel Diaries— Margao, Goa Looking",
+          "company": null,
+          "location": "Margao, Goa",
+          "contactPhone": [
+            "+919823828143"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8248
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r084",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2050,
+        2214,
+        449,
+        191
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8063,
+      "classificationConfidence": 0.8,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: cook",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted Male; Female -Gook, Assistant Cooks for A. International\nCafe Chain. In Panjim. Contact\n2026036963:",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r084-01",
+          "title": "Male; Female -Gook, Assistant Cooks for A. International",
+          "company": null,
+          "location": "Panjim, Goa",
+          "contactPhone": [],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.6281
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r085",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2050,
+        2416,
+        449,
+        191
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.9158,
+      "classificationConfidence": 0.97,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: dishwasher, helper, kitchen helper",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Urgent requirement for - dishwasher/ kitchen helper - waiterfor a\nrestaurant in Panjim contact number 9767319454\n2026036976",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r085-01",
+          "title": "Urgent requirement for",
+          "company": null,
+          "location": "Panjim, Goa",
+          "contactPhone": [
+            "+919767319454"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8329
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r086",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2050,
+        2619,
+        449,
+        431
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.9172,
+      "classificationConfidence": 0.85,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: accounts, clerk, housekeeping, receptionist",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Urgently hiring a Receptionist tor\na Hotel near Madgaon Railway Station. Contact: 8147408517\n2026036977\nWanted for Hotel at Margao 1. Assistant receptionist (Male) 2. Assistant accounts clerk(Female) 3.\nHousekeeping(female) 4. Roomboys Contact/ WhatsApp:\n9822156785.\n2026037024",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r086-01",
+          "title": "a Receptionist tor",
+          "company": "Wanted for Hotel",
+          "location": "Margao, Goa",
+          "contactPhone": [
+            "+918147408517",
+            "+919822156785"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8836
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r087",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2048,
+        2741,
+        453,
+        183
+      ],
+      "layoutType": "bordered_box",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.9,
+      "ocrConfidence": 0.9076,
+      "classificationConfidence": 0.73,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: accounts, clerk, receptionist"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "202003569 //\nWanted for Hotel at Margao 1. Assistant receptionist (Male) 2. Assistant accounts clerk(Female) 3.\nHousekeepina(female) 4. Room-",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r087-01",
+          "title": "Housekeepina(female) 4. Room",
+          "company": "Wanted for Hotel",
+          "location": "Margao, Goa",
+          "contactPhone": [],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.7288
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r088",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2050,
+        3061,
+        449,
+        317
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.7916,
+      "classificationConfidence": 0.8,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: driver",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "wanted Driver irom panjim Area\nContact 8308108395\nSiddhanath Hallmarking Centre,\nMargao requires Male ./ Female\ncandidate, 1 Nos. Contact:",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r088-01",
+          "title": "Driver irom panjim Area",
+          "company": null,
+          "location": "Panjim, Goa",
+          "contactPhone": [
+            "+918308108395"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.7708
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r089",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2050,
+        3390,
+        449,
+        584
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.7833,
+      "classificationConfidence": 0.85,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: f&b, front office, housekeeping, room boy",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "wanted a. Boy for Grocery shop,\ncete Goa. Cont No:. 8378972023\nUrgent requirements: for: 5 ‘star\nhotel calangute: Housekeeping-\nRoom Boy— Male- 10, F&B Ser-\nAssociate- 2, Front Office—Male -2,\nBakery—- Commi |. - 2 Must have\n- 9021905042",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r089-01",
+          "title": "a. Boy for Grocery shop",
+          "company": null,
+          "location": "Calangute, Goa",
+          "contactPhone": [
+            "+918378972023",
+            "+919021905042"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.7667
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r090",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2050,
+        3986,
+        449,
+        469
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.7841,
+      "classificationConfidence": 0.85,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: back office, cook, helper, kitchen helper",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted tandoor cook kitchen\nhelper and dish washer for om fast\nfood in Quepem’call.. 9834592117\nWe are Looking for.a Responsible\nand Hardworking. Back office staf\nWord. in our Medical. Company: at\n8378976506. Email: s a | e's: @a tr\nsanik:com\n2026037053",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r090-01",
+          "title": "tandoor cook kitchen",
+          "company": null,
+          "location": "Quepem, Goa",
+          "contactPhone": [
+            "+919834592117",
+            "+918378976506"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.7671
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r091",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2050,
+        4467,
+        449,
+        229
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.9352,
+      "classificationConfidence": 0.99,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: front office, office assistant",
+        "Employment attributes (2)",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Urgently Required Young Female\nFront Office Assistant. Day Job, Attractive Salary offered. Freshers\nWelcome too. Contact Hotel Miramar on 98222907338\n2026037054",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r091-01",
+          "title": "Young Female",
+          "company": "Welcome too. Contact Hotel",
+          "location": "Miramar, Goa",
+          "contactPhone": [],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.7426
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r092",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2050,
+        4707,
+        449,
+        191
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.7874,
+      "classificationConfidence": 0.85,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: counter sales, sales",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted Counter Sales Boys and\nsales Girls staying in and around\nPanjim. Contact Tel. Nos.\n9011937381 / 7875237942.\n2026037058",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r092-01",
+          "title": "Counter Sales Boys and",
+          "company": null,
+          "location": "Panjim, Goa",
+          "contactPhone": [
+            "+919011937381",
+            "+917875237942"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.7687
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r096",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2050,
+        5669,
+        449,
+        382
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8985,
+      "classificationConfidence": 0.67,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Job roles matched: marketing, office assistant, sales, sales executive",
+        "Employment attributes (1)",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Required Staff at Verna Goa. 1)\nsales Executives Automobiles-\nTraveller Marketing. 2) Electrical\nTechnicians Generators and Solar\nPower. 3) Engine and Automobile\nTechnicians. 4) Store and Office\nAssistant. Contact: 9765555937\nEmail: hr@kamatengineer\nsgoacom\n2026037070",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r096-01",
+          "title": "Staff at Verna Goa. 1)",
+          "company": null,
+          "location": "Verna, Goa",
+          "contactPhone": [
+            "+919765555937"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8243
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r097",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2550,
+        149,
+        481,
+        190
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.9383,
+      "classificationConfidence": 0.88,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: pharmacist",
+        "Employment attributes (1)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted a Male or Female experienced Pharmacist for a wellknown\npharmacy with attractive salary\npackage. Contact:9545363063\n2026037071",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r097-01",
+          "title": "a Male or Female experienced",
+          "company": null,
+          "location": null,
+          "contactPhone": [
+            "+919545363063"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.7692
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r098",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2550,
+        351,
+        481,
+        229
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.9286,
+      "classificationConfidence": 0.88,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: driver",
+        "Employment attributes (1)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted Drivers for Star Hotels\nPanjim Salary in hand 20000 +\nPF and ES! 4500 Life Guard Salary 20000 + ESI PF-4500. Contact: 9326114585/ 9822122209.\n2026037086",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r098-01",
+          "title": "Drivers for Star Hotels",
+          "company": "Wanted Drivers for Star Hotels",
+          "location": "Panjim, Goa",
+          "contactPhone": [
+            "+919326114585",
+            "+919822122209"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8893
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r100",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2550,
+        832,
+        481,
+        267
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8121,
+      "classificationConfidence": 0.99,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: beautician",
+        "Employment attributes (1)",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Urgently required beauticians tor\nCandidates with: minimum 2 years\nexperience may. ‘contact\n| 2026037088.",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r100-01",
+          "title": "beauticians tor",
+          "company": null,
+          "location": null,
+          "contactPhone": [],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.6311
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r101",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2550,
+        1110,
+        481,
+        229
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.94,
+      "classificationConfidence": 0.67,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Job roles matched: dental, dental assistant",
+        "Employment attributes (1)",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Required a Dental Assistant for a\nClinic in Curtorim. No Qualification\nrequired. Interested candidates can\ncontact 8412065145 (Preferably in\nand around Curtorim)\n2026037089",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r101-01",
+          "title": "a Dental Assistant for a",
+          "company": null,
+          "location": null,
+          "contactPhone": [
+            "+918412065145"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.77
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r105",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2549,
+        1993,
+        452,
+        186
+      ],
+      "layoutType": "bordered_box",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.9,
+      "ocrConfidence": 0.8906,
+      "classificationConfidence": 0.88,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: driver",
+        "Employment attributes (1)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "202603 /Q9D\nWanted Driver for goods carrier\nwith Professional licence, in or\naround Margao, Salary 17,000/-.\nContact 9764480501/",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r105-01",
+          "title": "Driver for goods carrier",
+          "company": null,
+          "location": "Margao, Goa",
+          "contactPhone": [
+            "+919764480501"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8203
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r107",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2550,
+        2745,
+        481,
+        343
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.9044,
+      "classificationConfidence": 0.93,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: maid, nanny",
+        "Employment attributes (1)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Urgently wanted live-in Nanny/\nmaid for Catholic family in Dubai\nexperienced to care for 1year old\nbaby, handle housework and\ncooking. Visa, stay & food provided. Goan’s preferred. Salary\nnegotiable. Contact:\n8805/65/03 ;\n2026037160 °",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r107-01",
+          "title": "live-in Nanny/",
+          "company": null,
+          "location": null,
+          "contactPhone": [],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.6772
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r109",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2550,
+        3340,
+        481,
+        229
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8679,
+      "classificationConfidence": 0.88,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: steward",
+        "Employment attributes (1)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted Experienced’ English :\nStewards for a Restaurant in :\nCalangute. Salary Rs 18000 with :\nfood and accommodation Contact: :\n9890036403\n2026037164 :",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r109-01",
+          "title": "Experienced’ English",
+          "company": null,
+          "location": "Calangute, Goa",
+          "contactPhone": [
+            "+919890036403"
+          ],
+          "contactEmail": [],
+          "salary": "Rs 18000",
+          "extractionConfidence": 0.884
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r110",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2550,
+        3580,
+        481,
+        306
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8873,
+      "classificationConfidence": 0.62,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Job roles matched: couple",
+        "Employment attributes (1)",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "A small Goan Family Is Looking :\nFor A Couple, (Man To Drive Car & :\nWife For House Work). A Fully Fur- :\nnished House Will Be Given For The :\nCouple To Stay For Free. Good Sal- :\nary. WhatsApp Details On :\n7020699427\n2026037165 :",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r110-01",
+          "title": "A small Goan Family Is Looking",
+          "company": null,
+          "location": null,
+          "contactPhone": [
+            "+917020699427"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8186
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r111",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2550,
+        3898,
+        481,
+        229
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.7817,
+      "classificationConfidence": 0.8,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: accounts",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Looking for an Office sitaif to :\nMaintain Paperwork; Accounts and :\ncoale Velsao/ MES etc Contact :",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r111-01",
+          "title": "Looking for an Office sitaif to",
+          "company": null,
+          "location": null,
+          "contactPhone": [],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.5408
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r114",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2550,
+        4734,
+        481,
+        229
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8605,
+      "classificationConfidence": 0.93,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: cook, helper",
+        "Employment attributes (1)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted Urgently Experienced :\nFull-Time and Part-Time Wait- :\ners, Cooks and Helpers Colva :\nsalcete Goa Contact: :\n9860858248\n2026037174 $",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r114-01",
+          "title": "Urgently Experienced",
+          "company": null,
+          "location": "Colva, Goa",
+          "contactPhone": [
+            "+919860858248"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8052
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-24-r116",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2550,
+        5215,
+        481,
+        316
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8024,
+      "classificationConfidence": 0.85,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: barista, sales, sales executive",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted sales Executive Female -\nin Stationery Store at St. Cruz, Goa. :\nContact - 8/66624314 :\n2026037177 *\nWanted Barista / Store Handling :\nat Cafe in Panjim, Goa. Contact - :\n3/66624314 :\n2026037178 :",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-24-p01-r116-01",
+          "title": "sales Executive Female",
+          "company": null,
+          "location": "Panjim, Goa",
+          "contactPhone": [],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.6262
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r077",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        1541,
+        4967,
+        448,
+        312
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8647,
+      "classificationConfidence": 0.92,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: sales",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Urgently required Pharmacy\nSales Staff for D’Mello Chemist and\nDruggist, Cavelossim. Minimum 2\n15,000/--onwards. 8855928664.",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r077-01",
+          "title": "Pharmacy",
+          "company": null,
+          "location": null,
+          "contactPhone": [
+            "+918855928664"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.7323
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r079",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        1541,
+        5646,
+        448,
+        229
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.81,
+      "classificationConfidence": 0.97,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: field officer, security",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Urgently Required Field officer,\nsecurity lady. guard Accommodation.available: Phone 7507481397,\n9777343241, 9096353001",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r079-01",
+          "title": "Field officer",
+          "company": null,
+          "location": null,
+          "contactPhone": [
+            "+917507481397",
+            "+919777343241",
+            "+919096353001"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.705
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r080",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        1538,
+        5845,
+        452,
+        223
+      ],
+      "layoutType": "bordered_box",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.9,
+      "ocrConfidence": 0.8854,
+      "classificationConfidence": 0.93,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: driver, helper",
+        "Employment attributes (1)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "20260363 /9\nWanted Truck/ Tempo Driver,\nEvent Lighting/ Sound Techs, Event\nHelpers for an Event Tech Company\nin Taleigao. Freshers can apply. Call\n8806014400",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r080-01",
+          "title": "Truck/ Tempo Driver",
+          "company": null,
+          "location": "Taleigao, Goa",
+          "contactPhone": [
+            "+918806014400"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8177
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r083",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2040,
+        874,
+        449,
+        267
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8344,
+      "classificationConfidence": 0.85,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: accounts, clerk, housekeeping, receptionist",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted for Hotel at Margao 1. Assistant receptionist (Male) 2. Assistant accounts clerk(Female) 3.\nHousekeeping(female) 4. Roomboys Contact/ Whats App:\n9822156785.\n2026037024",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r083-01",
+          "title": "Housekeeping(female) 4. Roomboys",
+          "company": "Wanted for Hotel",
+          "location": "Margao, Goa",
+          "contactPhone": [
+            "+919822156785"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8422
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r084",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2040,
+        1153,
+        449,
+        317
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.9241,
+      "classificationConfidence": 0.8,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: driver",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted Driver trom Panjim Area\nContact 8308108395\n2026037025\nSiddhanath Hallmarking Centre,\nMargao requires Male / Female\ncandidate, 1 Nos. Contact:\n8408089166\n2026037035",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r084-01",
+          "title": "Driver trom Panjim Area",
+          "company": null,
+          "location": "Panjim, Goa",
+          "contactPhone": [
+            "+918308108395",
+            "+918408089166"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.837
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r085",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2040,
+        1481,
+        449,
+        585
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8794,
+      "classificationConfidence": 0.99,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: f&b, front office, housekeeping, room boy",
+        "Employment attributes (2)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted a Boy for Grocery shop,\nMinimum 8th pass in Navelim Salcete Goa. Cont No:. 8378972023\n2026037036\nUrgent requirements for: 5 star\nhotel calangute Housekeeping—\nRoom Boy— Male— 10, F&B Service— Captain/ Steward — 5, Store\nAssociate- 2, Front Office— Male -2,\nBakery— Commi | - 2 Must have\nHotel Experience Salary best in industry Email us athr @theaven\nuecalangute com Mobile:\n- 9021905042\n2026037039",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r085-01",
+          "title": "a Boy for Grocery shop",
+          "company": null,
+          "location": "Calangute, Goa",
+          "contactPhone": [
+            "+918378972023",
+            "+919021905042"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8147
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r086",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2040,
+        2077,
+        449,
+        470
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.932,
+      "classificationConfidence": 0.85,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: back office, cook, helper, kitchen helper",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted tandoori! cook kitchen\nhelper and dish washer for om fast\nfood in Quepem call.. 9834592117\n2026037052\nWe are Looking for a Responsible\nand Hardworking Back office staff\nwith knowledge of Tally, Excel and\nWord in our Medical Company at\nTaleigao, Goa. Contact\n83/89/6506. Email:s ales @ar\nSanik.com\n2026037053",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r086-01",
+          "title": "tandoori! cook kitchen",
+          "company": null,
+          "location": "Quepem, Goa",
+          "contactPhone": [
+            "+919834592117"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.841
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r087",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2040,
+        2558,
+        449,
+        229
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.785,
+      "classificationConfidence": 0.8,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: front office",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Urgently Required Young. female\nFront Office-Assistant: Day Job; At-\nWelcome too: Contact Hotel Mira-",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r087-01",
+          "title": "Young. female",
+          "company": "Contact Hotel",
+          "location": null,
+          "contactPhone": [],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.5925
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r088",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2040,
+        2799,
+        449,
+        191
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.814,
+      "classificationConfidence": 0.85,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: counter sales, sales",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted Counter sales Boys and\nPanjim. Contact. Tel. Nos.\n2026037058:",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r088-01",
+          "title": "Counter sales Boys and",
+          "company": null,
+          "location": "Panjim, Goa",
+          "contactPhone": [],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.632
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r091",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2040,
+        3482,
+        449,
+        381
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8962,
+      "classificationConfidence": 0.67,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Job roles matched: marketing, office assistant, sales, sales executive",
+        "Employment attributes (1)",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Required Staff at Verna Goa. 1)\nsales Executives Automobiles-\nTraveller Marketing. 2) Electrical\nTechnicians Generators and Solar\nPower. 3) Engine and Automobile\nTechnicians. 4) Store and Office\nAssistant. Contact: 9765555937\nEmail: hr@kamatengineer\nsgoacom\n2026037070",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r091-01",
+          "title": "Staff at Verna Goa. 1)",
+          "company": null,
+          "location": "Verna, Goa",
+          "contactPhone": [
+            "+919765555937"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8231
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r092",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2040,
+        3876,
+        449,
+        191
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.9439,
+      "classificationConfidence": 0.88,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: pharmacist",
+        "Employment attributes (1)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted a Male or Female experienced Pharmacist for a wellknown\npharmacy with attractive salary\npackage. Contact:9545363063\n2026037071",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r092-01",
+          "title": "a Male or Female experienced",
+          "company": null,
+          "location": null,
+          "contactPhone": [
+            "+919545363063"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.7719
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r093",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2040,
+        4078,
+        449,
+        229
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.7856,
+      "classificationConfidence": 0.76,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: driver",
+        "Employment attributes (1)"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "wanted Drivers jor star hotels\nand ESI 4500 Life Guard Salary\n20000: + ESI PF-4500.. Contact:\n202603 2086:",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r093-01",
+          "title": "Drivers jor star hotels",
+          "company": null,
+          "location": null,
+          "contactPhone": [],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.5428
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r094",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2040,
+        4319,
+        449,
+        229
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8354,
+      "classificationConfidence": 0.97,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: field officer, security",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Urgently Required Field officer;\nsecurity lady’ guard Accommodation available Phone: 7507483697,\n2026037087:",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r094-01",
+          "title": "Field officer;",
+          "company": null,
+          "location": null,
+          "contactPhone": [
+            "+917507483697"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.7177
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r095",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2040,
+        4559,
+        449,
+        267
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8591,
+      "classificationConfidence": 0.99,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: beautician",
+        "Employment attributes (1)",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Urgently required beauticians for\nCandidates: with minimum. 2 years\n8208544315/ 9604952111",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r095-01",
+          "title": "beauticians for",
+          "company": null,
+          "location": null,
+          "contactPhone": [
+            "+918208544315",
+            "+919604952111"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8045
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r096",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2040,
+        4838,
+        449,
+        229
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8348,
+      "classificationConfidence": 0.67,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Job roles matched: dental, dental assistant",
+        "Employment attributes (1)",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Required a Dental Assistant tor a\nClinic: in Curtorim:. No ‘Qualification\nrequired. Interested candidates ‘can\ncontact 8412065145 (Preferably in\nand around Curtorim). |",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r096-01",
+          "title": "a Dental Assistant tor a",
+          "company": null,
+          "location": null,
+          "contactPhone": [
+            "+918412065145"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.7174
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r098",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2040,
+        5280,
+        449,
+        229
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.879,
+      "classificationConfidence": 0.93,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: housekeeping, receptionist",
+        "Employment attributes (1)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Urgently wanted experience\nhousekeeping staff plus female receptionist to work for a guesthouse\nin utorda. Contact 9112242233,\n9552924 /56\n2026037091",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r098-01",
+          "title": "experience",
+          "company": null,
+          "location": null,
+          "contactPhone": [
+            "+919112242233"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.7395
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r100",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2038,
+        5712,
+        453,
+        156
+      ],
+      "layoutType": "bordered_box",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.9,
+      "ocrConfidence": 0.8775,
+      "classificationConfidence": 0.8,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: driver",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted Driver for: goods catrier\nwith Professional licence, in or\nContact 9764480501/",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r100-01",
+          "title": "Driver for: goods catrier",
+          "company": null,
+          "location": null,
+          "contactPhone": [
+            "+919764480501"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.7388
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r102",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2540,
+        369,
+        472,
+        231
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8679,
+      "classificationConfidence": 0.88,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: steward",
+        "Employment attributes (1)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted Experienced’ English\nstewards for a Restaurant in\nCalangute. Salary Rs 18000 with\nfood and accommodation Contact:\n9890036403\n2026037164",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r102-01",
+          "title": "Experienced’ English",
+          "company": null,
+          "location": "Calangute, Goa",
+          "contactPhone": [
+            "+919890036403"
+          ],
+          "contactEmail": [],
+          "salary": "Rs 18000",
+          "extractionConfidence": 0.8839
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r104",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2540,
+        931,
+        472,
+        231
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8691,
+      "classificationConfidence": 0.97,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: accounts, office staff",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Looking for an Office Staff to\nMaintain Paperwork, Accounts and\nExcel in and around Cortalim /Sancoale Velsao/ MES etc Contact:-\n9762709440\n2026037170",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r104-01",
+          "title": "Looking for an Office Staff to",
+          "company": null,
+          "location": "Cortalim, Goa",
+          "contactPhone": [
+            "+919762709440"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8096
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r107",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2540,
+        1736,
+        472,
+        193
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.92,
+      "classificationConfidence": 0.93,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: helper, waiter",
+        "Employment attributes (1)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted Urgently Experienced\nFull-Time and Part-Time Waiters,\nGooks and Helpers Colva Salcete\nGoa Contact: 9860858248\n2026037174",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r107-01",
+          "title": "Urgently Experienced",
+          "company": null,
+          "location": "Colva, Goa",
+          "contactPhone": [
+            "+919860858248"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.835
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r111",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2540,
+        3015,
+        472,
+        270
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "VACANCIES",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8961,
+      "classificationConfidence": 0.93,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: shift head, team member",
+        "Employment attributes (1)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted team member, shift heads\nfor Marc Brown cake shop and cafe\nat Gogol, Margao. Morning and\nevening shift vacancies. Attractive\noalary and benifits. Call on\n8888265999\n2026037191",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r111-01",
+          "title": "team member, shift heads",
+          "company": null,
+          "location": "Margao, Goa",
+          "contactPhone": [
+            "+918888265999"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.823
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r112",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2540,
+        3296,
+        472,
+        347
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.9228,
+      "classificationConfidence": 0.8,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: maid",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted— Live-in Christian Housekeeper/ Maid Looking for a Christian\nlady to stay in and take care of\nhousehold duties in and around Panjim, Goa. Interested candidates may\ncontact: 9096582323 for more details, please contact during daytime\nhours only. Strictly no calls at night.\n2026037194",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r112-01",
+          "title": "— Live-in Christian Housekeeper/ Maid Looking for a Christian",
+          "company": null,
+          "location": "Panjim, Goa",
+          "contactPhone": [
+            "+919096582323"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8364
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r113",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2540,
+        3655,
+        472,
+        424
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.9118,
+      "classificationConfidence": 0.81,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: clerk, marketing, office boy, office executive",
+        "Employment attributes (1)"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted Office Executive, Receptionist Clerk, Marketing Executive,\nTele Caller & Office Boy-Girl. Salary\naround 15000 to 25000, Timings 9\nto 6.30. Experienced candidates attend interview at 10.am to 12.00 or\n4 to 6 within 3days at GCC, 104,\nFirst Floor, Avove Navtara Restaurant, Opp KTC Bustand, Margao.\nWA cv on 98501-44444\n2026037 202",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r113-01",
+          "title": "Office Executive, Receptionist Clerk, Marketing Executive",
+          "company": null,
+          "location": "Margao, Goa",
+          "contactPhone": [
+            "+919850144444"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8309
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r114",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2540,
+        4091,
+        472,
+        307
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.9303,
+      "classificationConfidence": 0.8,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: helper",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted urgently Pizza maker\nmale/ female who has the knowledge on Pizza cooking on woodfire.\nAlso require one Helper. Near\nChristo Rie Chapel, Betalbatim.\nPlease contact 8380009528 or\n9763680683.\n2026037203",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r114-01",
+          "title": "urgently Pizza maker",
+          "company": null,
+          "location": null,
+          "contactPhone": [
+            "+918380009528",
+            "+919763680683"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.7652
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r115",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2540,
+        4410,
+        472,
+        192
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8947,
+      "classificationConfidence": 0.85,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: cook, dishwasher, maid, waiter",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted cook waiter Dishwasher\nhouse Maid in around panjim food\naccommodations provided call\n9822102472\n2026037210",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r115-01",
+          "title": "cook waiter Dishwasher",
+          "company": null,
+          "location": "Panjim, Goa",
+          "contactPhone": [
+            "+919822102472"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8223
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r116",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2540,
+        4614,
+        472,
+        385
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WALK IN INTERVIEW",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.9264,
+      "classificationConfidence": 0.99,
+      "adCategory": "walk_in_interview",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (2)",
+        "Job roles matched: teacher",
+        "Employment attributes (1)",
+        "Contact details present",
+        "Job section heading: WALK IN INTERVIEW"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted O01 Trained Graduate\nTeacher with B.A., B.Ed. (Eng/Soc\nocience) against CCL. 2) 01 Art\nEducation Instructor (Western Music) with Grade 5 from recognized\nuniversity. Walk in interview on\n29.12 2026 at 9.00 a.m Mount\nMary’s H/s, Chinchinim along with\napplication and testimonials.\n2026037265",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r116-01",
+          "title": "O01 Trained Graduate",
+          "company": null,
+          "location": null,
+          "contactPhone": [],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.6882
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r117",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2540,
+        5011,
+        472,
+        231
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8739,
+      "classificationConfidence": 0.85,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: b.pharm, d.pharm",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted D.Pharm or B.Pharm candidate to work in Royal Hospital,\nMargao. Contact 8308800237 or\nsendCVonroyalhosptalm\nargao@gmail.com.\n2026037274",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r117-01",
+          "title": "Margao",
+          "company": "Wanted D.Pharm or B.Pharm candidate to work in Royal Hospital",
+          "location": "Margao, Goa",
+          "contactPhone": [
+            "+918308800237"
+          ],
+          "contactEmail": [
+            "argao@gmail.com"
+          ],
+          "salary": null,
+          "extractionConfidence": 0.9369
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r118",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2540,
+        5253,
+        472,
+        154
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8181,
+      "classificationConfidence": 0.99,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: civil, engineer",
+        "Employment attributes (1)",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "looking for civil engineer with 3-9\nyears of experience in south goa\ncontact 9/76/88 /7549\n2026037277",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r118-01",
+          "title": "looking for civil engineer with 3-9",
+          "company": null,
+          "location": "South Goa, Goa",
+          "contactPhone": [],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.7091
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r119",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2540,
+        5419,
+        472,
+        269
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8954,
+      "classificationConfidence": 0.97,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: marketing, sales",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Requirement for sales Marketing\nLocation: Zuarinagar. Plot No. D-2,\n28, GIDC Industrial Estate Zuarinagar, Sancoale Goa- 403726 Interested Candidates Call:\n9834681957.\n2026037278",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r119-01",
+          "title": "Requirement for sales Marketing",
+          "company": null,
+          "location": "Goa",
+          "contactPhone": [
+            "+919834681957"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8227
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r120",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2540,
+        5700,
+        472,
+        193
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.933,
+      "classificationConfidence": 0.85,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: dental, dental assistant, receptionist",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted Female Dental Assistant /\nReceptionist for Dental Clinic in\nMargao from in or around Margao\n9423058084 / 8408021651.\n2026037284",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r120-01",
+          "title": "Female Dental Assistant /",
+          "company": "Receptionist for Dental Clinic",
+          "location": "Margao, Goa",
+          "contactPhone": [
+            "+919423058084",
+            "+918408021651"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8915
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r122",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        3039,
+        126,
+        451,
+        271
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8842,
+      "classificationConfidence": 0.8,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: waiter",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted Urgently Waiter/ Waltress to Furtado Restaurant Sernabatim, South Goa. Five Kilometers\nfrom Margao Railway Station. Food\nand Accommodation — provided.\nContact: 9604251535/\n9899166911.",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r122-01",
+          "title": "from Margao Railway Station. Food",
+          "company": null,
+          "location": "Margao, Goa",
+          "contactPhone": [
+            "+919604251535",
+            "+919899166911"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8171
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r123",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        3039,
+        421,
+        451,
+        233
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8342,
+      "classificationConfidence": 0.99,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: data entry",
+        "Employment attributes (1)",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Looking for Data Entry Operator.\nFresher. 12 Passed. and Above.\nAround Margao Colva Surrounded\nAréa. For Supermarket in Golva.\n94m to Bom “Call” 7507732355.",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r123-01",
+          "title": "Looking for Data Entry Operator",
+          "company": null,
+          "location": "Margao, Goa",
+          "contactPhone": [
+            "+917507732355"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.7921
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r125",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        3039,
+        1017,
+        451,
+        328
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "HIRING",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.7839,
+      "classificationConfidence": 0.97,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: cook, f&b, front office, room boy",
+        "Contact details present",
+        "Job section heading: HIRING"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "202605 4209,\nUrgent Hiring staff below position\nfrom: Goa, Calangute- Hotel., Front\noffice Associate, Room Boy/\nTandoor .cook;. F&B Steward Contact: 7798986046",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r125-01",
+          "title": "staff below position",
+          "company": "Goa, Calangute- Hotel",
+          "location": "Calangute, Goa",
+          "contactPhone": [
+            "+917798986046"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.817
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r126",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        3039,
+        1359,
+        451,
+        284
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8028,
+      "classificationConfidence": 0.93,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: helper, security, waiter",
+        "Employment attributes (1)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Experienced Waiter Altchnen\nHelper & Security wanted for a\nRestaurant In South Goa. good salary. Food. & Accommodation ‘provided. Call 9657719242,\n7499406765\n2026037294",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r126-01",
+          "title": "Experienced Waiter Altchnen",
+          "company": null,
+          "location": "South Goa, Goa",
+          "contactPhone": [
+            "+919657719242",
+            "+917499406765"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.7764
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r127",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        3039,
+        1657,
+        451,
+        161
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.84,
+      "classificationConfidence": 0.8,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: driver",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "wanted a Driver to drive Automatic. Gar‘around Margao. Contact:\n| 2026037299:",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r127-01",
+          "title": "a Driver to drive Automatic. Gar‘around Margao",
+          "company": null,
+          "location": "Margao, Goa",
+          "contactPhone": [],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.645
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r128",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        3039,
+        1833,
+        451,
+        489
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "HIRING",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8764,
+      "classificationConfidence": 0.99,
+      "adCategory": "internship_apprenticeship",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: trainee",
+        "Employment attributes (2)",
+        "Contact details present",
+        "Job section heading: HIRING"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Apex: Packing Products Pvt Lid,\nKundaim Industrial Estate Goa. is\nhiring Trainee Machine Operator-\nProduction, Qualification-ITI/ Diploma/ Graduate (BGom/ BSc/ BA).\nFreshers: only: Looking for smart &\nsend your details to h r2@a pe x\npacking inWhatsapp-\n9689080827",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r128-01",
+          "title": "Apex: Packing Products Pvt Lid",
+          "company": null,
+          "location": "Kundaim, Goa",
+          "contactPhone": [
+            "+919689080827"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8882
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r129",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        3041,
+        1915,
+        448,
+        156
+      ],
+      "layoutType": "bordered_box",
+      "sectionHeading": "HIRING",
+      "detectionConfidence": 0.9,
+      "ocrConfidence": 0.7941,
+      "classificationConfidence": 0.96,
+      "adCategory": "internship_apprenticeship",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: trainee",
+        "Employment attributes (2)",
+        "Job section heading: HIRING"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "hiring Trainee. Machine Operator-\nProduction, Qualification-ITI/ Diploma/ Graduate (BCom/ BSc/ BA).\nFreshers: only: Looking for smart.&",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r129-01",
+          "title": "Trainee. Machine Operator",
+          "company": null,
+          "location": null,
+          "contactPhone": [],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.6221
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r131",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        3039,
+        2716,
+        451,
+        188
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.89,
+      "classificationConfidence": 0.99,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: helper, kitchen helper",
+        "Employment attributes (2)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted Kitchen Helpers for Gatering Business in Benaulim. Salary\nwill be provided on daily basis.\nContact: 9822128906,\n83990703309.",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r131-01",
+          "title": "Kitchen Helpers for Gatering Business in Benaulim. Salary",
+          "company": null,
+          "location": "Benaulim, Goa",
+          "contactPhone": [
+            "+919822128906"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.895
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r132",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        3039,
+        2928,
+        451,
+        369
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8991,
+      "classificationConfidence": 0.99,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (2)",
+        "Job roles matched: accounts, gst, tally",
+        "Employment attributes (2)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "202603 (314\nWanted Accounts Assistant B.\nCom Graduate Having 2-3 years’\nExperience with Knowledge of Tally,\nGST returns etc for office in Patto\nPanaji. Send resume onscs.con\nsultanc y26@gmail.com\nor Whtsapp on 9325049474.\n2026037318",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r132-01",
+          "title": "Accounts Assistant B",
+          "company": null,
+          "location": "Panaji, Goa",
+          "contactPhone": [
+            "+919325049474"
+          ],
+          "contactEmail": [
+            "y26@gmail.com"
+          ],
+          "salary": null,
+          "extractionConfidence": 0.8996
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r133",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        3039,
+        3312,
+        451,
+        406
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8315,
+      "classificationConfidence": 0.96,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: engineer",
+        "Employment attributes (2)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Urgently Wanted Computer naraware & Networking Engineer, with\nKnowledge of hardware Trouble-\nShooting, Networking, CCTV, etc.\nQualification ITl/ BCA Diploma\nHolders, having 1-2 yrs Experience\nfor Verna office. sc s consulta\nnc y26@gmail.com or Whtsapp on 9325049474\n2026037319",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r133-01",
+          "title": "Computer naraware & Networking Engineer, with",
+          "company": null,
+          "location": "Verna, Goa",
+          "contactPhone": [
+            "+919325049474"
+          ],
+          "contactEmail": [
+            "y26@gmail.com"
+          ],
+          "salary": null,
+          "extractionConfidence": 0.8658
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-25-r134",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        3039,
+        3732,
+        451,
+        285
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.9173,
+      "classificationConfidence": 0.99,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: office assistant",
+        "Employment attributes (2)",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "oales Gum Office Assistant (Male/\nFemale) for office in Panaji/ Verna.\nGraduate with 1yr exp. or fresher\nmay apply, Send resume @ scs.\nconsultancy26@gmail.com or\nWhtsapp on 93250494 74\n2026037320",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-25-p02-r134-01",
+          "title": "oales Gum Office Assistant (Male/",
+          "company": null,
+          "location": "Panaji, Goa",
+          "contactPhone": [],
+          "contactEmail": [
+            "consultancy26@gmail.com"
+          ],
+          "salary": null,
+          "extractionConfidence": 0.9087
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r082",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2038,
+        681,
+        450,
+        312
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "SITUATIONS VACANT",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8528,
+      "classificationConfidence": 0.85,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (2)",
+        "Employment attributes (2)",
+        "Contact details present",
+        "Job section heading: SITUATIONS VACANT"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "| SITUATIONS VACANT |\nUrgently required Pharmacy\noales Staff for D’Mello Chemist and\nDruggist, Cavelossim. Minimum 2\nyear experience. Salary Rs.\n15,000/- onwards. 8855928664.\n2026034852",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r082-01",
+          "title": "SITUATIONS VACANT",
+          "company": null,
+          "location": null,
+          "contactPhone": [
+            "+918855928664"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8014
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r083",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2038,
+        1005,
+        450,
+        230
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8826,
+      "classificationConfidence": 0.97,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: field officer, security, security guard, supervisor",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Urgently Required Field officer,\nsecurity supervisor, security guard,\nsecurity lady guard Accommodation available Phone 7507481397,\n9777343241, 9096353001\n2026036379",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r083-01",
+          "title": "Field officer",
+          "company": null,
+          "location": null,
+          "contactPhone": [
+            "+917507481397",
+            "+919777343241",
+            "+919096353001"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.7413
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r086",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2038,
+        1807,
+        450,
+        192
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.817,
+      "classificationConfidence": 0.88,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: office assistant",
+        "Employment attributes (1)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted an Office Assistant (F)\nwith experience to work for an OTfice in Quepem. Contact:\n17174059762 / 7774059757.\n2026036951",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r086-01",
+          "title": "an Office Assistant (F)",
+          "company": null,
+          "location": "Quepem, Goa",
+          "contactPhone": [
+            "+917774059757"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.7835
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r087",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2038,
+        2011,
+        450,
+        395
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.9193,
+      "classificationConfidence": 0.99,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (2)",
+        "Job roles matched: front office, office assistant",
+        "Employment attributes (2)",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted a Boy for Grocery shop,\nMinimum 8th pass in Navelim Salcete Goa. Cont No:. 8378972023\n2026037036\nUrgently Required Young Female\nFront Office Assistant. Day Job, Attractive Salary offered. Freshers\nWelcome too. Contact Hotel Miramar on 9822290738\n2026037055",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r087-01",
+          "title": "a Boy for Grocery shop",
+          "company": "Welcome too. Contact Hotel",
+          "location": "Miramar, Goa",
+          "contactPhone": [
+            "+918378972023",
+            "+919822290738"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8846
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r089",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2038,
+        2698,
+        450,
+        191
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.9245,
+      "classificationConfidence": 0.97,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: billing, office staff, sales",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Urgently required Office Staff (F)\n- Sales/ Computer billing @ Pharma Wholesale Margao - 5 post.\nWhatsApp CV on: 9579651779\n2026037073",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r089-01",
+          "title": "Office Staff (F)",
+          "company": null,
+          "location": "Margao, Goa",
+          "contactPhone": [
+            "+919579651779"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8373
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r090",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2038,
+        2901,
+        450,
+        230
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8214,
+      "classificationConfidence": 0.97,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: field officer, security",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Urgently Required. Field officer,\nsecurity lady guard Accommodation available Phone 7507483697,\n7507481397, 9096353001.",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r090-01",
+          "title": "Field officer",
+          "company": null,
+          "location": null,
+          "contactPhone": [
+            "+917507483697",
+            "+917507481397",
+            "+919096353001"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.7107
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r093",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2038,
+        3549,
+        450,
+        307
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.7943,
+      "classificationConfidence": 0.67,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Job roles matched: maid, nanny",
+        "Employment attributes (1)",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Urgently -wanied Jive-in Nanny/\nmaid for Catholic family. in Dubai\nexperienced ‘to care. for 1year old\ning. Visa, stay & food provided.\nGoan’s preferred. Salary negotiable. Contact: 8805765703\n2026037160",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r093-01",
+          "title": "Urgently -wanied Jive-in Nanny/",
+          "company": null,
+          "location": null,
+          "contactPhone": [
+            "+918805765703"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.7722
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r094",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2038,
+        3868,
+        450,
+        231
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8553,
+      "classificationConfidence": 0.62,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Job roles matched: cook",
+        "Employment attributes (1)",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Indian. Ghinese Cook with experience. required for a. Restaurant In\nSouth Goa.. Food & Accommoda-\n7499406765",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r094-01",
+          "title": "Indian. Ghinese Cook with experience. required for a. Restaurant In",
+          "company": null,
+          "location": "South Goa, Goa",
+          "contactPhone": [
+            "+917499406765"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8026
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r095",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2038,
+        4110,
+        450,
+        230
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8725,
+      "classificationConfidence": 0.88,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: steward",
+        "Employment attributes (1)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted Experienced = English\nstewards for a Restaurant in\nCalangute. Salary Rs 18000 with\nfood and accommodation Contact:\n9890036403\n2026037164",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r095-01",
+          "title": "Experienced = English",
+          "company": null,
+          "location": "Calangute, Goa",
+          "contactPhone": [
+            "+919890036403"
+          ],
+          "contactEmail": [],
+          "salary": "Rs 18000",
+          "extractionConfidence": 0.8862
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r096",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2038,
+        4352,
+        450,
+        307
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8386,
+      "classificationConfidence": 0.92,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: couple",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "A small Goan Family Is Looking\nFor A Couple, (Man: To Drive Car &\nWife For House Work). A Fully. Fur-\n7020699427",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r096-01",
+          "title": "A small Goan Family Is Looking",
+          "company": null,
+          "location": null,
+          "contactPhone": [
+            "+917020699427"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.7193
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r097",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2038,
+        4670,
+        450,
+        230
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.85,
+      "classificationConfidence": 0.97,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: accounts, office staff",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Looking for an Office staff to\nMaintain. Paperwork, Accounts and\n9762709440",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r097-01",
+          "title": "Looking for an Office staff to",
+          "company": null,
+          "location": null,
+          "contactPhone": [
+            "+919762709440"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.725
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r099",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2038,
+        5154,
+        450,
+        191
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8725,
+      "classificationConfidence": 0.85,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: cook, helper",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted Urgently Experienced\nCooks and Helpers Colva Salcete\nGoa Contact: 9860858248\n2026037174:",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r099-01",
+          "title": "Urgently Experienced",
+          "company": null,
+          "location": "Colva, Goa",
+          "contactPhone": [
+            "+919860858248"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8113
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r103",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2539,
+        431,
+        449,
+        273
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "VACANCIES",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8879,
+      "classificationConfidence": 0.99,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: shift head, team member",
+        "Employment attributes (2)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted team member, shift heads\nfor Marc Brown cake shop and cafe\nat Gogol, Margao. Morning and\nevening shift vacancies. Attractive\nsalary and benifits. Call on\n8888265999\n2026037191",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r103-01",
+          "title": "team member, shift heads",
+          "company": null,
+          "location": "Margao, Goa",
+          "contactPhone": [
+            "+918888265999"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8189
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r104",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2539,
+        717,
+        449,
+        273
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WALK-IN INTERVIEW",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.9193,
+      "classificationConfidence": 0.97,
+      "adCategory": "walk_in_interview",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: data entry, office assistant",
+        "Contact details present",
+        "Job section heading: WALK-IN INTERVIEW"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted: data entry operator/ office assistant Walk-in Interview Location: Gi Meera Residency, Next\nto BOI ATM, St. Inez, Panaji- Goa\nContact: 888882 /484/\n9518779301\n2026037193",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r104-01",
+          "title": "to BOI ATM, St. Inez, Panaji- Goa",
+          "company": null,
+          "location": "Panaji, Goa",
+          "contactPhone": [
+            "+919518779301"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8346
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r106",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2539,
+        1406,
+        449,
+        430
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.9334,
+      "classificationConfidence": 0.81,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: clerk, marketing, office boy, office executive",
+        "Employment attributes (1)"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted Office Executive, Receptionist Clerk, Marketing Executive,\nTele Caller & Office Boy-Girl. Salary\naround 15000 to 25000, Timings 9\nto 6.30. Experienced candidates attend interview at 10.am to 12.00 or\n4 to 6 within 3days at GCC, 104,\nFirst Floor, Avove Navtara Restaurant, Opp KTC Bustand, Margao.\nWA cv on 98501-44444\n2026037 202",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r106-01",
+          "title": "Office Executive, Receptionist Clerk, Marketing Executive",
+          "company": null,
+          "location": "Margao, Goa",
+          "contactPhone": [
+            "+919850144444"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8417
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r107",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2539,
+        1848,
+        449,
+        314
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.7896,
+      "classificationConfidence": 0.8,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: helper",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted urgently: Pizza, maker\nedge on Pizza cooking on woodfiré.\nAlso. require oné: Helper: Near\nChristo Rie Chapel, Betalbatim.\nPlease contact 8380009528 or\n9763680683.\n2026037203",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r107-01",
+          "title": "urgently: Pizza, maker",
+          "company": null,
+          "location": null,
+          "contactPhone": [
+            "+918380009528",
+            "+919763680683"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.6948
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r108",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2539,
+        2174,
+        449,
+        195
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.916,
+      "classificationConfidence": 0.85,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: cook, dishwasher, maid, waiter",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted cook waiter Dishwasher\nhouse Maid in around panjim food\naccommodations provided call\n9822102472\n2026037210",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r108-01",
+          "title": "cook waiter Dishwasher",
+          "company": null,
+          "location": "Panjim, Goa",
+          "contactPhone": [
+            "+919822102472"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.833
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r109",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2539,
+        2382,
+        449,
+        234
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8784,
+      "classificationConfidence": 0.85,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: b.pharm, d.pharm",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted D.Pharm or B.Pharm candidate to work in Royal Hospital,\nMargao. Contact 8308800237 or\nsend CVonroyalhosptalm\nargao@gmail.com.\n2026037274",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r109-01",
+          "title": "Margao",
+          "company": "Wanted D.Pharm or B.Pharm candidate to work in Royal Hospital",
+          "location": "Margao, Goa",
+          "contactPhone": [
+            "+918308800237"
+          ],
+          "contactEmail": [
+            "argao@gmail.com"
+          ],
+          "salary": null,
+          "extractionConfidence": 0.9392
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r110",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2539,
+        2628,
+        449,
+        285
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8576,
+      "classificationConfidence": 0.85,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: civil, engineer, office boy",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "wanted office boy (Margao) contact 9822685843, 8668377300.\nlooking for civil engineer with 3-5\ncontact 9767887549 -",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r110-01",
+          "title": "office boy (Margao)",
+          "company": null,
+          "location": "Margao, Goa",
+          "contactPhone": [
+            "+919822685843",
+            "+918668377300",
+            "+919767887549"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8038
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r111",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2539,
+        2926,
+        449,
+        273
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.7961,
+      "classificationConfidence": 0.97,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: marketing, sales",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Requirement for sales. Marketing\nLocation: Zuarinagar. Plot No. D-2,\n28, GIDC Industrial Estate Zuariterested Candidates. Call:\n2026037278",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r111-01",
+          "title": "Requirement for sales. Marketing",
+          "company": null,
+          "location": null,
+          "contactPhone": [],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.5481
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r112",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2539,
+        3211,
+        449,
+        195
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.9285,
+      "classificationConfidence": 0.85,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: dental, dental assistant, receptionist",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted Female Dental Assistant /\nReceptionist for Dental Clinic in\nMargao from in or around Margao\n9423058084 / 8408021651.\n2026037284",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r112-01",
+          "title": "Female Dental Assistant /",
+          "company": "Receptionist for Dental Clinic",
+          "location": "Margao, Goa",
+          "contactPhone": [
+            "+919423058084",
+            "+918408021651"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8892
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r113",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2539,
+        3419,
+        449,
+        312
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.9081,
+      "classificationConfidence": 0.8,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: waiter",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted Urgently Waiter/ Wailtress to Furtado Restaurant Sernabatim, South Goa. Five Kilometers\nfrom Margao Railway Station. Food\nand Accommodation — provided.\nContact: 9604251535/\n9822166911.\n2026037285",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r113-01",
+          "title": "from Margao Railway Station. Food",
+          "company": null,
+          "location": "Margao, Goa",
+          "contactPhone": [
+            "+919604251535",
+            "+919822166911"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8291
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r117",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2539,
+        4641,
+        449,
+        273
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "HIRING",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8668,
+      "classificationConfidence": 0.97,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: chambermaid, cook, f&b, front office",
+        "Contact details present",
+        "Job section heading: HIRING"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Urgent Hiring staff below position\nfrom Goa, Calangute- Hotel. Front\noffice Associate, Room _ Boy/\nChambermaid, Indian/\nTandoor cook, F&B Steward Contact: 7//98986946\n2026037290",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r117-01",
+          "title": "staff below position",
+          "company": "Goa, Calangute- Hotel",
+          "location": "Calangute, Goa",
+          "contactPhone": [],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.7084
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r118",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2539,
+        4927,
+        449,
+        273
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8256,
+      "classificationConfidence": 0.93,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: helper, kitchen helper, security, waiter",
+        "Employment attributes (1)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Experienced Waiter ,Kitchen\nHelper & Security wanted for a\nRestaurant In South Goa. good salary. Food & Accommodation provided. Call 9657/19242,\n1499406765\n2026037294",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r118-01",
+          "title": "Experienced Waiter ,Kitchen",
+          "company": null,
+          "location": "South Goa, Goa",
+          "contactPhone": [],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.6378
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r119",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2539,
+        5212,
+        449,
+        313
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8732,
+      "classificationConfidence": 0.81,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Job roles matched: delivery, driver",
+        "Employment attributes (3)",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Martins; rarm Fresh, Margao\nneeds Delivery: Driver, Salary. 22k;\nPart time. Stores: Assistant- salary\n12k (8.30 to 2:30).-Both should be\non WhatsApp: to 9890154232/\n7709603816.",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r119-01",
+          "title": "Martins; rarm Fresh, Margao",
+          "company": null,
+          "location": "Margao, Goa",
+          "contactPhone": [
+            "+919890154232",
+            "+917709603816"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8866
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r120",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2539,
+        5537,
+        449,
+        353
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.91,
+      "classificationConfidence": 0.96,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: office assistant",
+        "Employment attributes (2)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "Wanted Office Assistant M/F\nB.Com Graduate. knowledge of MS\nWord, Excel, website browsing,\nhandle day-to-day inventory related\nto electric bike showroom in Margao . Freshers apply. WhatsApp CV\n8080349950 infogoaevhou\nse@gmail.com.\n2026037306",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r120-01",
+          "title": "Office Assistant M/F",
+          "company": null,
+          "location": "Margao, Goa",
+          "contactPhone": [
+            "+918080349950"
+          ],
+          "contactEmail": [
+            "se@gmail.com"
+          ],
+          "salary": null,
+          "extractionConfidence": 0.905
+        }
+      ]
+    },
+    {
+      "regionId": "2026-12-26-r121",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2539,
+        5902,
+        449,
+        234
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8141,
+      "classificationConfidence": 0.99,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Job roles matched: helper, kitchen helper",
+        "Employment attributes (2)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [],
+      "ocrPreview": "wanted Kitchen Helpers. jor Gatering Business in Benaulim: Salary\nwill be provided.on daily basis:\nContact: 9822128906,",
+      "extractedJobs": [
+        {
+          "id": "job-2026-12-26-p03-r121-01",
+          "title": "Kitchen Helpers. jor Gatering Business in Benaulim: Salary",
+          "company": null,
+          "location": "Benaulim, Goa",
+          "contactPhone": [
+            "+919822128906"
+          ],
+          "contactEmail": [],
+          "salary": null,
+          "extractionConfidence": 0.8571
+        }
+      ]
+    }
+  ],
+  "reviewRequiredCandidates": [
+    {
+      "regionId": "2026-12-24-r063",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        1551,
+        2501,
+        448,
+        311
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.7987,
+      "classificationConfidence": 0.35,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [
+        "Ambiguous 'wanted' without clear job role or requirements",
+        "Below confirmation threshold; marked for review"
+      ],
+      "ocrPreview": "BEROLERTIESWIANIEDS\nWanted to purchase plot, part\nVerna, Nuvem, Majorda, Raia: clear\ntitle, Direct ‘owners -contact\n2026035872",
+      "extractedJobs": []
+    },
+    {
+      "regionId": "2026-12-24-r076",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2050,
+        149,
+        449,
+        179
+      ],
+      "layoutType": "bordered_box",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.9,
+      "ocrConfidence": 0.7936,
+      "classificationConfidence": 0.35,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "positiveEvidence": [
+        "Job roles matched: driver, helper"
+      ],
+      "negativeEvidence": [
+        "Below confirmation threshold; marked for review"
+      ],
+      "ocrPreview": "wanted [ruck Yempo Driver,\nEvent Lighting/‘Sound Techs, Event\nHelpers for an Event Tech Company",
+      "extractedJobs": []
+    },
+    {
+      "regionId": "2026-12-24-r078",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2050,
+        755,
+        449,
+        191
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.7863,
+      "classificationConfidence": 0.58,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Employment attributes (1)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [
+        "Below confirmation threshold; marked for review"
+      ],
+      "ocrPreview": "Wanted rielper Girl for printing\npress in: Margao. Age-below 35 yrs.\nTimings: 9.30am:to 6:00pm. Con-\n2026036944.",
+      "extractedJobs": []
+    },
+    {
+      "regionId": "2026-12-24-r093",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2050,
+        4909,
+        449,
+        229
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8471,
+      "classificationConfidence": 0.59,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "positiveEvidence": [
+        "Job roles matched: bar assistant, waiter",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [
+        "Below confirmation threshold; marked for review"
+      ],
+      "ocrPreview": "Night recepiionist:cum Bar Assistant Waiter and Waiter cum Roomcandolim. Pls. contact\n2026037060.",
+      "extractedJobs": []
+    },
+    {
+      "regionId": "2026-12-24-r099",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2550,
+        591,
+        481,
+        229
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.9116,
+      "classificationConfidence": 0.59,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "positiveEvidence": [
+        "Job roles matched: field officer, security, security guard, supervisor",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [
+        "Below confirmation threshold; marked for review"
+      ],
+      "ocrPreview": "Urgentiy Required Field officer,\nsecurity supervisor, security guard,\nsecurity lady guard Accommodation available Phone 7507483697,\n1507481397, 9096353001.\n2026037087",
+      "extractedJobs": []
+    },
+    {
+      "regionId": "2026-12-24-r102",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2550,
+        1351,
+        481,
+        191
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8464,
+      "classificationConfidence": 0.58,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Employment attributes (1)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [
+        "Below confirmation threshold; marked for review"
+      ],
+      "ocrPreview": "Wanted ariver to arive tourist\nbuses, for feel goa ‘tours and travals, attractive salary plus commission, contact owner 9822581353\n2026037090",
+      "extractedJobs": []
+    },
+    {
+      "regionId": "2026-12-24-r103",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2550,
+        1553,
+        481,
+        229
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.7843,
+      "classificationConfidence": 0.5,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "positiveEvidence": [
+        "Job roles matched: housekeeping",
+        "Employment attributes (1)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [
+        "Below confirmation threshold; marked for review"
+      ],
+      "ocrPreview": "Urgently wanted. experience\nhousekeeping staff plus female rein utorda. Contact 9112242233,\n9552924756\n2026037091",
+      "extractedJobs": []
+    },
+    {
+      "regionId": "2026-12-24-r104",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2550,
+        1793,
+        481,
+        230
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8453,
+      "classificationConfidence": 0.58,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Employment attributes (1)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [
+        "Below confirmation threshold; marked for review"
+      ],
+      "ocrPreview": "Wanted Part time female for a\nAdvocate cum. Notary .at Borda\nMargao. Preferably staying in\n9075940361.\n2026037095",
+      "extractedJobs": []
+    },
+    {
+      "regionId": "2026-12-24-r106",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2550,
+        2275,
+        481,
+        458
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8471,
+      "classificationConfidence": 0.42,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "positiveEvidence": [
+        "Job roles matched: teacher",
+        "Contact details present"
+      ],
+      "negativeEvidence": [
+        "Below confirmation threshold; marked for review"
+      ],
+      "ocrPreview": "Wanted ‘(one) Jrained Undergraduate’ Teacher B.A, B.Ed. to\nteach English & Social Science on\ncancy caused due to Extra Ordinary\nview on 30:12:2026 at 9.30 .a.m.\ntestimonials to the Headmistress,\nvam, Goa.\n2026037148",
+      "extractedJobs": []
+    },
+    {
+      "regionId": "2026-12-24-r115",
+      "sourceImage": "2026-12-24.jpg",
+      "editionDate": "2026-12-24",
+      "pageNumber": 1,
+      "bbox": [
+        2550,
+        4974,
+        481,
+        229
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.7804,
+      "classificationConfidence": 0.5,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "positiveEvidence": [
+        "Job roles matched: driver",
+        "Employment attributes (1)",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [
+        "Below confirmation threshold; marked for review"
+      ],
+      "ocrPreview": "Required. AG Wechanics— Hl with\n2-3 years: experience and Drivers’ :\nwith HMV/ LMV passenger badge: :\nfor a resort in. South Goa. Contact :",
+      "extractedJobs": []
+    },
+    {
+      "regionId": "2026-12-25-r082",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2040,
+        443,
+        449,
+        420
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8319,
+      "classificationConfidence": 0.53,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "positiveEvidence": [
+        "Hiring intent cues (2)",
+        "Employment attributes (1)"
+      ],
+      "negativeEvidence": [
+        "Below confirmation threshold; marked for review"
+      ],
+      "ocrPreview": "Wanted jemale executive for\ncompany based ‘near ‘municipal\ning masters: degree in: Arts/ ¢omdistinction at masters level. Salary\n40000/- ‘per month. Email CV and\nil .c.om",
+      "extractedJobs": []
+    },
+    {
+      "regionId": "2026-12-25-r089",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2040,
+        3001,
+        449,
+        229
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8143,
+      "classificationConfidence": 0.59,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "positiveEvidence": [
+        "Job roles matched: bar assistant, waiter",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [
+        "Below confirmation threshold; marked for review"
+      ],
+      "ocrPreview": "Night receptionisi.cum Bar Assistant Waiter and Waiter cum Roomboy for.a guesthouse: at Dando,\ncandolim. — Pls contact\n9920943182.\n2026037060:",
+      "extractedJobs": []
+    },
+    {
+      "regionId": "2026-12-25-r097",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2040,
+        5078,
+        449,
+        191
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8154,
+      "classificationConfidence": 0.58,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Employment attributes (1)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [
+        "Below confirmation threshold; marked for review"
+      ],
+      "ocrPreview": "wanted ariver to arive tourist\nels, attractive salary: plus.commission, contact owner 9822581353",
+      "extractedJobs": []
+    },
+    {
+      "regionId": "2026-12-25-r099",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        2040,
+        5521,
+        449,
+        191
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.9082,
+      "classificationConfidence": 0.58,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "positiveEvidence": [
+        "Hiring intent cues (1)",
+        "Employment attributes (1)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [
+        "Below confirmation threshold; marked for review"
+      ],
+      "ocrPreview": "Wanted Part time female for a Aqvocate cum Notary at Borda Margao. Preferably staying in around\nMargao. Contact: 9075940361.\n2026037095",
+      "extractedJobs": []
+    },
+    {
+      "regionId": "2026-12-25-r130",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        3039,
+        2336,
+        451,
+        365
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.7917,
+      "classificationConfidence": 0.58,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "positiveEvidence": [
+        "Job roles matched: office assistant",
+        "Employment attributes (2)",
+        "Contact details present"
+      ],
+      "negativeEvidence": [
+        "Below confirmation threshold; marked for review"
+      ],
+      "ocrPreview": "Wanted. ‘Office Assistant M/F\nB.Com Graduate: knowledge of MS\nWord, Excel, website’ browsing,\nhandle day-to-day inventory related\ngao . Freshers apply. WhatsApp.CV\n8080349950, infogoaevhou",
+      "extractedJobs": []
+    },
+    {
+      "regionId": "2026-12-25-r136",
+      "sourceImage": "2026-12-25.jpg",
+      "editionDate": "2026-12-25",
+      "pageNumber": 2,
+      "bbox": [
+        3039,
+        4416,
+        451,
+        229
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8633,
+      "classificationConfidence": 0.54,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "positiveEvidence": [
+        "Job roles matched: finance",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [
+        "Below confirmation threshold; marked for review"
+      ],
+      "ocrPreview": "Merry Ohristmas to all of us Nri\nCeitron C3 ( topmodel) 2023 ,white\nonly 2/1538km 24kmpit abs airbags\nps pw cd cl showroom condition\n(exchange consider/ Finance availahle) 9326811763.",
+      "extractedJobs": []
+    },
+    {
+      "regionId": "2026-12-26-r084",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2037,
+        1235,
+        453,
+        192
+      ],
+      "layoutType": "bordered_box",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.9,
+      "ocrConfidence": 0.8313,
+      "classificationConfidence": 0.42,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "positiveEvidence": [
+        "Job roles matched: driver",
+        "Contact details present"
+      ],
+      "negativeEvidence": [
+        "Below confirmation threshold; marked for review"
+      ],
+      "ocrPreview": "Wanted. Truck/ Tempo. Driver,\nEvent Lighting/Sound Techs;.Event\n2806014400",
+      "extractedJobs": []
+    },
+    {
+      "regionId": "2026-12-26-r091",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2037,
+        3131,
+        453,
+        157
+      ],
+      "layoutType": "bordered_box",
+      "sectionHeading": "WANTED",
+      "detectionConfidence": 0.9,
+      "ocrConfidence": 0.8283,
+      "classificationConfidence": 0.42,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "positiveEvidence": [
+        "Job roles matched: driver",
+        "Contact details present"
+      ],
+      "negativeEvidence": [
+        "Below confirmation threshold; marked for review"
+      ],
+      "ocrPreview": "Wanted. Driver for. goods carrier\nwith. Professional licence; in or\nContact 9764480501/",
+      "extractedJobs": []
+    },
+    {
+      "regionId": "2026-12-26-r100",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2038,
+        5357,
+        450,
+        307
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "HIRING",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8092,
+      "classificationConfidence": 0.5,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "positiveEvidence": [
+        "Job roles matched: driver",
+        "Employment attributes (1)",
+        "Job section heading: HIRING"
+      ],
+      "negativeEvidence": [
+        "Below confirmation threshold; marked for review"
+      ],
+      "ocrPreview": "Hiring driver: Full-Time stati. for\nlanguage:. Accommodation: provided. Send. resume: on WhatsApp",
+      "extractedJobs": []
+    },
+    {
+      "regionId": "2026-12-26-r102",
+      "sourceImage": "2026-12-26.jpg",
+      "editionDate": "2026-12-26",
+      "pageNumber": 3,
+      "bbox": [
+        2539,
+        146,
+        449,
+        273
+      ],
+      "layoutType": "column_split",
+      "sectionHeading": "URGENTLY REQUIRED",
+      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.8467,
+      "classificationConfidence": 0.54,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "positiveEvidence": [
+        "Job roles matched: driver",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "negativeEvidence": [
+        "Below confirmation threshold; marked for review"
+      ],
+      "ocrPreview": "Driver required jor home: use: heperience in Driving-Automati¢ Cars\nMust have: Valid: Driving License\nMargao: Contact: 9823611006",
+      "extractedJobs": []
+    }
+  ],
+  "ocrErrors": []
+}
