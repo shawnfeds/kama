@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.kama.app.data.local.ThemeMode
+import com.kama.app.data.local.ThemePreferenceStore
 import com.kama.app.data.model.EditionIndexItem
 import com.kama.app.data.model.JobVacancy
 import com.kama.app.data.repository.JobRepository
@@ -75,12 +77,20 @@ data class KamaUiState(
     val isCheckingUpdate: Boolean = false,
     val isDownloadingUpdate: Boolean = false,
     val downloadProgress: Float? = null,
-    val updateMessage: String? = null
+    val updateMessage: String? = null,
+    val themeMode: ThemeMode = ThemeMode.SYSTEM
 )
+
+enum class BackNavigationTarget {
+    CLOSE_DETAILS,
+    RETURN_HOME,
+    EXIT_APP
+}
 
 class KamaViewModel(
     private val repository: JobRepository,
     private val updateManager: UpdateManager,
+    private val themeStore: ThemePreferenceStore? = null,
     private val todayProvider: () -> LocalDate = { LocalDate.now() }
 ) : ViewModel() {
 
@@ -88,6 +98,7 @@ class KamaViewModel(
     private val _filters = MutableStateFlow(FilterState())
     private val _sortOrder = MutableStateFlow(SortOrder.LATEST_FIRST)
     private val _visibleLimit = MutableStateFlow(PAGE_SIZE)
+    private val _themeMode = MutableStateFlow(themeStore?.getThemeMode() ?: ThemeMode.SYSTEM)
     private val _meta = MutableStateFlow(MetaState())
 
     private data class MetaState(
@@ -111,6 +122,7 @@ class KamaViewModel(
         _filters,
         _sortOrder,
         _visibleLimit,
+        _themeMode,
         _meta
     ) { values ->
         @Suppress("UNCHECKED_CAST")
@@ -123,7 +135,8 @@ class KamaViewModel(
         val filters = values[4] as FilterState
         val sort = values[5] as SortOrder
         val visibleLimit = values[6] as Int
-        val meta = values[7] as MetaState
+        val themeMode = values[7] as ThemeMode
+        val meta = values[8] as MetaState
 
         val todayStr = todayProvider().toString()
         val latestDate = meta.latestEditionDate ?: allJobs.maxOfOrNull { it.publicationDate }
@@ -150,7 +163,8 @@ class KamaViewModel(
             isCheckingUpdate = meta.isCheckingUpdate,
             isDownloadingUpdate = meta.isDownloadingUpdate,
             downloadProgress = meta.downloadProgress,
-            updateMessage = meta.updateMessage
+            updateMessage = meta.updateMessage,
+            themeMode = themeMode
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), KamaUiState())
 
@@ -260,6 +274,11 @@ class KamaViewModel(
         viewModelScope.launch { repository.removeBookmark(jobId) }
     }
 
+    fun setThemeMode(mode: ThemeMode) {
+        _themeMode.value = mode
+        themeStore?.setThemeMode(mode)
+    }
+
     fun checkForUpdates() {
         viewModelScope.launch {
             _meta.update { it.copy(isCheckingUpdate = true, updateMessage = null) }
@@ -320,6 +339,13 @@ class KamaViewModel(
                 LocalDate.parse(raw.trim())
                 true
             }.getOrDefault(false)
+
+        fun resolveBackAction(hasSelectedJob: Boolean, isOnHomeTab: Boolean): BackNavigationTarget =
+            when {
+                hasSelectedJob -> BackNavigationTarget.CLOSE_DETAILS
+                !isOnHomeTab -> BackNavigationTarget.RETURN_HOME
+                else -> BackNavigationTarget.EXIT_APP
+            }
         fun applySearchFilterSort(
             jobs: List<JobVacancy>,
             query: String,
@@ -388,11 +414,15 @@ class KamaViewModel(
             }
         }
 
-        fun factory(repository: JobRepository, updateManager: UpdateManager): ViewModelProvider.Factory =
+        fun factory(
+            repository: JobRepository,
+            updateManager: UpdateManager,
+            themeStore: ThemePreferenceStore? = null
+        ): ViewModelProvider.Factory =
             object : ViewModelProvider.Factory {
                 @Suppress("UNCHECKED_CAST")
                 override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                    return KamaViewModel(repository, updateManager) as T
+                    return KamaViewModel(repository, updateManager, themeStore) as T
                 }
             }
     }

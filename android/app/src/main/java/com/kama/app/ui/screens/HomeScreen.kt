@@ -23,6 +23,7 @@ import com.kama.app.ui.components.DailyVacancySummaryCard
 import com.kama.app.ui.components.KamaBrandHeader
 import com.kama.app.ui.components.KamaJobCard
 import com.kama.app.ui.components.KamaSplashLoading
+import com.kama.app.ui.components.kamaInputColors
 import com.kama.app.ui.viewmodel.FilterState
 import com.kama.app.ui.viewmodel.KamaUiState
 import com.kama.app.ui.viewmodel.SortOrder
@@ -92,10 +93,24 @@ fun HomeScreen(
             onValueChange = onSearchChange,
             modifier = Modifier
                 .fillMaxWidth()
+                .defaultMinSize(minHeight = 52.dp)
                 .padding(horizontal = 16.dp, vertical = 6.dp),
             shape = RoundedCornerShape(14.dp),
-            placeholder = { Text("Search jobs, companies, locations...") },
-            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+            textStyle = MaterialTheme.typography.bodyMedium,
+            placeholder = {
+                Text(
+                    "Search jobs, companies, locations...",
+                    style = MaterialTheme.typography.bodyMedium,
+                    maxLines = 1
+                )
+            },
+            leadingIcon = {
+                Icon(
+                    Icons.Default.Search,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            },
             trailingIcon = {
                 if (state.searchQuery.isNotEmpty()) {
                     IconButton(onClick = { onSearchChange("") }) {
@@ -103,11 +118,7 @@ fun HomeScreen(
                     }
                 }
             },
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = MaterialTheme.colorScheme.surface,
-                unfocusedContainerColor = MaterialTheme.colorScheme.surface,
-                unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
-            ),
+            colors = kamaInputColors(),
             singleLine = true
         )
 
@@ -295,32 +306,40 @@ private fun FilterModalSheet(
             OutlinedTextField(
                 value = location,
                 onValueChange = { location = it },
-                label = { Text("Location (e.g. Panjim, Margao, Verna)") },
-                modifier = Modifier.fillMaxWidth(),
+                placeholder = { Text("Location (e.g. Panjim, Margao, Verna)", style = MaterialTheme.typography.bodyMedium) },
+                textStyle = MaterialTheme.typography.bodyMedium,
+                colors = kamaInputColors(),
+                modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 50.dp),
                 shape = RoundedCornerShape(12.dp),
                 singleLine = true
             )
             OutlinedTextField(
                 value = category,
                 onValueChange = { category = it },
-                label = { Text("Category (e.g. Hospitality, IT & Software)") },
-                modifier = Modifier.fillMaxWidth(),
+                placeholder = { Text("Category (e.g. Hospitality, IT & Software)", style = MaterialTheme.typography.bodyMedium) },
+                textStyle = MaterialTheme.typography.bodyMedium,
+                colors = kamaInputColors(),
+                modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 50.dp),
                 shape = RoundedCornerShape(12.dp),
                 singleLine = true
             )
             OutlinedTextField(
                 value = qualification,
                 onValueChange = { qualification = it },
-                label = { Text("Qualification (e.g. B.Com, Graduate)") },
-                modifier = Modifier.fillMaxWidth(),
+                placeholder = { Text("Qualification (e.g. B.Com, Graduate)", style = MaterialTheme.typography.bodyMedium) },
+                textStyle = MaterialTheme.typography.bodyMedium,
+                colors = kamaInputColors(),
+                modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 50.dp),
                 shape = RoundedCornerShape(12.dp),
                 singleLine = true
             )
             OutlinedTextField(
                 value = experience,
                 onValueChange = { experience = it },
-                label = { Text("Experience (e.g. 2 years)") },
-                modifier = Modifier.fillMaxWidth(),
+                placeholder = { Text("Experience (e.g. 2 years)", style = MaterialTheme.typography.bodyMedium) },
+                textStyle = MaterialTheme.typography.bodyMedium,
+                colors = kamaInputColors(),
+                modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 50.dp),
                 shape = RoundedCornerShape(12.dp),
                 singleLine = true
             )

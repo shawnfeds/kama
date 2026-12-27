@@ -138,3 +138,29 @@ def test_precision_recall_and_contact_accuracy_on_mixed_classified_corpus():
     assert report.precision == 1.0, f"False positives: {report.false_positive_ids}"
     assert report.recall == 1.0, f"Missed jobs: {report.missed_job_ids}"
     assert report.contact_accuracy == 1.0
+
+
+def test_mixed_christmas_news_and_copper_theft_not_confirmed_as_job():
+    mixed_block = (
+        "outside Holy Spirit Church, add to the festive spirit as the town celebrates Christmas e mm\n"
+        "Copper cables worth Rs 3.5 lakh stolen in Panjim\n"
+        "Team Herald\n"
+        "PANJIM: The Panjim police have registered a theft case after eight copper cables worth "
+        "approximately Rs 3.5 lakh were allegedly stolen from the Inox parking area. "
+        "According to a complaint lodged by Third Wave Service Pvt Ltd, the theft occurred on December 21.\n"
+        "APPOINTMENTS\n"
+        "ROTEK LAMINATES Verna Industrial Estate, Goa. Mob: 9175529979 Email: reshma@rotek.co.in\n"
+        "VACANCY FOR SITE ENGINEER"
+    )
+    clf = classify_advertisement(mixed_block, section_heading="APPOINTMENTS")
+    assert clf.is_job is False
+    assert clf.review_status in {"review_required", "excluded"}
+
+    mixed_with_intent = mixed_block + "\nApplications are invited for Site Engineer. Salary commensurate with qualification."
+    clf2 = classify_advertisement(mixed_with_intent, section_heading="APPOINTMENTS")
+    assert clf2.is_job is False
+    assert clf2.review_status == "review_required"
+
+    from extraction.parser import SALARY_RE
+    assert SALARY_RE.search("worth Rs 3.5 lakh") is None
+

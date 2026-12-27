@@ -16,7 +16,7 @@ from models import AdBlock, JobVacancy
 EMAIL_RE = re.compile(r"\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b")
 PHONE_RE = re.compile(r"(?:\+91[\s-]?)?(?:0832[\s-]?\d{6,7}|\b[6-9]\d{4}[\s-]?\d{5}\b)")
 SALARY_RE = re.compile(
-    r"(?:\b(?:rs\.?|inr)|₹)[ \t]*\d[\d,]*(?:[ \t]*(?:-|to)[ \t]*(?:\b(?:rs\.?|inr)|₹)?[ \t]*\d[\d,]*)?(?:[ \t]*(?:p\.?m\.?|per[ \t]+month|per[ \t]+annum|lpa|k))?"
+    r"(?:\b(?:rs\.?|inr)|₹)[ \t]*\d[\d,]*(?:\.\d+)?(?![.\d])(?![ \t]*(?:lakh|lac|crore|cr)\b)(?:[ \t]*(?:-|to)[ \t]*(?:\b(?:rs\.?|inr)|₹)?[ \t]*\d[\d,]*(?:\.\d+)?)?(?:[ \t]*(?:p\.?m\.?|per[ \t]+month|per[ \t]+annum|lpa|k))?"
     r"|\b\d{2,3}k[ \t]*(?:-|to)[ \t]*\d{2,3}k\b",
     re.IGNORECASE,
 )

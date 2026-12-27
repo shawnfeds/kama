@@ -22,7 +22,7 @@ def segment_newspaper_page(
     image: np.ndarray,
     min_width_ratio: float = 0.08,
     min_height_ratio: float = 0.025,
-    max_area_ratio: float = 0.85,
+    max_area_ratio: float = 0.45,
 ) -> List[SegmentedRegion]:
     """Detect individual advertisement regions using borders, column gutters, and horizontal gaps."""
     h, w = image.shape[:2]

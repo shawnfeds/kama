@@ -49,9 +49,11 @@ BUSINESS_PATTERNS: Tuple[str, ...] = (
 )
 
 GENERAL_NEWS_PATTERNS: Tuple[str, ...] = (
-    r"\b(?:panaji|margao|mapusa|vasco|new\s+delhi|mumbai)\s*:\s*",
+    r"\b(?:panaji|panjim|margao|mapusa|vasco|poriem|ponda|new\s+delhi|mumbai)\s*:\s*",
     r"\b(?:pti,|chief\s+minister|high\s+court|legislative\s+assembly|police\s+inspector|press\s+release|fir\s+lodged)\b",
-    r"\b(?:herald\s+news\s+network|staff\s+reporter|our\s+correspondent)\b",
+    r"\b(?:herald\s+news\s+network|team\s+herald|herald\s+pic|staff\s+reporter|our\s+correspondent)\b",
+    r"\b(?:registered\s+a\s+theft\s+case|according\s+to\s+a\s+complaint|police\s+have\s+(?:identified|registered)|bns,\s*2023)\b",
+    r"\b(?:celebrates\s+christmas|festive\s+spirit|devotees|temple|brahmotsav|chief\s+guest|ceremony\s+held)\b",
 )
 
 STRONG_JOB_INTENT_PATTERNS: Tuple[str, ...] = (
@@ -219,6 +221,17 @@ def classify_advertisement(
             is_job=False,
             confidence=0.82 if news_hits else 0.70,
             review_status="excluded",
+            reasons=reasons,
+        )
+
+    # Guard against multi-column merged regions where news stories are mixed with nearby job ads
+    if (len(news_hits) >= 2) or (news_hits and word_count > 140) or (word_count > 260):
+        reasons.append("Mixed editorial/news content detected alongside recruitment text; requires review")
+        return ClassificationResult(
+            ad_category="uncertain_review",
+            is_job=False,
+            confidence=0.45,
+            review_status="review_required",
             reasons=reasons,
         )
 

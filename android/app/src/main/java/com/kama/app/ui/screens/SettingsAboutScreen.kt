@@ -2,7 +2,11 @@ package com.kama.app.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -12,14 +16,16 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.kama.app.BuildConfig
 import com.kama.app.R
+import com.kama.app.data.local.ThemeMode
 import com.kama.app.ui.components.KamaBrandHeader
 import com.kama.app.ui.viewmodel.KamaUiState
 import com.kama.app.update.UpdateCheckResult
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun SettingsAboutScreen(
     state: KamaUiState,
+    onThemeChange: (ThemeMode) -> Unit,
     onCheckUpdates: () -> Unit,
     onDownloadUpdate: (url: String, fileName: String, sha256Url: String?) -> Unit,
     onDismissUpdate: () -> Unit
@@ -30,7 +36,10 @@ fun SettingsAboutScreen(
             title = { KamaBrandHeader(subtitle = "Settings & app updates") }
         )
         Column(
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Surface(
@@ -57,6 +66,34 @@ fun SettingsAboutScreen(
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
+                    }
+                }
+            }
+
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(18.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text("Appearance", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        "Choose how kāma looks across all screens.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        ThemeMode.entries.forEach { mode ->
+                            FilterChip(
+                                selected = state.themeMode == mode,
+                                onClick = { onThemeChange(mode) },
+                                label = { Text(mode.label) }
+                            )
+                        }
                     }
                 }
             }

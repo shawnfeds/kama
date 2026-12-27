@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import com.kama.app.ui.components.KamaBrandHeader
+import com.kama.app.ui.components.kamaInputColors
 import com.kama.app.ui.viewmodel.DatePreset
 import com.kama.app.ui.viewmodel.KamaUiState
 import com.kama.app.ui.viewmodel.KamaViewModel
@@ -44,6 +45,7 @@ fun HistoryScreen(
                 }
             }
 
+            Text("Custom Edition Date", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -55,9 +57,11 @@ fun HistoryScreen(
                         customDateInput = it
                         dateValidationError = null
                     },
-                    label = { Text("Custom date (YYYY-MM-DD)") },
+                    placeholder = { Text("YYYY-MM-DD (e.g. 2026-12-27)", style = MaterialTheme.typography.bodyMedium) },
+                    textStyle = MaterialTheme.typography.bodyMedium,
+                    colors = kamaInputColors(),
                     isError = dateValidationError != null,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).defaultMinSize(minHeight = 52.dp),
                     shape = RoundedCornerShape(12.dp),
                     singleLine = true
                 )

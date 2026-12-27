@@ -24,10 +24,10 @@
   "metrics": {
     "pagesProcessed": 15,
     "adsDetected": 47,
-    "adsClassifiedJob": 20,
+    "adsClassifiedJob": 19,
     "adsExcludedNonJob": 507,
-    "adsMarkedReview": 27,
-    "vacanciesExtracted": 20,
+    "adsMarkedReview": 28,
+    "vacanciesExtracted": 19,
     "duplicatesIdentified": 0,
     "lowConfidenceCount": 0,
     "errors": []
@@ -1071,15 +1071,11 @@
       "ocrConfidence": 0.7478,
       "detectionConfidence": 0.9,
       "classificationConfidence": 0.99,
-      "extractionConfidence": 0.8739,
-      "adCategory": "job_vacancy",
-      "reviewStatus": "confirmed",
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
       "classificationReasons": [
-        "Hiring intent cues (1)",
-        "Job roles matched: billing, clerk, engineer, principal",
-        "Employment attributes (3)",
-        "Contact details present",
-        "Job section heading: APPOINTMENTS"
+        "Mixed editorial/news content detected alongside recruitment text; requires review"
       ],
       "firstSeenDate": "2026-12-27",
       "lastSeenDate": "2026-12-27",
@@ -2149,53 +2145,6 @@
       "detectionConfidence": 0.84,
       "classificationConfidence": 0.84,
       "extractionConfidence": 0.6625,
-      "reviewStatus": "confirmed",
-      "firstSeenDate": "2026-12-27",
-      "lastSeenDate": "2026-12-27",
-      "publicationDates": [
-        "2026-12-27"
-      ],
-      "occurrenceCount": 1
-    },
-    {
-      "id": "job-2026-12-27-p05-01-01",
-      "adId": "ad-2026-12-27-p05-01",
-      "title": "town celebrates Christmas e mm",
-      "company": "Third Wave Service Pvt Ltd",
-      "location": "Panjim, Goa",
-      "category": "Finance & Accounts",
-      "experience": null,
-      "qualification": "be able to handle the site independently, be commensurate with qualifications & skil, be Tie At os 5 eeu, be submitted (in hard copy format), SSC and onwards), be rejected",
-      "salary": "Rs 3",
-      "salaryAvailable": true,
-      "employmentType": "Contract",
-      "isFresherFriendly": false,
-      "isWalkIn": false,
-      "walkInDetails": null,
-      "description": "pint Church In Margao, along witn festive decorations rs [ aad, / e eee ne eee nee amwaaeeae\noutside Holy Spirit Church, add to the festive spirit as the —_ diet ER Ae ose ¥ uninterrupted supply of : APPOINTMENTS\ntown celebrates Christmas e mm | aw water from the Mha- ;\ndei river to the 25 MLD ; | REQUIRE |\nCoppercables : : E Diant (WIP) the founda. | Reaieemle cero ve\nMarathi official language oni\" ecs |idpereinead\nworth Rs 3.5 lakh : : with a pump house was } laboratory instruments\nstolenin Panjim : laid by Water Resources ; sed fr festng mint products\nprayer at Brahmotsav __ sss: stus\"Si [pgm amon\nTeam Herald : ? rodkar in the presence of : [[mDigital Thickness Gauge / Micrametre -\n: wets a _ HERALD Pic : WRD officials. i Measurement of laminate thickness.\nPANJIM: The Panjim policehave { Team Herald m “tt See ae 7 Rs py, : TheRs25croreproject : aah addon ee\nregistered a theft case aftereight i oll 2 Pf _ : is expected to facilitate : Bond Strength / Heal Stongth Tester —\ncopper cables worth approxi- : PORIEM: A traditional prayer seeking A eee “a ar a IN : 24-hour water supply to : If layers.\nmately Rs 3.5 lakh, deployed for : recognition of Marathi as Goa’s official 7 ere a ; = GP } Usgao-Ganjem, Volvoi, } aEea a Suen ester —Evalualin at\nthe Serendipity Festival 2026, i language was offered during the public FAW! th SMES tees te : Querim, Dharbandora, : at seal sre ic -\ni . ® 2D ee Sor Ta H , ‘ i [[=Coefficlent of Fiction (COF) Tester\nwere allegedly stolen from the : prayers of the Brahmotsav at Shri Brah- Pog WATS meg Pe! Ki: Guleli, Savoiverem and Jf Friction properties of laminate surfaces.\nInox parking area. : madev Temple, Brahma Karmali, Sattari, Pegg Bits eae keeaey, © Veling-Priol. The newfa- Dart Impact Tester {huneture\nAccording to a complaint : on Saturday, marking a significant mo- as) gies Si 4 i @ : cility is expected to pre- ; J] tesistance testing,\nlodged by Moby MMammen of : ment for the Marathi Official Language lly a ee zx J : vent disruptions during : Burst Stengty Tester — Exauaton of\nThird Wave Service Pvt Ltd,the : Movement in Goa. eee =F [<= =| the monsoon, when the } Time —9amto5.30pm.\ntheft occurred on December 21} The prayer was offered by Dilip ~ — : : Mhadei river gets flood- [J Salary date between 7th or 8th of every\nat the parking area, where the : Chhatre at the feet of Lord Brah- tions and everyday life, particularly ; ed. Pp Mon\ncables had been installed for i madev in the presence of thousands in rural communities. With most of the work (®)poreK\nthe festival. : of devotees. The occasion brought Another highlight was the traditional | on the Ganjem WTP in : LAMINATES\nPolice have identified the ; the longstanding demand for official bidding for Lord Brahmadev’s sacred : Ponda completed, the : ROTEK LAMINATES\naccused as Sarajit Sardar (33), : language status for Marathi before a coconut (Shriphal). For the first time | WRD has started con- : §-130, Phase Ill - B,\na resident of Ribandar and a : large gathering through a religious inthe history of the Brahmotsav, Sneha ; structing the jackwell and : | Verna Industrial Estate, Goa\nnative of West Bengal. Healleg- : platform. Sawant-Patil of Assonora secured the : pumphouseattheGanjem : [| Mob.: 9175529979\nedly stole eight copper cables, : Situated in the Sahyadri moun- honour with a record bid of Rs 22,500. : pumping station on the : § Email reshma@rotek.co.in\neach measuring 30 metresand : tain ranges, Brahma Karmali wit- Adv Shivaji Desai and Prakash Desai preseneecnnseaniesceseesnsenaeesescensnnnanieseseed\nhaving a capacity of 50sqmm, : nessed an unprecedented turnout, conducted the proceedings and an- :\ncollectively valued at around j with devotees thronging the temple nouncements. : VACANCY FOR\nRs 3.5 lakh. i from morning to seek the blessings Religious rituals were performed in : | SITE ENGINEER |\nPanjim Police have regis- i of Lord Brahmadev. The prayer high- the morning, while the Brahmotsav Cal- : . ild.\ntered a case under Section i lighted the deep-rooted connection endar 2026 was formally unveiled by i Candidate must oon OE ee teast3 years\n303(2) of the BNS, 2023. i of Marathi with Goa’s culture, tradi- distinguished guests. } | sita working experience specially in interior works. (planning,\nsesseensescenceceansesssnansnansvonsvcesssenesereceeasaassnansnausvousssassssnesseceseaassassnasanananuasssessseuesteccenassaatnaasnaasvoanssssssseeesseeseesnnasnnasnnananuassusnssneesensssnannasnnaas f Sey ors quality control, estimation, billing & execution of all works\nZz Zz } [I Candidate should be able to handle the site independently. Candidate\n5 |] should have a two wheeler with valid driving licance with knowledge of\nGoan culinary heritage gets |2==\n: I] Salary shall be commensurate with qualifications & skill/expertise.\n. : Interested candidates may please apply with one photo\nA & copies of testimonials to:\nentrepreneurial DOOST . L_—zmssimscsdensicm\nHERALD PIC Sandeep Aas\nTeam Herald : ae 4 ks “ “ig 9 rr aa :\n“ 6 €32.25 BAe PSS FOP 8 eae : Xaverian Educational Societ\nMARGAO: Laghu Udyog 3a $s eee mee “ei re] Bo teehee emis : Fr. Agnel College of “Bris & Commerce\nBharati (LUB),Goa Chapter, PP SS @ yp: i \"4 C Bes iy ih) Op i “s ne av aE Pilar, Goa - 403 203\nhas concluded its three- . eae Neelys NS EN SET Oa Bhan, Say ¥ &\nmonth ‘Flavours of Goa’ JK es a 5. B25. be Tie At os 5 eeu . ‘&, & = Le : VACANCY\ninitiative aimed at empow- eee! eae ir x Ey ti en | Applications with full bio-data from qualified candidates (Indian Nationals)\nering local food entrepre- aa m/s. ree é * - & B= a” See | are invited for the below mentioned post in the Examination section of the\nneurs, particularly women, pee SA, AN ny bt i fr 4 : | College on contract basis for one year.\nand helping transform tra- aeee pase £ atte: 8S A ee -- RSE L a\nditional Goan food products —— . : ower Divisional Clerk [LDC] - 01 Post\ninto commercially viable, the authenticity of Goa’s cu- Chief guest Deepali Naik, sented to 25 selected par- ; | Essential qualifications, Age limit, Service conditions and Pay are those as\nmarket-ready offerings. linary heritage. Director of Rural Develop- ticipants who successfully : | prescribed by the Directorate of Higher Education (DHE) / Govemment of\nThe initiative concluded Welcoming the gather- ment and CEO of GSRLM, completed the programme. : | S08. Knowledge of Konkani is essential, with knowledge of Marathi being\nwith a ceremony held on ing, LUB Goa Chapter State highlighted the importance The ceremony was at-} desirable. Subject to satisfactory performance and decision of the\nDecember 22 at the Art & President Pallavi Salgaocar of rural entrepreneurship, tended by LUB Goa Chapter : ManagementiPrincipal, the contract of one years extendable (one year at a\nCulture Hall, SanskrutiBha- highlighted the entrepre- livelihood generation and General Secretary Mudit [ time), with maximum period of appointment for the same person being 5\ni” . . A ae 1? | yearsonly.\nvan, Patto, Panjim. It was neurial potential of tradi- economic opportunities for Agarwaal, Treasurer Vib- :\norganised by the LUB Goa tional Goan kitchens and women. She appreciated hor Keny and Executive } For complete detalls visit Collage webstte:\nChapter in association with stressed the importance _ the initiative for its contri- Committee Member Laxmi : www.fragnelcollege.edu.in\n23:23 Designs and in col- of combining traditional butionto empoweringlocal Saraf. Gouri Joshi was the } Complete applications addressed to Principal, Fr. Agnel College of Arts &\nlaboration with the Direc- culinary knowledge with entrepreneurs and promot- convenor of the initiative ! | Commerce, Pilar, Goa - 403203, should be submitted (in hard copy format)\ntorate of Industries, Trade modern business practices _ ing self-reliance. and oversaw its implemen- : | along with photograph and supporting self-attested copies of certificates of\nand Commerce (DITC), Goa ___ to create sustainable liveli- DITC Planning Officer tation. : | educational qualifications (SSC and onwards), Birth Certificate, valid 15\nState Rural Livelihood Mis- hoods and expand market Geeta Joshialso appreciated Under the theme ‘Goan : | years Residence Certificate (in Goa) issued by a Competent Authority and\nsion (GSRLM), Department opportunities. the efforts to promote Goa’s Goodness, Global Possibil- i valid Employment Exchange Registration Card within 15 days of issue of\nof Rural Development and Sonali Pal, co-founder traditional food products ities’, the initiative seeks ; | this advertisement. The application should specify contact details like mobile\nGeno Foundation. of 23:23 Designs, outlined and encourage entrepre- to preserve Goa's culinary } no., postal address, email address and the post/vacancy for which applying\nThe programme focused the journey of the initiative, neurship in the food sector. legacy while creating sus- : | for Late/incomplete applications will be rejected. Intimation / call letters to\non food processing, prod- including its conceptualis- She reiterated DITC’s sup- tainable entrepreneurial } deochtierds when iol bo eden ie Dri / Govomtent ware\nuct development, quality, ation, implementation and port for strengthening the opportunities and helping : bald , : 7\nshelf life, branding, packag- the learning experiences of entrepreneurial ecosystem take authentic Goan prod- ; The Principal reserves the right o fil the above mentioned post.\ning and market readiness, participants over the three- _ inthe State. ucts from local kitchens to } Prof. (Dr.) Annie Rajan\nwhile seeking to preserve month period. Certificates were pre- wider markets. i | 2712/2026 Principal",
-      "responsibilities": [],
-      "requirements": [
-        "be able to handle the site independently, be commensurate with qualifications & skil, be Tie At os 5 eeu, be submitted (in hard copy format), SSC and onwards), be rejected"
-      ],
-      "contactPhone": [
-        "+919175529979"
-      ],
-      "contactEmail": [
-        "reshma@rotek.co.in"
-      ],
-      "applicationDeadline": null,
-      "publicationDate": "2026-12-27",
-      "newspaperSource": "O Heraldo",
-      "pageNumber": 5,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-27/page/5",
-      "adCropRef": null,
-      "thumbnailRef": null,
-      "ocrConfidence": 0.7478,
-      "isLowConfidence": false,
-      "adCategory": "job_vacancy",
-      "detectionConfidence": 0.9,
-      "classificationConfidence": 0.99,
-      "extractionConfidence": 0.8739,
       "reviewStatus": "confirmed",
       "firstSeenDate": "2026-12-27",
       "lastSeenDate": "2026-12-27",

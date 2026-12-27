@@ -46,6 +46,12 @@ export function isValidEditionFeed(feed) {
   );
 }
 
+export function resolveTheme(mode = "system", systemPrefersDark = false) {
+  if (mode === "dark") return "dark";
+  if (mode === "light") return "light";
+  return systemPrefersDark ? "dark" : "light";
+}
+
 export function getIndiaTodayIso(date = new Date()) {
   try {
     return new Intl.DateTimeFormat("en-CA", {

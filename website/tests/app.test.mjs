@@ -10,6 +10,7 @@ import {
   paginateJobs,
   resolveAssetUrl,
   resolveDataUrls,
+  resolveTheme,
   sanitizeSavedJobsMap,
 } from "../js/logic.js";
 
@@ -108,6 +109,13 @@ test("formatJobCopyText formats clean plain text without HTML", () => {
     sourceUrl: "https://epaper.heraldgoa.in/p10",
   });
   assert.equal(text, "Accountant - Goa Resorts | +919822012345");
+});
+
+test("resolveTheme handles light, dark, and system modes", () => {
+  assert.equal(resolveTheme("light", true), "light");
+  assert.equal(resolveTheme("dark", false), "dark");
+  assert.equal(resolveTheme("system", true), "dark");
+  assert.equal(resolveTheme("system", false), "light");
 });
 
 test("filterAndSortJobs filters by query, location, fresher, salary, walk-in", () => {

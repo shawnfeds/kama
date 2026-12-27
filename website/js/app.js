@@ -8,11 +8,13 @@ import {
   paginateJobs,
   resolveAssetUrl,
   resolveDataUrls,
+  resolveTheme,
   sanitizeSavedJobsMap,
 } from "./logic.js";
 
 const STORAGE_KEY = "kama_saved_jobs_v1";
 const CACHED_FEED_KEY = "kama_cached_latest_feed_v1";
+const THEME_KEY = "kama_theme_v1";
 
 const CHECKMARK_ICON = `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="margin-right:5px;vertical-align:-2px;"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const COPY_ICON = `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="margin-right:5px;vertical-align:-2px;"><rect x="5" y="5" width="8" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
@@ -34,6 +36,7 @@ const copyTimers = new WeakMap();
 const els = {
   banner: document.getElementById("availabilityBanner"),
   indexWarning: document.getElementById("indexWarning"),
+  themeSelect: document.getElementById("themeSelect"),
   searchInput: document.getElementById("searchInput"),
   editionSelect: document.getElementById("editionSelect"),
   sortSelect: document.getElementById("sortSelect"),
@@ -229,7 +232,48 @@ function renderLoadError(message, onRetry) {
   document.getElementById("retryLoadBtn")?.addEventListener("click", onRetry);
 }
 
+function loadThemeMode() {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    return saved === "light" || saved === "dark" || saved === "system" ? saved : "system";
+  } catch {
+    return "system";
+  }
+}
+
+function applyThemeMode(mode) {
+  const prefersDark =
+    typeof window !== "undefined" &&
+    window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const resolved = resolveTheme(mode, prefersDark);
+  document.documentElement.dataset.theme = resolved;
+  if (els.themeSelect) {
+    els.themeSelect.value = mode;
+  }
+}
+
+function initTheme() {
+  const mode = loadThemeMode();
+  applyThemeMode(mode);
+  els.themeSelect?.addEventListener("change", () => {
+    const next = els.themeSelect.value;
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {
+      // Ignore storage errors
+    }
+    applyThemeMode(next);
+  });
+  window.matchMedia?.("(prefers-color-scheme: dark)").addEventListener?.("change", () => {
+    if (loadThemeMode() === "system") {
+      applyThemeMode("system");
+    }
+  });
+}
+
 async function init() {
+  initTheme();
   updateSavedCount();
   bindEvents();
   fetchLatestReleaseMeta();

@@ -1,7 +1,9 @@
 package com.kama.app
 
+import com.kama.app.data.local.ThemeMode
 import com.kama.app.data.model.EditionFeed
 import com.kama.app.data.model.JobVacancy
+import com.kama.app.ui.viewmodel.BackNavigationTarget
 import com.kama.app.ui.viewmodel.DatePreset
 import com.kama.app.ui.viewmodel.FilterState
 import com.kama.app.ui.viewmodel.KamaViewModel
@@ -91,5 +93,18 @@ class FeedParserAndFilterTest {
         org.junit.Assert.assertFalse(KamaViewModel.isValidCalendarDate("2026-02-30"))
         org.junit.Assert.assertFalse(KamaViewModel.isValidCalendarDate("2026-13-01"))
         org.junit.Assert.assertFalse(KamaViewModel.isValidCalendarDate("not-a-date"))
+    }
+
+    @Test
+    fun themeModeStorageAndBackNavigationResolvePredictably() {
+        assertEquals(ThemeMode.LIGHT, ThemeMode.fromStorage("light"))
+        assertEquals(ThemeMode.DARK, ThemeMode.fromStorage("dark"))
+        assertEquals(ThemeMode.SYSTEM, ThemeMode.fromStorage("system"))
+        assertEquals(ThemeMode.SYSTEM, ThemeMode.fromStorage(null))
+
+        assertEquals(BackNavigationTarget.CLOSE_DETAILS, KamaViewModel.resolveBackAction(hasSelectedJob = true, isOnHomeTab = false))
+        assertEquals(BackNavigationTarget.CLOSE_DETAILS, KamaViewModel.resolveBackAction(hasSelectedJob = true, isOnHomeTab = true))
+        assertEquals(BackNavigationTarget.RETURN_HOME, KamaViewModel.resolveBackAction(hasSelectedJob = false, isOnHomeTab = false))
+        assertEquals(BackNavigationTarget.EXIT_APP, KamaViewModel.resolveBackAction(hasSelectedJob = false, isOnHomeTab = true))
     }
 }
