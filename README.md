@@ -61,12 +61,14 @@ uv pip install --python .venv/Scripts/python.exe -r requirements.txt
 .venv/Scripts/python.exe -m pytest
 ```
 
-### Website (Local Preview)
-Serve the repository root with any static HTTP server (so `../data/` resolves):
+### Website (Local Preview & Live Data)
+Serve the repository root with any static HTTP server (so `../data/` resolves locally):
 ```bash
 python -m http.server 8080
 # Open http://localhost:8080/website/
 ```
+
+On GitHub Pages (`https://shawnfeds.github.io/kama/`), the website fetches `latest.json`, `index.json`, historical `editions/YYYY-MM-DD.json`, and relative crop images directly from `https://raw.githubusercontent.com/shawnfeds/kama/main/data` with `cache: "no-store"` and `localStorage` fallback. Because `daily-update.yml` commits `data/` updates with `[skip ci]` and `GITHUB_TOKEN`, routine daily job updates appear on the website automatically without redeploying GitHub Pages. To verify live data, open the website and confirm the `Edition: YYYY-MM-DD` pill and `Feed generated:` timestamp match `data/latest.json` on `main`.
 
 ### Android App
 Open `android/` in Android Studio Ladybug+ (JDK 17) or build via Gradle:

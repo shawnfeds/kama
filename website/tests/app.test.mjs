@@ -1,6 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { escapeHtml, filterAndSortJobs, resolveDataUrls } from "../js/logic.js";
+import {
+  DATA_CONFIG,
+  escapeHtml,
+  filterAndSortJobs,
+  formatJobCopyText,
+  isValidEditionFeed,
+  resolveAssetUrl,
+  resolveDataUrls,
+} from "../js/logic.js";
 
 test("escapeHtml neutralizes XSS payloads", () => {
   const escaped = escapeHtml(`<script>alert("xss")</script>`);
@@ -8,9 +16,52 @@ test("escapeHtml neutralizes XSS payloads", () => {
   assert.equal(escaped, "&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;");
 });
 
-test("resolveDataUrls supports GitHub Pages subpath and local dev", () => {
-  const urls = resolveDataUrls("/kama/");
-  assert.deepEqual(urls, ["./data", "../data"]);
+test("resolveDataUrls prioritizes raw GitHub on Pages and local paths in dev", () => {
+  const pagesUrls = resolveDataUrls("shawnfeds.github.io");
+  assert.equal(pagesUrls[0], DATA_CONFIG.rawBaseUrl);
+  assert.equal(pagesUrls[1], "./data");
+
+  const localUrls = resolveDataUrls("localhost");
+  assert.deepEqual(localUrls, ["../data", "./data", DATA_CONFIG.rawBaseUrl]);
+});
+
+test("resolveAssetUrl resolves relative crops without altering external URLs", () => {
+  assert.equal(
+    resolveAssetUrl("crops/2026-12-26/ad-01.jpg", DATA_CONFIG.rawBaseUrl),
+    "https://raw.githubusercontent.com/shawnfeds/kama/main/data/crops/2026-12-26/ad-01.jpg"
+  );
+  assert.equal(
+    resolveAssetUrl("/crops/2026-12-26/ad-01.jpg", "./data"),
+    "./data/crops/2026-12-26/ad-01.jpg"
+  );
+  assert.equal(
+    resolveAssetUrl("https://epaper.heraldgoa.in/img.jpg", DATA_CONFIG.rawBaseUrl),
+    "https://epaper.heraldgoa.in/img.jpg"
+  );
+  assert.equal(resolveAssetUrl(null, DATA_CONFIG.rawBaseUrl), "");
+});
+
+test("isValidEditionFeed validates schemaVersion, edition, and jobs array", () => {
+  assert.equal(
+    isValidEditionFeed({
+      schemaVersion: "1.0.0",
+      edition: { publicationDate: "2026-12-26" },
+      jobs: [],
+    }),
+    true
+  );
+  assert.equal(isValidEditionFeed({ schemaVersion: "1.0.0", jobs: [] }), false);
+  assert.equal(isValidEditionFeed(null), false);
+});
+
+test("formatJobCopyText formats clean plain text without HTML", () => {
+  const text = formatJobCopyText({
+    title: "Accountant",
+    company: "Goa Resorts",
+    contactPhone: ["+919822012345"],
+    sourceUrl: "https://epaper.heraldgoa.in/p10",
+  });
+  assert.equal(text, "Accountant - Goa Resorts | +919822012345");
 });
 
 test("filterAndSortJobs filters by query, location, fresher, salary, walk-in", () => {

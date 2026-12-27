@@ -1,6 +1,56 @@
 /**
- * Pure helper functions for kāma website (shared between browser UI and Node tests).
+ * Pure helper functions and centralized data source configuration for kāma website.
  */
+
+export const DATA_CONFIG = {
+  owner: "shawnfeds",
+  repo: "kama",
+  branch: "main",
+  rawBaseUrl: "https://raw.githubusercontent.com/shawnfeds/kama/main/data",
+  localBaseUrls: ["../data", "./data"],
+};
+
+export function resolveDataUrls(hostname = "") {
+  const isLocal =
+    !hostname ||
+    hostname === "localhost" ||
+    hostname === "127.0.0.1" ||
+    hostname === "::1";
+  if (isLocal) {
+    return [...DATA_CONFIG.localBaseUrls, DATA_CONFIG.rawBaseUrl];
+  }
+  return [DATA_CONFIG.rawBaseUrl, "./data"];
+}
+
+export function resolveAssetUrl(ref, dataBase = DATA_CONFIG.rawBaseUrl) {
+  if (!ref || typeof ref !== "string") return "";
+  const trimmed = ref.trim();
+  if (!trimmed) return "";
+  if (/^(https?:\/\/|data:|blob:)/i.test(trimmed)) {
+    return trimmed;
+  }
+  const base = (dataBase || DATA_CONFIG.rawBaseUrl).replace(/\/+$/, "");
+  const cleanRef = trimmed.replace(/^\/+/, "");
+  return `${base}/${cleanRef}`;
+}
+
+export function isValidEditionFeed(feed) {
+  return Boolean(
+    feed &&
+      typeof feed === "object" &&
+      typeof feed.schemaVersion === "string" &&
+      feed.edition &&
+      typeof feed.edition.publicationDate === "string" &&
+      Array.isArray(feed.jobs)
+  );
+}
+
+export function formatJobCopyText(job) {
+  if (!job) return "";
+  const contact =
+    job.contactPhone?.[0] || job.contactEmail?.[0] || job.sourceUrl || "";
+  return `${job.title} - ${job.company || "Goa"}${contact ? ` | ${contact}` : ""}`;
+}
 
 export function escapeHtml(value) {
   if (value === null || value === undefined) return "";
@@ -10,12 +60,6 @@ export function escapeHtml(value) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
-}
-
-export function resolveDataUrls(pathname = "./") {
-  // Works both on GitHub Pages (./data/...) where data/ is copied into the site root,
-  // and when opening website/ locally where ../data/ sits one level up.
-  return ["./data", "../data"];
 }
 
 export function filterAndSortJobs(jobs, criteria) {

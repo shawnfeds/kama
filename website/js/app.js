@@ -1,14 +1,30 @@
-import { escapeHtml, filterAndSortJobs, resolveDataUrls } from "./logic.js";
+import {
+  DATA_CONFIG,
+  escapeHtml,
+  filterAndSortJobs,
+  formatJobCopyText,
+  isValidEditionFeed,
+  resolveAssetUrl,
+  resolveDataUrls,
+} from "./logic.js";
 
 const STORAGE_KEY = "kama_saved_jobs_v1";
+const CACHED_FEED_KEY = "kama_cached_latest_feed_v1";
+
+const CHECKMARK_ICON = `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="margin-right:5px;vertical-align:-2px;"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const COPY_ICON = `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="margin-right:5px;vertical-align:-2px;"><rect x="5" y="5" width="8" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
 
 const state = {
-  dataBase: "./data",
+  dataBase: DATA_CONFIG.rawBaseUrl,
   feed: null,
   jobs: [],
   index: [],
   saved: loadSavedJobs(),
+  isFetching: false,
+  toastTimer: null,
 };
+
+const copyTimers = new WeakMap();
 
 const els = {
   banner: document.getElementById("availabilityBanner"),
@@ -22,6 +38,7 @@ const els = {
   walkInFilter: document.getElementById("walkInFilter"),
   resetBtn: document.getElementById("resetFiltersBtn"),
   resultsSummary: document.getElementById("resultsSummary"),
+  lastUpdatedMeta: document.getElementById("lastUpdatedMeta"),
   heroStatCount: document.getElementById("heroStatCount"),
   apkDownloadBtn: document.getElementById("apkDownloadBtn"),
   releaseVersionLabel: document.getElementById("releaseVersionLabel"),
@@ -38,6 +55,7 @@ const els = {
   modalBody: document.getElementById("modalBody"),
   modalActions: document.getElementById("modalActions"),
   closeModalBtn: document.getElementById("closeModalBtn"),
+  toast: document.getElementById("toastNotification"),
 };
 
 function loadSavedJobs() {
@@ -58,41 +76,123 @@ function persistSavedJobs() {
   updateSavedCount();
 }
 
+function loadCachedLatestFeed() {
+  try {
+    const raw = localStorage.getItem(CACHED_FEED_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return isValidEditionFeed(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveCachedLatestFeed(feed) {
+  if (!isValidEditionFeed(feed)) return;
+  try {
+    localStorage.setItem(CACHED_FEED_KEY, JSON.stringify(feed));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
 function updateSavedCount() {
   els.savedCount.textContent = String(Object.keys(state.saved).length);
 }
 
-async function fetchJsonWithFallback(relativeFile) {
-  for (const base of resolveDataUrls()) {
+function showLoadingState() {
+  els.resultsSummary.textContent = "Loading latest job listings...";
+  els.jobGrid.innerHTML = `
+    <div class="skeleton-card" aria-hidden="true"></div>
+    <div class="skeleton-card" aria-hidden="true"></div>
+    <div class="skeleton-card" aria-hidden="true"></div>
+  `;
+}
+
+async function fetchJsonWithFallback(relativeFile, forceBust = false) {
+  const hostname = typeof window !== "undefined" ? window.location.hostname : "";
+  const bases = resolveDataUrls(hostname);
+  const bustQuery = forceBust ? `?t=${Date.now()}` : "";
+
+  for (const base of bases) {
     try {
-      const resp = await fetch(`${base}/${relativeFile}`, { cache: "no-cache" });
-      if (resp.ok) {
-        state.dataBase = base;
-        return await resp.json();
+      const resp = await fetch(`${base}/${relativeFile}${bustQuery}`, {
+        cache: "no-store",
+      });
+      if (!resp.ok) continue;
+      const data = await resp.json();
+      if (relativeFile === "index.json") {
+        if (data && Array.isArray(data.editions)) {
+          return { data, base };
+        }
+        continue;
+      }
+      if (isValidEditionFeed(data)) {
+        return { data, base };
       }
     } catch {
-      // Try next base path
+      // Try next base URL
     }
   }
   throw new Error(`Unable to load ${relativeFile}`);
+}
+
+async function loadLatestData(forceBust = false) {
+  if (state.isFetching) return;
+  state.isFetching = true;
+  showLoadingState();
+  els.banner.classList.remove("banner-error");
+
+  try {
+    const [latestRes, indexRes] = await Promise.all([
+      fetchJsonWithFallback("latest.json", forceBust),
+      fetchJsonWithFallback("index.json", forceBust).catch(() => ({
+        data: { editions: [] },
+        base: state.dataBase,
+      })),
+    ]);
+
+    state.dataBase = latestRes.base;
+    state.index = indexRes.data.editions || [];
+    populateEditionSelect(state.index);
+    saveCachedLatestFeed(latestRes.data);
+    applyFeed(latestRes.data, { isCached: false });
+  } catch {
+    const cached = loadCachedLatestFeed();
+    if (cached) {
+      applyFeed(cached, { isCached: true });
+    } else {
+      renderLoadError(
+        "Unable to load the latest job listings right now. Please check your connection and try again."
+      );
+    }
+  } finally {
+    state.isFetching = false;
+  }
+}
+
+function renderLoadError(message) {
+  els.resultsSummary.textContent = "Unable to load job listings.";
+  if (els.lastUpdatedMeta) els.lastUpdatedMeta.textContent = "";
+  els.banner.classList.add("hidden");
+  els.jobGrid.innerHTML = `
+    <div class="empty-state" role="alert">
+      <p>${escapeHtml(message)}</p>
+      <div class="error-state-actions">
+        <button type="button" class="btn-primary" id="retryLoadBtn">Retry</button>
+      </div>
+    </div>
+  `;
+  document.getElementById("retryLoadBtn")?.addEventListener("click", () => {
+    loadLatestData(true);
+  });
 }
 
 async function init() {
   updateSavedCount();
   bindEvents();
   fetchLatestReleaseMeta();
-  try {
-    const [latestFeed, indexData] = await Promise.all([
-      fetchJsonWithFallback("latest.json"),
-      fetchJsonWithFallback("index.json").catch(() => ({ editions: [] })),
-    ]);
-    state.index = indexData.editions || [];
-    populateEditionSelect(state.index);
-    applyFeed(latestFeed);
-  } catch {
-    els.resultsSummary.textContent = "Unable to load job listings right now.";
-    els.jobGrid.innerHTML = `<div class="empty-state">No published edition data found yet. Check back after the daily pipeline runs.</div>`;
-  }
+  await loadLatestData(false);
 }
 
 function populateEditionSelect(editions) {
@@ -105,13 +205,25 @@ function populateEditionSelect(editions) {
   });
 }
 
-function applyFeed(feed) {
+function applyFeed(feed, { isCached = false } = {}) {
   state.feed = feed;
   state.jobs = Array.isArray(feed.jobs) ? feed.jobs : [];
   const pubDate = feed.edition?.publicationDate || "";
+  const generatedAt = feed.generatedAt || feed.edition?.processedAt || "";
   const todayIso = new Date().toISOString().slice(0, 10);
 
-  if (pubDate && pubDate !== todayIso) {
+  if (isCached) {
+    els.banner.className = "banner banner-error";
+    els.banner.innerHTML = `
+      <span>Could not fetch fresh data. Showing cached listings from <strong>${escapeHtml(pubDate || "previous session")}</strong> (not live).</span>
+      <button type="button" class="btn-secondary" id="bannerRetryBtn">Retry</button>
+    `;
+    els.banner.classList.remove("hidden");
+    document.getElementById("bannerRetryBtn")?.addEventListener("click", () => {
+      loadLatestData(true);
+    });
+  } else if (pubDate && pubDate !== todayIso) {
+    els.banner.className = "banner";
     els.banner.textContent = `Today's O Heraldo edition (${todayIso}) is not yet available. Showing latest available edition: ${pubDate}.`;
     els.banner.classList.remove("hidden");
   } else {
@@ -119,6 +231,11 @@ function applyFeed(feed) {
   }
 
   els.editionMeta.textContent = pubDate ? `Edition: ${pubDate} • O Heraldo` : "";
+  if (els.lastUpdatedMeta) {
+    els.lastUpdatedMeta.textContent = generatedAt
+      ? `Feed generated: ${generatedAt.replace("T", " ").replace("Z", " UTC")}`
+      : "";
+  }
   if (els.heroStatCount) {
     els.heroStatCount.textContent = `${state.jobs.length} Jobs (${pubDate || "Latest"})`;
   }
@@ -128,9 +245,10 @@ function applyFeed(feed) {
 
 async function fetchLatestReleaseMeta() {
   try {
-    const resp = await fetch("https://api.github.com/repos/shawnfeds/kama/releases/latest", {
-      headers: { Accept: "application/vnd.github+json" },
-    });
+    const resp = await fetch(
+      `https://api.github.com/repos/${DATA_CONFIG.owner}/${DATA_CONFIG.repo}/releases/latest`,
+      { headers: { Accept: "application/vnd.github+json" } }
+    );
     if (!resp.ok) return;
     const rel = await resp.json();
     if (rel.tag_name && els.releaseVersionLabel) {
@@ -194,7 +312,7 @@ function renderGrid(container, jobs) {
   container.innerHTML = jobs.map((job) => renderJobCardHtml(job)).join("");
   container.querySelectorAll(".job-card").forEach((card) => {
     card.addEventListener("click", (e) => {
-      if (e.target.closest(".save-btn")) return;
+      if (e.target.closest(".save-btn") || e.target.closest(".card-copy-btn")) return;
       const job = jobs.find((j) => j.id === card.dataset.jobId);
       if (job) openJobModal(job);
     });
@@ -208,6 +326,15 @@ function renderGrid(container, jobs) {
           if (!els.savedSection.classList.contains("hidden")) {
             renderSaved();
           }
+        }
+      });
+    }
+    const copyBtn = card.querySelector(".card-copy-btn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => {
+        const job = jobs.find((j) => j.id === card.dataset.jobId);
+        if (job) {
+          handleCopyClick(copyBtn, formatJobCopyText(job));
         }
       });
     }
@@ -237,6 +364,10 @@ function renderJobCardHtml(job) {
       </div>
       ${job.salary ? `<div class="job-salary">${escapeHtml(job.salary)}</div>` : ""}
       ${badges.length ? `<div class="badges">${badges.join("")}</div>` : ""}
+      <div class="job-card-footer">
+        <span class="job-meta">${escapeHtml(job.newspaperSource)} · Pg ${escapeHtml(job.pageNumber)}</span>
+        <button type="button" class="btn-secondary btn-inline-copy card-copy-btn" aria-label="Copy job details">${COPY_ICON}Copy</button>
+      </div>
     </article>
   `;
 }
@@ -248,6 +379,58 @@ function toggleSave(job) {
     state.saved[job.id] = job;
   }
   persistSavedJobs();
+}
+
+async function copyTextToClipboard(text) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.appendChild(textarea);
+  textarea.select();
+  const ok = document.execCommand && document.execCommand("copy");
+  document.body.removeChild(textarea);
+  if (!ok) {
+    throw new Error("Clipboard copy unavailable");
+  }
+}
+
+function showToast(message, isError = false) {
+  if (!els.toast) return;
+  if (state.toastTimer) clearTimeout(state.toastTimer);
+  els.toast.textContent = message;
+  els.toast.className = isError ? "toast toast-error" : "toast";
+  state.toastTimer = setTimeout(() => {
+    els.toast.classList.add("hidden");
+  }, 2400);
+}
+
+async function handleCopyClick(button, text) {
+  if (!button.dataset.originalHtml) {
+    button.dataset.originalHtml = button.innerHTML;
+  }
+  try {
+    await copyTextToClipboard(text);
+    button.innerHTML = `${CHECKMARK_ICON}Copied!`;
+    button.classList.add("btn-copy-success");
+    showToast("Copied to clipboard");
+
+    const prevTimer = copyTimers.get(button);
+    if (prevTimer) clearTimeout(prevTimer);
+    const timer = setTimeout(() => {
+      button.innerHTML = button.dataset.originalHtml;
+      button.classList.remove("btn-copy-success");
+      copyTimers.delete(button);
+    }, 2000);
+    copyTimers.set(button, timer);
+  } catch {
+    showToast("Unable to copy. Please try again.", true);
+  }
 }
 
 function openJobModal(job) {
@@ -268,8 +451,9 @@ function openJobModal(job) {
       : null,
   ].filter(Boolean);
 
-  const cropHtml = job.adCropRef
-    ? `<div class="ad-crop-preview"><img src="${escapeHtml(`${state.dataBase}/${job.adCropRef}`)}" alt="Original newspaper advertisement crop" loading="lazy" style="max-width:100%;border-radius:8px;border:1px solid var(--border);margin-top:8px;" /></div>`
+  const cropUrl = resolveAssetUrl(job.adCropRef, state.dataBase);
+  const cropHtml = cropUrl
+    ? `<div class="ad-crop-preview"><img src="${escapeHtml(cropUrl)}" alt="Original newspaper advertisement crop" loading="lazy" style="max-width:100%;border-radius:8px;border:1px solid var(--border);margin-top:8px;" onerror="this.parentElement.style.display='none'" /></div>`
     : "";
 
   els.modalBody.innerHTML =
@@ -289,7 +473,7 @@ function openJobModal(job) {
   if (job.sourceUrl && job.sourceUrl.startsWith("https://")) {
     actions.push(`<a class="btn-secondary" href="${escapeHtml(job.sourceUrl)}" target="_blank" rel="noopener noreferrer">VIEW AD</a>`);
   }
-  actions.push(`<button type="button" class="btn-secondary" id="modalCopyBtn">COPY</button>`);
+  actions.push(`<button type="button" class="btn-secondary" id="modalCopyBtn">${COPY_ICON}Copy</button>`);
 
   els.modalActions.innerHTML = actions.join("");
   document.getElementById("modalSaveBtn")?.addEventListener("click", () => {
@@ -297,9 +481,9 @@ function openJobModal(job) {
     openJobModal(job);
     renderJobs();
   });
-  document.getElementById("modalCopyBtn")?.addEventListener("click", async () => {
-    const summary = `${job.title} - ${job.company || "Goa"} | ${job.contactPhone?.[0] || job.contactEmail?.[0] || job.sourceUrl}`;
-    await navigator.clipboard?.writeText(summary);
+  const modalCopyBtn = document.getElementById("modalCopyBtn");
+  modalCopyBtn?.addEventListener("click", () => {
+    handleCopyClick(modalCopyBtn, formatJobCopyText(job));
   });
 
   els.modal.showModal();
@@ -315,13 +499,19 @@ function bindEvents() {
     .forEach((el) => el.addEventListener("input", renderJobs));
 
   els.editionSelect.addEventListener("change", async () => {
+    if (state.isFetching) return;
     const val = els.editionSelect.value;
     const file = val === "latest" ? "latest.json" : `editions/${val}.json`;
+    state.isFetching = true;
+    showLoadingState();
     try {
-      const feed = await fetchJsonWithFallback(file);
-      applyFeed(feed);
+      const res = await fetchJsonWithFallback(file, val === "latest");
+      state.dataBase = res.base;
+      applyFeed(res.data, { isCached: false });
     } catch {
-      els.resultsSummary.textContent = `Unable to load edition ${val}.`;
+      renderLoadError(`Unable to load edition ${val}. Please try again.`);
+    } finally {
+      state.isFetching = false;
     }
   });
 

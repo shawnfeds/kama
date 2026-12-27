@@ -23,3 +23,7 @@ Add these under **Settings → Secrets and variables → Actions**:
 - `30 3 * * *` → 09:00 IST (final morning window check)
 
 Manual runs are supported via **Actions → Daily Newspaper Update → Run workflow** (`force: true` bypasses the 30-minute wait).
+
+## 4. Live Website Data Updates (No Routine Redeployment Needed)
+
+`daily-update.yml` commits updated `data/` files using `GITHUB_TOKEN` and `[skip ci]`, which intentionally does not trigger `pages-deploy.yml`. To ensure visitors always see the latest jobs, the GitHub Pages website fetches `latest.json`, `index.json`, historical `editions/YYYY-MM-DD.json`, and crop references directly from `https://raw.githubusercontent.com/shawnfeds/kama/main/data` (configured in `website/js/logic.js`), falling back to `./data` or a validated `localStorage` cache if offline. A GitHub Pages deployment is only needed when `website/` code itself changes.
