@@ -18,6 +18,16 @@ def test_clean_ocr_text_fixes_email_spacing():
     assert "\n\n" not in cleaned
 
 
+def test_safe_ocr_corrections_preserve_numbers_emails_and_salaries():
+    raw = "Flela oificer & Oitice statf\nSalary Rs. 15,000 p.m.\nEmail: flela@example.com\nPh: 9822012345"
+    cleaned = clean_ocr_text(raw)
+    assert "Field officer" in cleaned
+    assert "Office staff" in cleaned
+    assert "Rs. 15,000 p.m." in cleaned
+    assert "flela@example.com" in cleaned
+    assert "9822012345" in cleaned
+
+
 def test_single_job_extraction_does_not_invent_missing_fields():
     ad = AdBlock(
         ad_id="ad-2026-12-26-p10-01",

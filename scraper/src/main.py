@@ -12,13 +12,15 @@ from pathlib import Path
 from typing import List, Optional
 
 from availability.checker import AvailabilityTracker, utc_now
+from classification.classifier import classify_advertisement
 from config import PipelineConfig
 from deduplication.history import AdHistoryStore
-from extraction.parser import extract_jobs_from_ad
+from extraction.parser import clean_ocr_text, extract_jobs_from_ad
 from models import AdBlock, EditionInfo, JobVacancy, PageInfo, PipelineMetrics
 from newspaper.client import HeraldEpaperClient, format_edition_label
-from ocr.engine import TesseractOcrEngine, is_job_related_text
-from ocr.preprocessor import compute_dhash, crop_and_save_ad, detect_ad_bounding_boxes, load_image
+from ocr.engine import TesseractOcrEngine, detect_job_section_heading
+from ocr.preprocessor import compute_dhash, crop_and_save_ad, load_image
+from ocr.segmenter import segment_newspaper_page
 from publishing.publisher import build_edition_feed, publish_feed
 
 logging.basicConfig(
@@ -36,47 +38,43 @@ def process_page_image(
     ocr_engine: TesseractOcrEngine,
     crops_dir: Optional[Path] = None,
     config: Optional[PipelineConfig] = None,
+    metrics: Optional[PipelineMetrics] = None,
 ) -> tuple[List[AdBlock], List[JobVacancy], bool]:
-    """Process a single newspaper page image into AdBlocks and JobVacancies."""
+    """Scan a newspaper page, segment candidate ads, run Stage A classification, then Stage B extraction."""
     cfg = config or PipelineConfig()
     img = load_image(image_path)
 
-    # First OCR pass on full page to detect job sections or secondary job signals
+    # Detect page-level section heading context (never used alone to classify all ads on page)
     page_ocr = ocr_engine.ocr_image(img, psm=3, preprocess=True)
-    is_job_page, section_heading = is_job_related_text(page_ocr.text)
-    if not is_job_page:
-        return [], [], False
+    page_heading = detect_job_section_heading(page_ocr.text)
 
-    boxes = detect_ad_bounding_boxes(img)
-    if not boxes:
-        # Fallback: treat the full page text as one block if no distinct boxes were segmented
-        ad_id = f"ad-{publication_date}-p{page_number:02d}-01"
-        ad = AdBlock(
-            ad_id=ad_id,
-            page_number=page_number,
-            source_url=source_url,
-            section_heading=section_heading,
-            raw_text=page_ocr.text,
-            ocr_confidence=page_ocr.confidence,
-            image_hash=compute_dhash(img),
-        )
-        jobs = extract_jobs_from_ad(ad, publication_date, cfg.low_confidence_threshold)
-        return [ad], jobs, True
+    regions = segment_newspaper_page(img)
+    if not regions:
+        return [], [], False
 
     ads: List[AdBlock] = []
     all_jobs: List[JobVacancy] = []
     ad_counter = 0
 
-    for bbox in boxes:
-        x, y, bw, bh = bbox
+    for region in regions:
+        x, y, bw, bh = region.bbox
         crop = img[y : y + bh, x : x + bw]
         box_ocr = ocr_engine.ocr_image(crop, psm=6, preprocess=True)
         if box_ocr.word_count < 4:
             continue
 
-        ad_is_job, ad_heading = is_job_related_text(box_ocr.text)
-        # On a confirmed job section page, keep substantial ad blocks even if they omit the header
-        if not ad_is_job and section_heading == "CLASSIFIED / GENERAL":
+        cleaned_for_clf = clean_ocr_text(box_ocr.text)
+        ad_heading = detect_job_section_heading(cleaned_for_clf) or page_heading
+        # Stage A: Classify individual advertisement using safely cleaned text
+        clf = classify_advertisement(
+            cleaned_for_clf,
+            section_heading=ad_heading,
+            classification_threshold=cfg.min_classification_confidence,
+        )
+
+        if clf.review_status == "excluded":
+            if metrics is not None:
+                metrics.ads_excluded_non_job += 1
             continue
 
         ad_counter += 1
@@ -88,28 +86,52 @@ def process_page_image(
         if crops_dir and cfg.redistribution_mode == "crops_if_permitted":
             crop_file = crops_dir / f"{ad_id}.jpg"
             thumb_file = crops_dir / f"{ad_id}_thumb.jpg"
-            img_hash = crop_and_save_ad(img, bbox, crop_file, thumb_file)
+            img_hash = crop_and_save_ad(img, region.bbox, crop_file, thumb_file)
             crop_rel = f"crops/{publication_date}/{crop_file.name}"
             thumb_rel = f"crops/{publication_date}/{thumb_file.name}"
+
+        review_status = clf.review_status
+        if (
+            region.detection_confidence < cfg.min_detection_confidence
+            or clf.confidence < cfg.min_classification_confidence
+        ):
+            review_status = "review_required"
 
         ad = AdBlock(
             ad_id=ad_id,
             page_number=page_number,
             source_url=source_url,
-            section_heading=ad_heading or section_heading,
+            section_heading=ad_heading,
             raw_text=box_ocr.text,
             ocr_confidence=box_ocr.confidence,
-            bbox=bbox,
+            bbox=region.bbox,
             crop_path=crop_rel,
             thumbnail_path=thumb_rel,
             image_hash=img_hash,
+            ad_category=clf.ad_category,
+            detection_confidence=region.detection_confidence,
+            classification_confidence=clf.confidence,
+            review_status=review_status,
+            classification_reasons=clf.reasons,
         )
+
+        if review_status == "review_required" or not clf.is_job:
+            # Keep for review/verification without publishing to confirmed vacancies
+            if metrics is not None:
+                metrics.ads_marked_review += 1
+            ads.append(ad)
+            continue
+
+        # Stage B: Extract structured job vacancies only for confirmed job advertisements
         jobs = extract_jobs_from_ad(ad, publication_date, cfg.low_confidence_threshold)
         if jobs:
+            ad.extraction_confidence = sum(j.extraction_confidence for j in jobs) / len(jobs)
+            if metrics is not None:
+                metrics.ads_classified_job += 1
             ads.append(ad)
             all_jobs.extend(jobs)
 
-    return ads, all_jobs, True
+    return ads, all_jobs, bool(all_jobs)
 
 
 def run_pipeline(
@@ -203,6 +225,7 @@ def run_pipeline(
                     ocr_engine=ocr_engine,
                     crops_dir=crops_dir,
                     config=cfg,
+                    metrics=metrics,
                 )
                 if is_job_page:
                     job_pages.append(page.page_number)

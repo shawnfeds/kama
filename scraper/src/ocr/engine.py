@@ -7,6 +7,7 @@ import re
 from dataclasses import dataclass
 from typing import List, Optional, Tuple
 
+import cv2
 import numpy as np
 import pytesseract
 
@@ -15,7 +16,7 @@ from config import (
     PipelineConfig,
     SECONDARY_JOB_SIGNALS,
 )
-from ocr.preprocessor import preprocess_for_ocr
+from ocr.preprocessor import preprocess_for_ocr, preprocess_otsu_for_ocr, resize_for_ocr
 
 logger = logging.getLogger(__name__)
 
@@ -38,8 +39,40 @@ class TesseractOcrEngine:
             pytesseract.pytesseract.tesseract_cmd = self.config.tesseract_cmd
 
     def ocr_image(self, image: np.ndarray, psm: int = 6, preprocess: bool = True) -> OcrResult:
-        """Run Tesseract OCR on an image and return cleaned text + mean word confidence."""
-        target = preprocess_for_ocr(image) if preprocess else image
+        """Run confidence-based multi-pass Tesseract OCR and return best text + mean confidence."""
+        if not preprocess:
+            return self._run_tesseract(image, psm=psm)
+
+        best = self._run_tesseract(preprocess_for_ocr(image), psm=psm)
+        if best.confidence >= 0.78 and best.word_count >= 6:
+            return best
+
+        # Second pass with Otsu thresholding (often cleaner on thin serifs in digital ePapers)
+        otsu_res = self._run_tesseract(preprocess_otsu_for_ocr(image), psm=psm)
+        if self._is_better_ocr(otsu_res, best):
+            best = otsu_res
+
+        if best.confidence < 0.72:
+            # Third pass on clean upscaled grayscale
+            upscaled = resize_for_ocr(image)
+            gray = cv2.cvtColor(upscaled, cv2.COLOR_BGR2GRAY) if len(upscaled.shape) == 3 else upscaled
+            gray_res = self._run_tesseract(gray, psm=psm)
+            if self._is_better_ocr(gray_res, best):
+                best = gray_res
+
+        return best
+
+    @staticmethod
+    def _is_better_ocr(candidate: OcrResult, current: OcrResult) -> bool:
+        if candidate.word_count == 0:
+            return False
+        if current.word_count == 0:
+            return True
+        if candidate.word_count >= current.word_count * 0.75:
+            return candidate.confidence > current.confidence
+        return False
+
+    def _run_tesseract(self, target: np.ndarray, psm: int) -> OcrResult:
         tess_config = f"--oem 3 --psm {psm}"
 
         data = pytesseract.image_to_data(

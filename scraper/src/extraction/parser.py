@@ -16,8 +16,8 @@ from models import AdBlock, JobVacancy
 EMAIL_RE = re.compile(r"\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b")
 PHONE_RE = re.compile(r"(?:\+91[\s-]?)?(?:0832[\s-]?\d{6,7}|\b[6-9]\d{4}[\s-]?\d{5}\b)")
 SALARY_RE = re.compile(
-    r"(?:\b(?:rs\.?|inr)|₹)\s*\d[\d,]*(?:\s*(?:-|to)\s*(?:\b(?:rs\.?|inr)|₹)?\s*\d[\d,]*)?(?:\s*(?:p\.?m\.?|per\s+month|per\s+annum|lpa|k))?"
-    r"|\b\d{2,3}k\s*(?:-|to)\s*\d{2,3}k\b",
+    r"(?:\b(?:rs\.?|inr)|₹)[ \t]*\d[\d,]*(?:[ \t]*(?:-|to)[ \t]*(?:\b(?:rs\.?|inr)|₹)?[ \t]*\d[\d,]*)?(?:[ \t]*(?:p\.?m\.?|per[ \t]+month|per[ \t]+annum|lpa|k))?"
+    r"|\b\d{2,3}k[ \t]*(?:-|to)[ \t]*\d{2,3}k\b",
     re.IGNORECASE,
 )
 EXPERIENCE_RE = re.compile(
@@ -40,18 +40,90 @@ MULTI_ROLE_LINE_RE = re.compile(
     r"^\s*(?:(?:\d+[.)]|[-•*])\s+)([A-Z][A-Za-z0-9 &/()\-]{2,60})$"
 )
 WANTED_PREFIX_RE = re.compile(
-    r"^(?:wanted|required|hiring|urgent(?:ly)?\s+required|opening\s+for|vacancy\s+for)\s*[:\-]?\s*",
+    r"^(?:wanted|required|hiring|urgent(?:ly)?\s+(?:required|wanted|hiring)|opening\s+for|vacancy\s+for)\s*[:\-]?\s*",
     re.IGNORECASE,
 )
+
+
+# Conservative whole-word OCR corrections for domain terms only.
+# Never applied to tokens containing digits, '@', phones, salaries, or dates.
+SAFE_OCR_WORD_CORRECTIONS: dict[str, str] = {
+    "flela": "Field",
+    "fiela": "Field",
+    "oificer": "officer",
+    "oiicer": "officer",
+    "oifice": "Office",
+    "oitice": "Office",
+    "oiiice": "Office",
+    "qiiice": "Office",
+    "statf": "staff",
+    "stait": "staff",
+    "siaii": "staff",
+    "otait": "staff",
+    "otaii": "staff",
+    "stati": "staff",
+    "klichen": "Kitchen",
+    "klchen": "Kitchen",
+    "alichen": "Kitchen",
+    "walier": "Waiter",
+    "walter": "Waiter",
+    "disnwasner": "Dishwasher",
+    "visnwasiel": "Dishwasher",
+    "wanied": "Wanted",
+    "wanled": "Wanted",
+    "wwanied": "Wanted",
+    "hequired": "Required",
+    "hequirea": "Required",
+    "mequired": "Required",
+    "nequired": "Required",
+    "niring": "Hiring",
+    "urgenily": "Urgently",
+    "recepition": "Reception",
+    "recepitionist": "Receptionist",
+    "receptionisi": "Receptionist",
+    "ranjim": "Panjim",
+    "fanjim": "Panjim",
+    "nlargao": "Margao",
+    "tanaoorl": "Tandoor",
+    "tandoorl": "Tandoor",
+    "rotels": "hotels",
+    "snop": "shop",
+    "englisn": "English",
+    "remale": "Female",
+    "wale": "Male",
+    "omall": "small",
+    "jive-in": "live-in",
+}
+
+
+def apply_safe_ocr_corrections(text: str) -> str:
+    """Correct high-confidence domain OCR typos on alphabetic words without touching numbers/emails."""
+    def _replace_word(match: re.Match[str]) -> str:
+        word = match.group(0)
+        replacement = SAFE_OCR_WORD_CORRECTIONS.get(word.lower())
+        if replacement is None:
+            return word
+        return replacement.lower() if word.islower() else replacement
+
+    # Only match standalone alphabetic words (never tokens adjacent to digits or '@')
+    corrected = re.sub(r"(?<![0-9@._%+-])\b[A-Za-z]{4,14}\b(?![0-9@._%+-])", _replace_word, text)
+    # Context-sensitive fix: "Denial Assistant/Clinic" -> "Dental Assistant/Clinic"
+    corrected = re.sub(r"\bDenial\s+(Assistant|Clinic)\b", r"Dental \1", corrected, flags=re.IGNORECASE)
+    return corrected
 
 
 def clean_ocr_text(raw_text: str) -> str:
     """Clean safe OCR whitespace and punctuation artifacts without altering meaning."""
     text = raw_text.replace("\r\n", "\n").replace("\r", "\n")
+    # Rejoin hyphenated word breaks across lines (e.g., "can-\ndidate" -> "candidate")
+    text = re.sub(r"([A-Za-z]{2,})-\s*\n\s*([a-z]{2,})", r"\1\2", text)
+    # Join email addresses wrapped across a line break after '@'
+    text = re.sub(r"([a-zA-Z0-9._%+-]+)\s*@\s*\n\s*([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})", r"\1@\2", text)
     # Fix common OCR spacing around '@' in email addresses
     text = re.sub(r"([a-zA-Z0-9._%+-]+)\s*@\s*([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})", r"\1@\2", text)
     lines = [re.sub(r"[ \t]+", " ", line).strip() for line in text.split("\n")]
-    return "\n".join(line for line in lines if line)
+    joined = "\n".join(line for line in lines if line)
+    return apply_safe_ocr_corrections(joined)
 
 
 def extract_emails(text: str) -> List[str]:
@@ -154,16 +226,22 @@ def _infer_single_title(lines: List[str]) -> str:
         if not stripped:
             continue
         upper = stripped.upper()
-        if upper in {"WANTED", "VACANCIES", "APPOINTMENTS", "JOB VACANCIES", "RECRUITMENT", "HIRING"}:
+        if upper in {"WANTED", "VACANCIES", "APPOINTMENTS", "JOB VACANCIES", "RECRUITMENT", "HIRING", "SITUATIONS VACANT", "VEHICLES AVAILABLE"}:
+            continue
+        if any(tok in upper for tok in ("SITUAT", "VACAN", "ACARI", "WACAN", "VEHICLES AVAIL")) and len(upper.split()) <= 3:
             continue
         # Strip trailing contact clauses before checking if the line is purely contact info
         no_contact = re.split(r"\b(?:email|e-mail|ph|phone|call|contact|mob)\s*[:\-]?", stripped, flags=re.IGNORECASE)[0].strip(" .,-|")
         candidate = no_contact if no_contact else stripped
         if EMAIL_RE.search(candidate) or PHONE_RE.search(candidate):
             continue
+        alpha_count = sum(1 for ch in candidate if ch.isalpha())
+        digit_count = sum(1 for ch in candidate if ch.isdigit())
+        if alpha_count < 3 or digit_count > alpha_count:
+            continue
         # Take first clause if separated by dash/pipe
         head = re.split(r"\s+[|\-–]\s+", candidate)[0].strip()
-        if 2 <= len(head) <= 70:
+        if 2 <= len(head) <= 70 and sum(1 for ch in head if ch.isalpha()) >= 3:
             return head
     return "General Vacancy"
 
@@ -214,6 +292,20 @@ def extract_jobs_from_ad(
         emp_type = extract_employment_type(combined_context)
         category = classify_category(f"{role_title} {role_context}")
 
+        # Stage B extraction confidence: combines OCR quality + extracted structured signals
+        field_score = 0.0
+        if role_title and role_title != "General Vacancy":
+            field_score += 0.30
+        if shared_phones or shared_emails:
+            field_score += 0.30
+        if location:
+            field_score += 0.15
+        if company:
+            field_score += 0.10
+        if qualification or experience or salary:
+            field_score += 0.15
+        extraction_conf = round(min(1.0, (0.5 * ad.ocr_confidence) + (0.5 * field_score)), 4)
+
         job_id = f"job-{publication_date}-p{ad.page_number:02d}-{ad.ad_id.split('-')[-1]}-{idx:02d}"
         vacancies.append(
             JobVacancy(
@@ -245,6 +337,11 @@ def extract_jobs_from_ad(
                 thumbnail_ref=ad.thumbnail_path,
                 ocr_confidence=ad.ocr_confidence,
                 is_low_confidence=ad.ocr_confidence < low_conf_threshold,
+                ad_category=ad.ad_category,
+                detection_confidence=ad.detection_confidence,
+                classification_confidence=ad.classification_confidence,
+                extraction_confidence=extraction_conf,
+                review_status=ad.review_status,
                 first_seen_date=ad.first_seen_date or publication_date,
                 last_seen_date=ad.last_seen_date or publication_date,
                 publication_dates=ad.publication_dates or [publication_date],

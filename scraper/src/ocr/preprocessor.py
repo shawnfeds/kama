@@ -19,7 +19,7 @@ def load_image(image_path: Path) -> np.ndarray:
     return img
 
 
-def resize_for_ocr(image: np.ndarray, min_width: int = 1800) -> np.ndarray:
+def resize_for_ocr(image: np.ndarray, min_width: int = 1200) -> np.ndarray:
     """Upscale low-resolution newspaper crops so Tesseract reads small classified text cleanly."""
     h, w = image.shape[:2]
     if w >= min_width:
@@ -75,10 +75,20 @@ def preprocess_for_ocr(image: np.ndarray, deskew: bool = True) -> np.ndarray:
         255,
         cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
         cv2.THRESH_BINARY,
-        31,
-        11,
+        25,
+        9,
     )
     return thresh
+
+
+def preprocess_otsu_for_ocr(image: np.ndarray) -> np.ndarray:
+    """Alternative Otsu preprocessing pass for crisp digital ePaper crops."""
+    upscaled = resize_for_ocr(image)
+    gray = cv2.cvtColor(upscaled, cv2.COLOR_BGR2GRAY) if len(upscaled.shape) == 3 else upscaled.copy()
+    clahe = cv2.createCLAHE(clipLimit=1.5, tileGridSize=(8, 8))
+    enhanced = clahe.apply(gray)
+    _, otsu = cv2.threshold(enhanced, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    return otsu
 
 
 def detect_ad_bounding_boxes(
@@ -87,32 +97,16 @@ def detect_ad_bounding_boxes(
     min_height_ratio: float = 0.03,
     max_area_ratio: float = 0.85,
 ) -> List[Tuple[int, int, int, int]]:
-    """Detect rectangular/columnar advertisement regions using morphological dilation & contours."""
-    h, w = image.shape[:2]
-    page_area = float(h * w)
-    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY) if len(image.shape) == 3 else image
+    """Detect individual advertisement bounding boxes using layout & border segmentation."""
+    from ocr.segmenter import segment_newspaper_page
 
-    # Edge detection + morphological closing to find bordered boxes & text blocks
-    blurred = cv2.GaussianBlur(gray, (5, 5), 0)
-    edges = cv2.Canny(blurred, 50, 150)
-    kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (15, 10))
-    closed = cv2.morphologyEx(edges, cv2.MORPH_CLOSE, kernel)
-
-    contours, _ = cv2.findContours(closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-    boxes: List[Tuple[int, int, int, int]] = []
-    for cnt in contours:
-        x, y, bw, bh = cv2.boundingRect(cnt)
-        area_ratio = (bw * bh) / page_area
-        if (
-            bw >= w * min_width_ratio
-            and bh >= h * min_height_ratio
-            and area_ratio <= max_area_ratio
-        ):
-            boxes.append((x, y, bw, bh))
-
-    # Sort top-to-bottom, left-to-right
-    boxes.sort(key=lambda b: (b[1] // max(1, h // 12), b[0]))
-    return _merge_overlapping_boxes(boxes)
+    regions = segment_newspaper_page(
+        image,
+        min_width_ratio=min_width_ratio,
+        min_height_ratio=min_height_ratio,
+        max_area_ratio=max_area_ratio,
+    )
+    return [r.bbox for r in regions]
 
 
 def _merge_overlapping_boxes(

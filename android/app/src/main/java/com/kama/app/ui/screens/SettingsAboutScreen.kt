@@ -1,12 +1,18 @@
 package com.kama.app.ui.screens
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.kama.app.BuildConfig
+import com.kama.app.R
+import com.kama.app.ui.components.KamaBrandHeader
 import com.kama.app.ui.viewmodel.KamaUiState
 import com.kama.app.update.UpdateCheckResult
 
@@ -18,48 +24,78 @@ fun SettingsAboutScreen(
     onDownloadUpdate: (url: String, fileName: String) -> Unit,
     onDismissUpdate: () -> Unit
 ) {
-    val context = LocalContext.current
-
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(title = { Text("About kāma") })
+        TopAppBar(
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
+            title = { KamaBrandHeader(subtitle = "Settings & app updates") }
+        )
         Column(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            ElevatedCard(modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("kāma", style = MaterialTheme.typography.headlineSmall)
-                    Text("Goa's daily job listings", style = MaterialTheme.typography.bodyMedium)
-                    Text(
-                        "Version ${BuildConfig.VERSION_NAME} • Application ID: ${BuildConfig.APPLICATION_ID}",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(18.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            ) {
+                Row(
+                    modifier = Modifier.padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.ic_kama_mark),
+                        contentDescription = "kāma logo",
+                        modifier = Modifier.size(44.dp)
                     )
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text("kāma", style = MaterialTheme.typography.headlineSmall)
+                        Text("Goa's daily job listings", style = MaterialTheme.typography.bodyMedium)
+                        Text(
+                            "Version ${BuildConfig.VERSION_NAME} • ${BuildConfig.APPLICATION_ID}",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
             }
 
-            ElevatedCard(modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(18.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("App Updates", style = MaterialTheme.typography.titleMedium)
                     Text(
                         "Updates are distributed through official GitHub Releases. Installation requires your confirmation.",
-                        style = MaterialTheme.typography.bodyMedium
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Button(
                         onClick = onCheckUpdates,
-                        enabled = !state.isCheckingUpdate
+                        enabled = !state.isCheckingUpdate,
+                        shape = RoundedCornerShape(12.dp)
                     ) {
                         Text(if (state.isCheckingUpdate) "Checking..." else "Check for Updates")
                     }
                 }
             }
 
-            ElevatedCard(modifier = Modifier.fillMaxWidth()) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(18.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            ) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("Privacy & Source", style = MaterialTheme.typography.titleMedium)
                     Text(
                         "kāma requires no account, contains no ads or analytics, and indexes daily job advertisements from O Heraldo ePaper (Goa) with direct links to the original newspaper pages.",
-                        style = MaterialTheme.typography.bodyMedium
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }

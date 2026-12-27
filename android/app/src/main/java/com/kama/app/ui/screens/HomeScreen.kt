@@ -1,15 +1,14 @@
 package com.kama.app.ui.screens
 
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Sort
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
@@ -18,15 +17,17 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.kama.app.data.model.JobVacancy
+import com.kama.app.ui.components.DailyVacancySummaryCard
+import com.kama.app.ui.components.KamaBrandHeader
+import com.kama.app.ui.components.KamaJobCard
+import com.kama.app.ui.components.KamaSplashLoading
 import com.kama.app.ui.viewmodel.FilterState
 import com.kama.app.ui.viewmodel.KamaUiState
 import com.kama.app.ui.viewmodel.SortOrder
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun HomeScreen(
     state: KamaUiState,
@@ -43,16 +44,10 @@ fun HomeScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
-            title = {
-                Column {
-                    Text("kāma", style = MaterialTheme.typography.headlineSmall)
-                    Text(
-                        "Goa's daily job listings",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            },
+            colors = TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.background
+            ),
+            title = { KamaBrandHeader() },
             actions = {
                 Box {
                     IconButton(onClick = { showSortMenu = true }) {
@@ -85,14 +80,20 @@ fun HomeScreen(
             }
         )
 
-        // Search Bar
+        if (state.isLoading && state.jobs.isEmpty()) {
+            KamaSplashLoading()
+            return@Column
+        }
+
+        // Modern rounded search bar + filter trigger
         OutlinedTextField(
             value = state.searchQuery,
             onValueChange = onSearchChange,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 6.dp),
-            placeholder = { Text("Search title, company, location, qualification...") },
+            shape = RoundedCornerShape(14.dp),
+            placeholder = { Text("Search jobs, companies, locations...") },
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
             trailingIcon = {
                 if (state.searchQuery.isNotEmpty()) {
@@ -101,10 +102,15 @@ fun HomeScreen(
                     }
                 }
             },
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = MaterialTheme.colorScheme.surface,
+                unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
+            ),
             singleLine = true
         )
 
-        // Quick Filter Chips
+        // Interactive Quick Filter Chips
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -132,16 +138,16 @@ fun HomeScreen(
             }
         }
 
-        // Newspaper Availability / Offline Banner
+        // Offline & Availability Banners
         if (state.isOffline) {
             Surface(
                 color = MaterialTheme.colorScheme.surfaceVariant,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
-                shape = MaterialTheme.shapes.small
+                shape = RoundedCornerShape(12.dp)
             ) {
                 Text(
-                    "Offline mode — showing cached listings.",
-                    modifier = Modifier.padding(10.dp),
+                    "Offline mode — showing locally cached listings.",
+                    modifier = Modifier.padding(12.dp),
                     style = MaterialTheme.typography.labelMedium
                 )
             }
@@ -149,43 +155,48 @@ fun HomeScreen(
 
         if (!state.isTodayEditionAvailable && state.latestEditionDate != null) {
             Surface(
-                color = MaterialTheme.colorScheme.primaryContainer,
+                color = MaterialTheme.colorScheme.secondaryContainer,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
-                shape = MaterialTheme.shapes.small
+                shape = RoundedCornerShape(12.dp)
             ) {
                 Text(
                     "Today's O Heraldo edition is not yet available. Showing latest edition: ${state.latestEditionDate}.",
-                    modifier = Modifier.padding(10.dp),
+                    modifier = Modifier.padding(12.dp),
                     style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                    color = MaterialTheme.colorScheme.onSecondaryContainer
                 )
             }
         }
 
-        // Main Content
         when {
-            state.isLoading && state.jobs.isEmpty() -> {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator()
-                }
-            }
             state.errorMessage != null && state.jobs.isEmpty() -> {
                 Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(state.errorMessage, style = MaterialTheme.typography.bodyMedium)
-                        Spacer(Modifier.height(12.dp))
-                        Button(onClick = onRefresh) { Text("Retry") }
+                    Surface(
+                        shape = RoundedCornerShape(20.dp),
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(24.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Text("Unable to load listings", style = MaterialTheme.typography.titleMedium)
+                            Text(state.errorMessage, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Button(onClick = onRefresh) { Text("Retry") }
+                        }
                     }
                 }
             }
             state.jobs.isEmpty() -> {
                 Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("No matching job listings found.", style = MaterialTheme.typography.titleMedium)
                         Text(
-                            "No matching job listings found.",
-                            style = MaterialTheme.typography.titleMedium
+                            "Try clearing your search or adjusting filters.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
-                        Spacer(Modifier.height(8.dp))
                         if (state.filters.activeCount > 0 || state.searchQuery.isNotEmpty()) {
                             TextButton(onClick = onResetFilters) { Text("Reset filters") }
                         }
@@ -198,8 +209,15 @@ fun HomeScreen(
                     contentPadding = PaddingValues(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
+                    item(key = "summary") {
+                        DailyVacancySummaryCard(
+                            jobCount = state.jobs.size,
+                            editionDate = state.latestEditionDate,
+                            isTodayAvailable = state.isTodayEditionAvailable
+                        )
+                    }
                     items(state.jobs, key = { it.id }) { job ->
-                        JobCard(
+                        KamaJobCard(
                             job = job,
                             isBookmarked = job.id in state.bookmarkedIds,
                             onClick = { onJobClick(job) },
@@ -227,89 +245,7 @@ fun HomeScreen(
     }
 }
 
-@Composable
-fun JobCard(
-    job: JobVacancy,
-    isBookmarked: Boolean,
-    onClick: () -> Unit,
-    onToggleBookmark: () -> Unit
-) {
-    ElevatedCard(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-    ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.Top
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = job.title,
-                        style = MaterialTheme.typography.titleMedium,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    if (!job.company.isNullOrBlank()) {
-                        Text(
-                            text = job.company,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-                IconButton(onClick = onToggleBookmark) {
-                    Icon(
-                        imageVector = if (isBookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
-                        contentDescription = if (isBookmarked) "Remove bookmark" else "Save job",
-                        tint = if (isBookmarked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
-
-            Spacer(Modifier.height(6.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    text = job.location ?: "Goa",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                    fontWeight = FontWeight.Medium
-                )
-                Text("•", style = MaterialTheme.typography.labelMedium)
-                Text(job.category, style = MaterialTheme.typography.labelMedium)
-                Text("•", style = MaterialTheme.typography.labelMedium)
-                Text(job.publicationDate, style = MaterialTheme.typography.labelMedium)
-            }
-
-            if (!job.salary.isNullOrBlank()) {
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    text = "Salary: ${job.salary}",
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.Medium
-                )
-            }
-
-            val badges = buildList {
-                if (job.isWalkIn) add("Walk-in")
-                if (job.isFresherFriendly) add("Fresher friendly")
-                job.employmentType?.let { add(it) }
-            }
-            if (badges.isNotEmpty()) {
-                Spacer(Modifier.height(8.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    badges.forEach { badge ->
-                        SuggestionChip(onClick = {}, label = { Text(badge) })
-                    }
-                }
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 private fun FilterModalSheet(
     filters: FilterState,
@@ -321,20 +257,35 @@ private fun FilterModalSheet(
     var category by remember { mutableStateOf(filters.category ?: "") }
     var qualification by remember { mutableStateOf(filters.qualification ?: "") }
     var experience by remember { mutableStateOf(filters.experience ?: "") }
+    var employmentType by remember { mutableStateOf(filters.employmentType) }
+    val empOptions = listOf(null to "All", "Full-time" to "Full-time", "Part-time" to "Part-time", "Contract" to "Contract", "Internship" to "Internship")
 
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 20.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text("Filter Listings", style = MaterialTheme.typography.titleMedium)
+            Text("Filters", style = MaterialTheme.typography.headlineSmall)
+
+            Text("Job Type", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                empOptions.forEach { (value, label) ->
+                    FilterChip(
+                        selected = employmentType == value,
+                        onClick = { employmentType = value },
+                        label = { Text(label) }
+                    )
+                }
+            }
+
             OutlinedTextField(
                 value = location,
                 onValueChange = { location = it },
                 label = { Text("Location (e.g. Panjim, Margao, Verna)") },
                 modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp),
                 singleLine = true
             )
             OutlinedTextField(
@@ -342,6 +293,7 @@ private fun FilterModalSheet(
                 onValueChange = { category = it },
                 label = { Text("Category (e.g. Hospitality, IT & Software)") },
                 modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp),
                 singleLine = true
             )
             OutlinedTextField(
@@ -349,6 +301,7 @@ private fun FilterModalSheet(
                 onValueChange = { qualification = it },
                 label = { Text("Qualification (e.g. B.Com, Graduate)") },
                 modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp),
                 singleLine = true
             )
             OutlinedTextField(
@@ -356,6 +309,7 @@ private fun FilterModalSheet(
                 onValueChange = { experience = it },
                 label = { Text("Experience (e.g. 2 years)") },
                 modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp),
                 singleLine = true
             )
             Row(
@@ -363,16 +317,20 @@ private fun FilterModalSheet(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 TextButton(onClick = onReset) { Text("Reset All") }
-                Button(onClick = {
-                    onApply(
-                        filters.copy(
-                            location = location.trim().ifBlank { null },
-                            category = category.trim().ifBlank { null },
-                            qualification = qualification.trim().ifBlank { null },
-                            experience = experience.trim().ifBlank { null }
+                Button(
+                    onClick = {
+                        onApply(
+                            filters.copy(
+                                location = location.trim().ifBlank { null },
+                                category = category.trim().ifBlank { null },
+                                qualification = qualification.trim().ifBlank { null },
+                                experience = experience.trim().ifBlank { null },
+                                employmentType = employmentType
+                            )
                         )
-                    )
-                }) {
+                    },
+                    shape = RoundedCornerShape(12.dp)
+                ) {
                     Text("Apply Filters")
                 }
             }

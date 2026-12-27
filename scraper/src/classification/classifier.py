@@ -1,0 +1,293 @@
+"""Stage A: Explainable advertisement classifier distinguishing jobs from non-job classifieds."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from typing import List, Optional, Tuple
+
+from config import AMBIGUOUS_SECTION_HEADINGS, CATEGORY_KEYWORDS, MIN_CLASSIFICATION_CONFIDENCE
+
+PROPERTY_PATTERNS: Tuple[str, ...] = (
+    r"\b[1-5]\s*bhk\b",
+    r"\b(?:flat|flats|apartments?)\s+(?:for\s+(?:rent|sale)|wanted|available|in|around)\b",
+    r"\bwanted\s+(?:a\s+)?(?:[1-5]\s*bhk\s+)?(?:flat|flats|apartments?|house|bungalow|villa|plot|plots|shop|shops|office\s+space|land)\b",
+    r"\b(?:[fr]or\s+rent|[fr]or\s+sale|on\s+rent|to\s+let|on\s+lease|outright\s+purchase|pg\s+accommodation|paying\s+guest)\b",
+    r"\b(?:sq\.?\s*m(?:t|trs?)?|sq\.?\s*ft|square\s+feet|square\s+metres|square\s+meter)\b",
+    r"\b(?:real\s+estate|realtors|prime\s+properties|godowns?)\b",
+    r"\b(?:farm\s+house\s+plots?|settlement\s+land|agricultural\s+land|orchards?|rera\s+registered|unfurnished|furnished)\b",
+    r"\b(?:plot|plots|land|bungalow|villa|penthouse|row\s+house|shops?)\s+(?:for|at|in|with)\b",
+    r"\bground\s+floor\s+shops?\b",
+)
+
+MATRIMONIAL_PATTERNS: Tuple[str, ...] = (
+    r"\b(?:bride|groom|bridegroom)\s+(?:wanted|required)\b",
+    r"\b(?:wanted\s+(?:bride|groom|alliance|match))\b",
+    r"\b(?:matrimonial|seeking\s+alliance|marriage\s+alliance|manglik|horoscope)\b",
+    r"\b(?:divorcee|widower|never\s+married|well\s+settled\s+(?:boy|girl|son|daughter))\b",
+    r"\b(?:caste\s+no\s+bar|g?rc\s+boy|g?rc\s+girl|goan\s+catholic\s+(?:boy|girl)|hindu\s+(?:boy|girl))\b",
+    r"\b(?:boy|girl)\s+\d{2}\s*[-\s]*yrs?\b",
+    r"\bfor\s+a\s+pretty\s+girl\b",
+)
+
+SERVICE_PATTERNS: Tuple[str, ...] = (
+    r"\b(?:pest\s+control|packers\s+(?:and|&)\s+movers|home\s+tuitions?|tuition\s+classes)\b",
+    r"\b(?:astrologer|astrology|tarot|numerology|vastu|palmistry)\b",
+    r"\b(?:ac\s+repair|fridge\s+repair|washing\s+machine\s+repair|plumbing\s+service|waterproofing)\b",
+    r"\b(?:taxi\s+service|car\s+rental|self\s+drive|catering\s+services?|cleaning\s+services?)\b",
+    r"\b(?:personal\s+loan|home\s+loan|mortgage\s+loan|spa\s+&\s+massage|liaisoning|swimming\s+pool)\b",
+    r"\b(?:annual\s+maintenance|amc)\b",
+)
+
+BUSINESS_PATTERNS: Tuple[str, ...] = (
+    r"\b(?:franchise|dealership|distributorship|super\s+stockist|working\s+capital|project\s+loan)\b",
+    r"\b(?:e-?tender|tender\s+notice|public\s+notice|auction\s+notice|loss\s+of\s+document)\b",
+    r"\b(?:change\s+of\s+name|partnership\s+deed|inviting\s+bids|sealed\s+tenders)\b",
+    r"\b(?:car\s+for\s+sale|bike\s+for\s+sale|second\s+hand|used\s+cars?|single\s+owner|km\s+run|kms?\s+driven)\b",
+    r"\b(?:sale\s+of\s+sofa|recliners|wardrobes|dining\s+tables?|teakwood)\b",
+    r"\b(?:readers\s+are\s+recommended|herald\s+group\s+does\s+not\s+vouch)\b",
+)
+
+GENERAL_NEWS_PATTERNS: Tuple[str, ...] = (
+    r"\b(?:panaji|margao|mapusa|vasco|new\s+delhi|mumbai)\s*:\s*",
+    r"\b(?:pti,|chief\s+minister|high\s+court|legislative\s+assembly|police\s+inspector|press\s+release|fir\s+lodged)\b",
+    r"\b(?:herald\s+news\s+network|staff\s+reporter|our\s+correspondent)\b",
+)
+
+STRONG_JOB_INTENT_PATTERNS: Tuple[str, ...] = (
+    r"\b(?:staff\s+required|urgently\s+required|immediately\s+required|urgent\s+hiring)\b",
+    r"\b(?:walk[-\s]?in\s+interview|walk\s+in\s+interview)\b",
+    r"\b(?:applications?\s+(?:are\s+)?invited|apply\s+within|apply\s+(?:with|before|by))\b",
+    r"\b(?:send\s+(?:your\s+)?(?:resume|cv|biodata)|email\s+(?:your\s+)?(?:resume|cv|biodata))\b",
+    r"\b(?:situations?\s+vacant|job\s+vacanc(?:y|ies)|career\s+opportunities|we\s+are\s+hiring|now\s+hiring|hiring\s+for)\b",
+    r"\b(?:wanted\s+(?:experienced|qualified|female|male|freshers?|urgently)?|looking\s+for|requirement\s+for)\b",
+    r"\b(?:internship|apprenticeship|trainee\s+required)\b",
+)
+
+JOB_SUPPORTING_PATTERNS: Tuple[str, ...] = (
+    r"\b(?:salary|remuneration|per\s+month|p\.?m\.?|lpa|ctc)\b",
+    r"\b(?:qualification|qualified|graduate|post\s*graduate|b\.?com|m\.?com|b\.?sc|b\.?e\.?|b\.?tech|mba|iti|diploma|ssc|hssc)\b",
+    r"\b(?:experience|yrs?|years?|freshers?)\b",
+    r"\b(?:full[-\s]?time|part[-\s]?time|shift)\b",
+    r"\b(?:hr@|careers@|jobs@|recruitment@)\b",
+)
+
+# Exclude venue/place nouns from ROLE_NOUNS so property/service ads ("near school", "resort for rent") do not match as jobs
+VENUE_NOUNS = {"hotel", "resort", "hospital", "clinic", "school", "college", "kitchen", "showroom", "hospitality"}
+
+ROLE_NOUNS: Tuple[str, ...] = tuple(
+    sorted(
+        (
+            {
+                kw.strip()
+                for kws in CATEGORY_KEYWORDS.values()
+                for kw in kws
+                if len(kw.strip()) >= 3
+            }
+            - VENUE_NOUNS
+        )
+        | {
+            "accountant", "driver", "receptionist", "nurse", "teacher", "lecturer",
+            "chef", "cook", "waiter", "waitress", "steward", "housekeeping", "engineer",
+            "technician", "sales executive", "office assistant", "office executive",
+            "office staff", "clerk", "cashier", "pharmacist", "manager", "supervisor",
+            "security guard", "security", "peon", "helper", "kitchen helper",
+            "data entry", "computer operator", "telecaller", "mechanic",
+            "electrician", "plumber", "welder", "fitter", "intern", "apprentice",
+            "trainee", "architect", "designer", "developer", "doctor", "dentist",
+            "dental assistant", "nanny", "maid", "housemaid", "dishwasher",
+            "barista", "beautician", "tailor", "room boy", "office boy",
+            "field officer", "service advisor", "store assistant", "team member",
+            "shift head", "salesman", "salesgirl", "counter sales",
+            "caretaker", "helper girl", "chambermaid", "bar assistant",
+            "mechanic", "mechanics", "b.pharm", "d.pharm", "couple",
+        }
+    )
+)
+
+UNAMBIGUOUS_JOB_HEADINGS: Tuple[str, ...] = (
+    "SITUATIONS VACANT",
+    "JOB VACANCIES",
+    "CAREER OPPORTUNITIES",
+    "STAFF REQUIRED",
+    "URGENTLY REQUIRED",
+    "WALK-IN INTERVIEW",
+    "WALK IN INTERVIEW",
+    "APPOINTMENTS",
+    "RECRUITMENT",
+    "EMPLOYMENT",
+    "JOBS",
+    "HIRING",
+)
+
+
+@dataclass
+class ClassificationResult:
+    """Output of Stage A advertisement classification."""
+
+    ad_category: str
+    is_job: bool
+    confidence: float
+    review_status: str  # "confirmed", "review_required", "excluded"
+    reasons: List[str] = field(default_factory=list)
+
+
+def _count_matches(text: str, patterns: Tuple[str, ...]) -> List[str]:
+    hits: List[str] = []
+    for pat in patterns:
+        if re.search(pat, text, re.IGNORECASE):
+            hits.append(pat)
+    return hits
+
+
+def classify_advertisement(
+    text: str,
+    section_heading: Optional[str] = None,
+    classification_threshold: float = MIN_CLASSIFICATION_CONFIDENCE,
+) -> ClassificationResult:
+    """Stage A: Classify an individual advertisement as job, non-job, or uncertain/review."""
+    cleaned = re.sub(r"\s+", " ", (text or "").strip())
+    if len(cleaned) < 12:
+        return ClassificationResult(
+            ad_category="uncertain_review",
+            is_job=False,
+            confidence=0.15,
+            review_status="review_required",
+            reasons=["Insufficient text for reliable classification"],
+        )
+
+    lowered = cleaned.lower()
+    reasons: List[str] = []
+
+    prop_hits = _count_matches(lowered, PROPERTY_PATTERNS)
+    mat_hits = _count_matches(lowered, MATRIMONIAL_PATTERNS)
+    svc_hits = _count_matches(lowered, SERVICE_PATTERNS)
+    biz_hits = _count_matches(lowered, BUSINESS_PATTERNS)
+    news_hits = _count_matches(lowered, GENERAL_NEWS_PATTERNS)
+
+    intent_hits = _count_matches(lowered, STRONG_JOB_INTENT_PATTERNS)
+    support_hits = _count_matches(lowered, JOB_SUPPORTING_PATTERNS)
+    role_hits = [r for r in ROLE_NOUNS if re.search(r"\b" + re.escape(r) + r"s?\b", lowered)]
+
+    # 1. Hard non-job exclusions (property, matrimonial, business/tenders)
+    if prop_hits and not (len(intent_hits) >= 2 and role_hits):
+        reasons.append(f"Property indicators matched ({len(prop_hits)})")
+        return ClassificationResult(
+            ad_category="property_advertisement",
+            is_job=False,
+            confidence=min(0.95, 0.72 + 0.10 * len(prop_hits)),
+            review_status="excluded",
+            reasons=reasons,
+        )
+
+    if mat_hits:
+        reasons.append(f"Matrimonial indicators matched ({len(mat_hits)})")
+        return ClassificationResult(
+            ad_category="matrimonial_advertisement",
+            is_job=False,
+            confidence=min(0.97, 0.78 + 0.10 * len(mat_hits)),
+            review_status="excluded",
+            reasons=reasons,
+        )
+
+    if biz_hits and not (intent_hits and role_hits):
+        reasons.append(f"Business/tender indicators matched ({len(biz_hits)})")
+        return ClassificationResult(
+            ad_category="business_advertisement",
+            is_job=False,
+            confidence=min(0.92, 0.68 + 0.10 * len(biz_hits)),
+            review_status="excluded",
+            reasons=reasons,
+        )
+
+    # Services are excluded unless they genuinely advertise employment
+    if svc_hits and not (intent_hits and role_hits):
+        reasons.append(f"Service advertisement indicators matched ({len(svc_hits)}) without hiring intent")
+        return ClassificationResult(
+            ad_category="service_advertisement",
+            is_job=False,
+            confidence=min(0.90, 0.68 + 0.10 * len(svc_hits)),
+            review_status="excluded",
+            reasons=reasons,
+        )
+
+    word_count = len(cleaned.split())
+    if (news_hits or word_count > 180) and not intent_hits:
+        reasons.append("Editorial/news article structure without hiring intent")
+        return ClassificationResult(
+            ad_category="general_news",
+            is_job=False,
+            confidence=0.82 if news_hits else 0.70,
+            review_status="excluded",
+            reasons=reasons,
+        )
+
+    # 2. Score positive job evidence
+    score = 0.0
+    if intent_hits:
+        score += min(0.45, 0.28 + 0.10 * len(intent_hits))
+        reasons.append(f"Hiring intent cues ({len(intent_hits)})")
+    if role_hits:
+        score += min(0.35, 0.24 + 0.06 * len(role_hits))
+        reasons.append(f"Job roles matched: {', '.join(role_hits[:4])}")
+    if support_hits:
+        score += min(0.22, 0.08 * len(support_hits))
+        reasons.append(f"Employment attributes ({len(support_hits)})")
+
+    has_contact = bool(re.search(r"(@|\b\d{10}\b|\b0832[\s-]?\d{6,7}\b)", lowered))
+    if has_contact and (role_hits or intent_hits):
+        score += 0.12
+        reasons.append("Contact details present")
+
+    # Section heading context: ambiguous headings ("WANTED", "SERVICES") do NOT boost score
+    norm_heading = (section_heading or "").strip().upper()
+    if norm_heading and norm_heading.lower() not in AMBIGUOUS_SECTION_HEADINGS:
+        if any(h in norm_heading for h in UNAMBIGUOUS_JOB_HEADINGS):
+            score += 0.12
+            reasons.append(f"Job section heading: {norm_heading}")
+
+    # Penalize if "wanted" appears alone without a role or employment attributes
+    if re.search(r"\bwanted\b", lowered) and not role_hits and not support_hits:
+        score = min(score, 0.35)
+        reasons.append("Ambiguous 'wanted' without clear job role or requirements")
+
+    confidence = round(min(0.99, max(0.0, score)), 4)
+
+    # Choose specific job sub-category
+    if confidence >= classification_threshold and (role_hits or intent_hits):
+        if re.search(r"\bwalk[-\s]?in\b", lowered):
+            cat = "walk_in_interview"
+        elif re.search(r"\b(?:intern|internship|apprentice|apprenticeship|trainee)\b", lowered):
+            cat = "internship_apprenticeship"
+        elif re.search(r"\bstaff\s+required\b", lowered):
+            cat = "staff_requirement"
+        elif re.search(r"\brecruitment\b", lowered):
+            cat = "recruitment"
+        else:
+            cat = "job_vacancy"
+
+        return ClassificationResult(
+            ad_category=cat,
+            is_job=True,
+            confidence=confidence,
+            review_status="confirmed",
+            reasons=reasons,
+        )
+
+    if confidence >= 0.35:
+        reasons.append("Below confirmation threshold; marked for review")
+        return ClassificationResult(
+            ad_category="uncertain_review",
+            is_job=False,
+            confidence=confidence,
+            review_status="review_required",
+            reasons=reasons,
+        )
+
+    return ClassificationResult(
+        ad_category="non_job_classified",
+        is_job=False,
+        confidence=max(0.60, 1.0 - confidence),
+        review_status="excluded",
+        reasons=reasons or ["No employment indicators found"],
+    )

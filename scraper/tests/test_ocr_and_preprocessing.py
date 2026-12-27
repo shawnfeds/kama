@@ -12,7 +12,7 @@ def test_preprocess_for_ocr_produces_binary_upscaled_image():
     cv2.putText(img, "WANTED ACCOUNTANT", (40, 200), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (20, 20, 20), 2)
     processed = preprocess_for_ocr(img)
     assert processed.ndim == 2
-    assert processed.shape[1] >= 1800
+    assert processed.shape[1] >= 1200
 
 
 def test_detect_ad_bounding_boxes_finds_bordered_ads():

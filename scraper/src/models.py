@@ -46,6 +46,12 @@ class AdBlock:
     last_seen_date: str = ""
     publication_dates: List[str] = field(default_factory=list)
     occurrence_count: int = 1
+    ad_category: str = "uncertain_review"
+    detection_confidence: float = 0.0
+    classification_confidence: float = 0.0
+    extraction_confidence: float = 0.0
+    review_status: str = "confirmed"
+    classification_reasons: List[str] = field(default_factory=list)
 
     def to_dict(self, include_raw_text: bool = False, include_crops: bool = False) -> Dict[str, Any]:
         return {
@@ -57,6 +63,12 @@ class AdBlock:
             "thumbnailPath": self.thumbnail_path if include_crops else None,
             "rawText": self.raw_text if include_raw_text else None,
             "ocrConfidence": round(self.ocr_confidence, 4),
+            "detectionConfidence": round(self.detection_confidence, 4),
+            "classificationConfidence": round(self.classification_confidence, 4),
+            "extractionConfidence": round(self.extraction_confidence, 4),
+            "adCategory": self.ad_category,
+            "reviewStatus": self.review_status,
+            "classificationReasons": self.classification_reasons,
             "firstSeenDate": self.first_seen_date,
             "lastSeenDate": self.last_seen_date,
             "publicationDates": self.publication_dates,
@@ -97,6 +109,11 @@ class JobVacancy:
     thumbnail_ref: Optional[str]
     ocr_confidence: float
     is_low_confidence: bool
+    ad_category: str = "job_vacancy"
+    detection_confidence: float = 0.0
+    classification_confidence: float = 0.0
+    extraction_confidence: float = 0.0
+    review_status: str = "confirmed"
     first_seen_date: str = ""
     last_seen_date: str = ""
     publication_dates: List[str] = field(default_factory=list)
@@ -132,6 +149,11 @@ class JobVacancy:
             "thumbnailRef": self.thumbnail_ref if include_crops else None,
             "ocrConfidence": round(self.ocr_confidence, 4),
             "isLowConfidence": self.is_low_confidence,
+            "adCategory": self.ad_category,
+            "detectionConfidence": round(self.detection_confidence, 4),
+            "classificationConfidence": round(self.classification_confidence, 4),
+            "extractionConfidence": round(self.extraction_confidence, 4),
+            "reviewStatus": self.review_status,
             "firstSeenDate": self.first_seen_date,
             "lastSeenDate": self.last_seen_date,
             "publicationDates": self.publication_dates,
@@ -145,6 +167,9 @@ class PipelineMetrics:
 
     pages_processed: int = 0
     ads_detected: int = 0
+    ads_classified_job: int = 0
+    ads_excluded_non_job: int = 0
+    ads_marked_review: int = 0
     vacancies_extracted: int = 0
     duplicates_identified: int = 0
     low_confidence_count: int = 0
@@ -154,6 +179,9 @@ class PipelineMetrics:
         return {
             "pagesProcessed": self.pages_processed,
             "adsDetected": self.ads_detected,
+            "adsClassifiedJob": self.ads_classified_job,
+            "adsExcludedNonJob": self.ads_excluded_non_job,
+            "adsMarkedReview": self.ads_marked_review,
             "vacanciesExtracted": self.vacancies_extracted,
             "duplicatesIdentified": self.duplicates_identified,
             "lowConfidenceCount": self.low_confidence_count,

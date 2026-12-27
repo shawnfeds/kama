@@ -4,35 +4,113 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>kāma — Goa's daily job listings</title>
-  <meta name="description" content="kāma extracts daily job advertisements from O Heraldo ePaper (Goa) into a clean, searchable listing." />
+  <meta name="description" content="Find your next opportunity in Goa. kāma extracts daily job advertisements from O Heraldo ePaper into a clean, searchable experience." />
+  <link rel="icon" type="image/svg+xml" href="./branding/app-icon.svg" />
+  <link rel="apple-touch-icon" href="./branding/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./css/style.css" />
 </head>
-<body>
+<body id="top">
   <header class="site-header">
     <div class="container header-inner">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">k</span>
-        <div>
-          <h1 class="brand-name">kāma</h1>
-          <p class="brand-tagline">Goa's daily job listings</p>
-        </div>
-      </div>
+      <a class="brand" href="#top" aria-label="kāma home">
+        <img class="brand-logo" src="./branding/logo.svg" alt="kāma" />
+      </a>
       <nav class="header-nav" aria-label="Primary">
-        <a href="#listings">Jobs</a>
+        <a href="#top">Home</a>
+        <a href="#listings">Browse Jobs</a>
+        <a href="#features">Features</a>
         <a href="#saved" id="savedNavLink">Saved (<span id="savedCount">0</span>)</a>
-        <a href="#download">Android App</a>
-        <a href="https://github.com/shawnfeds/kama#readme" target="_blank" rel="noopener noreferrer">Docs</a>
+        <a href="#download" class="nav-cta">Download App</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
+    <section class="hero" aria-label="Overview">
+      <div class="hero-copy">
+        <span class="eyebrow">GOA'S DAILY JOB LISTINGS</span>
+        <h1>Find Your Next Opportunity <span class="accent-text">in Goa</span></h1>
+        <p class="hero-sub">
+          Discover daily job vacancies from O Heraldo, all in one place. Searchable, organized, and verified against the original newspaper page.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#download">Download Android App</a>
+          <a class="btn-secondary" href="#listings">Browse Jobs</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-card-preview">
+          <div class="preview-top">
+            <img src="./branding/mark.svg" alt="" class="preview-mark" />
+            <div>
+              <div class="preview-brand">kāma</div>
+              <div class="preview-sub">O Heraldo • Goa</div>
+            </div>
+          </div>
+          <div class="preview-stat">
+            <span id="heroStatCount">Daily</span>
+            <small>Verified Newspaper Vacancies</small>
+          </div>
+          <div class="preview-pills">
+            <span>Search &amp; Filters</span>
+            <span>Offline Bookmarks</span>
+            <span>Original Ad Crop</span>
+          </div>
+          <svg class="goa-wave" viewBox="0 0 320 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 26C56 6 112 8 164 18C216 28 268 24 316 10" stroke="#11A8A0" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features-section" aria-label="Features">
+      <div class="section-heading">
+        <h2>Everything in one place</h2>
+        <p>Built for fast, reliable job discovery across Goa without flipping through every newspaper page.</p>
+      </div>
+      <div class="features-grid">
+        <article class="feature-card">
+          <h3>Daily Job Listings</h3>
+          <p>Automatically extracts and structures vacancies from each O Heraldo edition.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Search &amp; Smart Filters</h3>
+          <p>Filter by Goa location, category, salary availability, fresher roles, and walk-ins.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Saved Vacancies</h3>
+          <p>Bookmark interesting roles locally in your browser or offline in the Android app.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Original Ad Viewing</h3>
+          <p>Verify extracted details against the original newspaper page and advertisement crop.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Direct Employer Contacts</h3>
+          <p>One-tap call or email actions whenever phone numbers or emails are published.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Edition History</h3>
+          <p>Browse past publication dates and track repeated listings across editions.</p>
+        </article>
+      </div>
+    </section>
+
     <section id="availabilityBanner" class="banner hidden" role="status" aria-live="polite"></section>
 
-    <section id="listings" class="controls-panel" aria-label="Search and filter jobs">
+    <section id="listings" class="controls-panel" aria-label="Live job listings">
+      <div class="listings-header">
+        <div>
+          <h2>Latest Job Listings</h2>
+          <p class="listings-sub">Live feed powered by the kāma O Heraldo pipeline</p>
+        </div>
+        <span id="editionMeta" class="edition-pill"></span>
+      </div>
+
       <div class="search-row">
         <label for="searchInput" class="sr-only">Search jobs</label>
         <input
@@ -75,11 +153,14 @@
 
       <div class="meta-bar">
         <span id="resultsSummary">Loading listings...</span>
-        <span id="editionMeta"></span>
       </div>
     </section>
 
-    <section id="jobGrid" class="job-grid" aria-live="polite"></section>
+    <section id="jobGrid" class="job-grid" aria-live="polite">
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+    </section>
 
     <section id="saved" class="saved-section hidden">
       <div class="section-header">
@@ -90,22 +171,27 @@
     </section>
 
     <section id="download" class="download-card">
-      <div>
-        <h2>Get the kāma Android App</h2>
+      <div class="download-info">
+        <div class="download-brand-row">
+          <img src="./branding/app-icon.svg" alt="kāma Android icon" class="download-icon" />
+          <div>
+            <h2>Download kāma for Android</h2>
+            <p class="apk-meta">Package: <code>com.kama.app</code> • <span id="releaseVersionLabel">Latest GitHub Release</span></p>
+          </div>
+        </div>
         <p>
-          Browse daily O Heraldo job listings offline, save bookmarks locally, and check for updates directly from GitHub Releases.
-          No account, no ads, no tracking.
+          Browse daily O Heraldo job listings offline, save bookmarks in Room, and check for signed updates directly from GitHub Releases. No account, no ads, no tracking.
         </p>
-        <p class="apk-meta">Latest release asset: <code>kama-v1.0.0.apk</code> • Package: <code>com.kama.app</code></p>
       </div>
       <div class="download-actions">
         <a
+          id="apkDownloadBtn"
           class="btn-primary"
           href="https://github.com/shawnfeds/kama/releases/latest"
           target="_blank"
           rel="noopener noreferrer"
         >
-          Download APK (GitHub Releases)
+          Download Android APK
         </a>
         <a
           class="btn-secondary"
@@ -121,12 +207,14 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p><strong>kāma</strong> — Goa's daily job listings from O Heraldo ePaper.</p>
-      <p>
-        <a href="https://github.com/shawnfeds/kama" target="_blank" rel="noopener noreferrer">GitHub</a> ·
-        <a href="https://github.com/shawnfeds/kama/blob/main/DATA_SCHEMA.md" target="_blank" rel="noopener noreferrer">Data Schema</a> ·
+      <div>
+        <strong>kāma</strong> — Goa's daily job listings · Source: O Heraldo ePaper (Goa)
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/shawnfeds/kama" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/shawnfeds/kama/blob/main/DATA_SCHEMA.md" target="_blank" rel="noopener noreferrer">Data Schema</a>
         <a href="https://github.com/shawnfeds/kama/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Architecture</a>
-      </p>
+      </div>
     </div>
   </footer>
 

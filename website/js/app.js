@@ -22,6 +22,9 @@ const els = {
   walkInFilter: document.getElementById("walkInFilter"),
   resetBtn: document.getElementById("resetFiltersBtn"),
   resultsSummary: document.getElementById("resultsSummary"),
+  heroStatCount: document.getElementById("heroStatCount"),
+  apkDownloadBtn: document.getElementById("apkDownloadBtn"),
+  releaseVersionLabel: document.getElementById("releaseVersionLabel"),
   editionMeta: document.getElementById("editionMeta"),
   jobGrid: document.getElementById("jobGrid"),
   savedNavLink: document.getElementById("savedNavLink"),
@@ -77,6 +80,7 @@ async function fetchJsonWithFallback(relativeFile) {
 async function init() {
   updateSavedCount();
   bindEvents();
+  fetchLatestReleaseMeta();
   try {
     const [latestFeed, indexData] = await Promise.all([
       fetchJsonWithFallback("latest.json"),
@@ -115,8 +119,31 @@ function applyFeed(feed) {
   }
 
   els.editionMeta.textContent = pubDate ? `Edition: ${pubDate} • O Heraldo` : "";
+  if (els.heroStatCount) {
+    els.heroStatCount.textContent = `${state.jobs.length} Jobs (${pubDate || "Latest"})`;
+  }
   populateFilterOptions(state.jobs);
   renderJobs();
+}
+
+async function fetchLatestReleaseMeta() {
+  try {
+    const resp = await fetch("https://api.github.com/repos/shawnfeds/kama/releases/latest", {
+      headers: { Accept: "application/vnd.github+json" },
+    });
+    if (!resp.ok) return;
+    const rel = await resp.json();
+    if (rel.tag_name && els.releaseVersionLabel) {
+      els.releaseVersionLabel.textContent = `Latest release: ${rel.tag_name}`;
+    }
+    const apk = (rel.assets || []).find((a) => (a.name || "").endsWith(".apk"));
+    if (apk && apk.browser_download_url && els.apkDownloadBtn) {
+      els.apkDownloadBtn.href = apk.browser_download_url;
+      els.apkDownloadBtn.textContent = `Download ${apk.name}`;
+    }
+  } catch {
+    // Keep default GitHub Releases fallback link
+  }
 }
 
 function populateFilterOptions(jobs) {
@@ -230,7 +257,7 @@ function openJobModal(job) {
   const rows = [
     ["Location", job.location || "Goa"],
     ["Category", job.category],
-    ["Published", `${job.publicationDate} (${job.newspaperSource}, Page ${job.pageNumber})`],
+    ["Source Reference", `${job.newspaperSource} • ${job.publicationDate} • Page ${job.pageNumber}`],
     job.salary ? ["Salary", job.salary] : null,
     job.experience ? ["Experience", job.experience] : null,
     job.qualification ? ["Qualification", job.qualification] : null,
@@ -241,9 +268,14 @@ function openJobModal(job) {
       : null,
   ].filter(Boolean);
 
+  const cropHtml = job.adCropRef
+    ? `<div class="ad-crop-preview"><img src="${escapeHtml(`${state.dataBase}/${job.adCropRef}`)}" alt="Original newspaper advertisement crop" loading="lazy" style="max-width:100%;border-radius:8px;border:1px solid var(--border);margin-top:8px;" /></div>`
+    : "";
+
   els.modalBody.innerHTML =
     rows.map(([k, v]) => `<div><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v)}</div>`).join("") +
-    `<p>${escapeHtml(job.description)}</p>`;
+    `<p>${escapeHtml(job.description)}</p>` +
+    cropHtml;
 
   const actions = [];
   if (job.contactPhone?.length) {

@@ -9,6 +9,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.kama.app.data.model.JobVacancy
+import com.kama.app.ui.components.KamaBrandHeader
+import com.kama.app.ui.components.KamaJobCard
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -18,13 +20,20 @@ fun BookmarksScreen(
     onRemoveBookmark: (String) -> Unit
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(title = { Text("Saved Jobs") })
+        TopAppBar(
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
+            title = { KamaBrandHeader(subtitle = "Your bookmarked opportunities") }
+        )
         if (bookmarks.isEmpty()) {
             Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
-                Text(
-                    "No saved jobs yet. Tap the bookmark icon on any listing to save it offline.",
-                    style = MaterialTheme.typography.bodyMedium
-                )
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("No saved jobs yet", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        "Tap the bookmark icon on any listing to save it offline.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         } else {
             LazyColumn(
@@ -33,7 +42,7 @@ fun BookmarksScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(bookmarks, key = { it.id }) { job ->
-                    JobCard(
+                    KamaJobCard(
                         job = job,
                         isBookmarked = true,
                         onClick = { onJobClick(job) },

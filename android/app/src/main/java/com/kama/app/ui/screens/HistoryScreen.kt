@@ -1,13 +1,18 @@
 package com.kama.app.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
+import com.kama.app.ui.components.KamaBrandHeader
 import com.kama.app.ui.viewmodel.DatePreset
 import com.kama.app.ui.viewmodel.KamaUiState
 
@@ -21,8 +26,11 @@ fun HistoryScreen(
     var customDateInput by remember { mutableStateOf(state.filters.customDate ?: "") }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(title = { Text("Newspaper History") })
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        TopAppBar(
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
+            title = { KamaBrandHeader(subtitle = "Browse past O Heraldo editions") }
+        )
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text("Quick Date Ranges", style = MaterialTheme.typography.titleMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(DatePreset.TODAY, DatePreset.YESTERDAY, DatePreset.LAST_7_DAYS).forEach { preset ->
@@ -36,13 +44,15 @@ fun HistoryScreen(
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 OutlinedTextField(
                     value = customDateInput,
                     onValueChange = { customDateInput = it },
                     label = { Text("Custom date (YYYY-MM-DD)") },
                     modifier = Modifier.weight(1f),
+                    shape = RoundedCornerShape(12.dp),
                     singleLine = true
                 )
                 Button(
@@ -52,13 +62,13 @@ fun HistoryScreen(
                             onSelectEditionDate(trimmed)
                         }
                     },
-                    modifier = Modifier.padding(top = 8.dp)
+                    shape = RoundedCornerShape(12.dp)
                 ) {
                     Text("Load")
                 }
             }
 
-            HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             Text("Available Editions", style = MaterialTheme.typography.titleMedium)
         }
 
@@ -66,22 +76,28 @@ fun HistoryScreen(
             Text(
                 "No historical edition index loaded yet.",
                 modifier = Modifier.padding(horizontal = 16.dp),
-                style = MaterialTheme.typography.bodyMedium
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         } else {
             LazyColumn(
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 items(state.editionIndex, key = { it.publicationDate }) { item ->
-                    ElevatedCard(
+                    Surface(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { onSelectEditionDate(item.publicationDate) }
+                            .clip(RoundedCornerShape(16.dp))
+                            .clickable { onSelectEditionDate(item.publicationDate) },
+                        shape = RoundedCornerShape(16.dp),
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                     ) {
                         Row(
                             modifier = Modifier.fillMaxWidth().padding(16.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
                             Column {
                                 Text(item.publicationDate, style = MaterialTheme.typography.titleMedium)
@@ -91,7 +107,17 @@ fun HistoryScreen(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
-                            Text(item.status, style = MaterialTheme.typography.labelMedium)
+                            Surface(
+                                shape = RoundedCornerShape(8.dp),
+                                color = MaterialTheme.colorScheme.secondaryContainer
+                            ) {
+                                Text(
+                                    item.status,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                                )
+                            }
                         }
                     }
                 }

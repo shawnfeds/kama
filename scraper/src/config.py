@@ -23,6 +23,9 @@ RETRY_BACKOFF_SECONDS = 2.0
 
 # OCR & confidence thresholds
 LOW_CONFIDENCE_THRESHOLD = 0.60
+MIN_DETECTION_CONFIDENCE = 0.50
+MIN_CLASSIFICATION_CONFIDENCE = 0.60
+MIN_EXTRACTION_CONFIDENCE = 0.50
 MIN_SECTION_KEYWORD_MATCHES = 1
 
 # Redistribution policy:
@@ -34,9 +37,11 @@ DEFAULT_REDISTRIBUTION_MODE = os.environ.get(
 )
 
 JOB_SECTION_KEYWORDS: Tuple[str, ...] = (
+    "situations vacant",
     "job vacancies",
     "career opportunities",
     "staff required",
+    "urgently required",
     "classified jobs",
     "walk-in interview",
     "walk in interview",
@@ -48,6 +53,15 @@ JOB_SECTION_KEYWORDS: Tuple[str, ...] = (
     "wanted",
     "hiring",
     "jobs",
+)
+
+# Headings that frequently contain non-job classifieds (property, matrimonial, services).
+# Never classify an entire section as jobs merely because these headings match.
+AMBIGUOUS_SECTION_HEADINGS: Tuple[str, ...] = (
+    "wanted",
+    "services",
+    "classified",
+    "classifieds",
 )
 
 SECONDARY_JOB_SIGNALS: Tuple[str, ...] = (
@@ -165,6 +179,9 @@ class PipelineConfig:
     retry_backoff: float = RETRY_BACKOFF_SECONDS
     redistribution_mode: str = DEFAULT_REDISTRIBUTION_MODE
     low_confidence_threshold: float = LOW_CONFIDENCE_THRESHOLD
+    min_detection_confidence: float = MIN_DETECTION_CONFIDENCE
+    min_classification_confidence: float = MIN_CLASSIFICATION_CONFIDENCE
+    min_extraction_confidence: float = MIN_EXTRACTION_CONFIDENCE
     user_agent: str = (
         "KamaJobDiscoveryBot/1.0 (+https://github.com/shawnfeds/kama; "
         "Goa daily newspaper job index)"

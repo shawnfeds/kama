@@ -1,7 +1,9 @@
 package com.kama.app.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -10,46 +12,74 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+val KamaBlue = Color(0xFF1764E8)
+val KamaInk = Color(0xFF10284B)
+val KamaSlate = Color(0xFF52647B)
+val KamaTeal = Color(0xFF11A8A0)
+val KamaBackgroundLight = Color(0xFFF5F8FD)
+val KamaBorderLight = Color(0xFFDCE5F2)
+
 private val LightColors = lightColorScheme(
-    primary = Color(0xFF0F5C4D),
+    primary = KamaBlue,
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFD0ECE4),
-    onPrimaryContainer = Color(0xFF072B23),
-    secondary = Color(0xFF4A635D),
+    primaryContainer = Color(0xFFE6EFFD),
+    onPrimaryContainer = KamaInk,
+    secondary = KamaTeal,
     onSecondary = Color.White,
-    background = Color(0xFFF9FAF9),
-    onBackground = Color(0xFF191C1B),
+    secondaryContainer = Color(0xFFE0F6F2),
+    onSecondaryContainer = Color(0xFF0A4D49),
+    background = KamaBackgroundLight,
+    onBackground = KamaInk,
     surface = Color.White,
-    onSurface = Color(0xFF191C1B),
-    surfaceVariant = Color(0xFFEEF2F0),
-    onSurfaceVariant = Color(0xFF404946),
-    outline = Color(0xFFC0C9C5)
+    onSurface = KamaInk,
+    surfaceVariant = Color(0xFFEBF1FA),
+    onSurfaceVariant = KamaSlate,
+    outline = Color(0xFFC8D8EF),
+    outlineVariant = KamaBorderLight
 )
 
 private val DarkColors = darkColorScheme(
-    primary = Color(0xFF7FD4BE),
-    onPrimary = Color(0xFF00382D),
-    primaryContainer = Color(0xFF005142),
-    onPrimaryContainer = Color(0xFFD0ECE4),
-    secondary = Color(0xFFB1CCC4),
-    onSecondary = Color(0xFF1C352F),
-    background = Color(0xFF111413),
-    onBackground = Color(0xFFE1E3E1),
-    surface = Color(0xFF191D1B),
-    onSurface = Color(0xFFE1E3E1),
-    surfaceVariant = Color(0xFF282E2C),
-    onSurfaceVariant = Color(0xFFBFC9C4),
-    outline = Color(0xFF404946)
+    primary = Color(0xFF5B9BFF),
+    onPrimary = Color(0xFF07224E),
+    primaryContainer = Color(0xFF14356B),
+    onPrimaryContainer = Color(0xFFDCEAFF),
+    secondary = Color(0xFF2AD4CB),
+    onSecondary = Color(0xFF043835),
+    secondaryContainer = Color(0xFF0F4A46),
+    onSecondaryContainer = Color(0xFFCFF7F3),
+    background = Color(0xFF0B1220),
+    onBackground = Color(0xFFE8EFFA),
+    surface = Color(0xFF121C2E),
+    onSurface = Color(0xFFE8EFFA),
+    surfaceVariant = Color(0xFF1A2740),
+    onSurfaceVariant = Color(0xFF9FB1C9),
+    outline = Color(0xFF2D4061),
+    outlineVariant = Color(0xFF22314D)
+)
+
+val KamaShapes = Shapes(
+    small = RoundedCornerShape(10.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(20.dp)
 )
 
 val KamaTypography = Typography(
+    headlineMedium = TextStyle(
+        fontFamily = FontFamily.SansSerif,
+        fontWeight = FontWeight.Bold,
+        fontSize = 26.sp,
+        lineHeight = 32.sp,
+        letterSpacing = (-0.5).sp
+    ),
     headlineSmall = TextStyle(
         fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.Bold,
         fontSize = 22.sp,
-        lineHeight = 28.sp
+        lineHeight = 28.sp,
+        letterSpacing = (-0.3).sp
     ),
     titleMedium = TextStyle(
         fontFamily = FontFamily.SansSerif,
@@ -79,6 +109,7 @@ fun KamaTheme(
     MaterialTheme(
         colorScheme = if (darkTheme) DarkColors else LightColors,
         typography = KamaTypography,
+        shapes = KamaShapes,
         content = content
     )
 }
