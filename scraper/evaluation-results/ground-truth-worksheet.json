@@ -1533,7 +1533,7 @@
         355
       ],
       "ocrPreview": "Wanted caretaker for elderly lady\nin Margao. Contact- 9665004715\n2026036801",
-      "classifierPrediction": "review_required",
+      "classifierPrediction": "confirmed",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -1553,7 +1553,7 @@
         355
       ],
       "ocrPreview": "Wanted half day office assistant\n(10 to 1 p.m.) at Panjim for typing,\ndocument filing and outdoor work\nof Banks, Tax etc. whatsapp GV or\nmessage 982312225 /\n2026036938",
-      "classifierPrediction": "review_required",
+      "classifierPrediction": "confirmed",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -1753,7 +1753,7 @@
         431
       ],
       "ocrPreview": "Wanted for Hotel at Margao 1. Assistant receptionist (Male) 2. Assistant accounts clerk(Female) 3.\nHousekeeping(female) 4. Roomboys Contact/ WhatsApp:\n9822156785.\n2026037024",
-      "classifierPrediction": "review_required",
+      "classifierPrediction": "confirmed",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -2353,7 +2353,7 @@
         316
       ],
       "ocrPreview": "Wanted sales Executive Female -\nin Stationery Store at St. Cruz, Goa. :\nContact - 8/66624314 :\n2026037177 *",
-      "classifierPrediction": "review_required",
+      "classifierPrediction": "confirmed",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -2373,7 +2373,7 @@
         316
       ],
       "ocrPreview": "Wanted Barista / Store Handling :\nat Cafe in Panjim, Goa. Contact - :\n3/66624314 :\n2026037178 :",
-      "classifierPrediction": "review_required",
+      "classifierPrediction": "confirmed",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -2453,7 +2453,7 @@
         5736
       ],
       "ocrPreview": ": Driver required for home use Re- :\n: quirements: Minimum 5 Years Ex- :\n> perience in Driving Automatic Cars :\n- Must have Valid Driving License :\n- Must be staying within 5 KM of :\n: Margao Contact: 9823611006\n2026037189:",
-      "classifierPrediction": "review_required",
+      "classifierPrediction": "confirmed",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -2473,7 +2473,7 @@
         5736
       ],
       "ocrPreview": ": Wanted team member, shift heads :\n- for Marc Brown cake shop and cafe :\n- at Gogol, Margao. Morning and :\n- evening shift vacancies. Attractive :\n; Salary and benifits. Call on :\n; 8888265999\n2026037191:",
-      "classifierPrediction": "review_required",
+      "classifierPrediction": "confirmed",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -2493,7 +2493,7 @@
         5736
       ],
       "ocrPreview": ": Wanted- Live-In Christian House- :\n: keeper/ Maid Looking for a Chris- :\n- tian lady to stay in and take care of :\n- household duties in and around :\n- Panjim, Goa. Interested candidates -\n- may contact: 9096582323 for :\n; more details, please contact during :\n- daytime hours only. Strictly no calls:\n- at night.\n2026037194:",
-      "classifierPrediction": "review_required",
+      "classifierPrediction": "confirmed",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -2513,7 +2513,7 @@
         5736
       ],
       "ocrPreview": "; Wanted Office Executive, Recep- :\n; tionist Clerk, Marketing Executive, :\n- Tele Caller & Office Boy-Girl. Salary :\n- around 15000 to 25000, Timings 9 :\n- to 6.30. Experienced candidates at- :\n- tend interview at 10.amto 12.00or :\n- 4 to 6 within 3days at GCC, 104, :\n; First Floor, Avove Navtara Restau- -\n; rant, Opp KTC Bustand, Margao. :\n> WA cvon 98501-44444 :\n2026037202 :",
-      "classifierPrediction": "review_required",
+      "classifierPrediction": "confirmed",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -2533,7 +2533,7 @@
         5736
       ],
       "ocrPreview": "3 Wanted urgently Pizza maker :\n- male/ female who has the knowl -\n- edge on Pizza cooking on woodfire. -\n- Also require one Helper. Near :\n: Christo Rie Chapel, Betalbatim. :\n; Please contact 8380009528 or :\n- 9763680683. :\n2026037203:",
-      "classifierPrediction": "review_required",
+      "classifierPrediction": "confirmed",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -2553,7 +2553,7 @@
         5736
       ],
       "ocrPreview": ": Wanted one Undergraduate :\n, Teacher (B.A/B.Ed) for English & :\n; Social Science on contract against :\n; maternity leave vacancy. Walk-in :\n- interview on 04-01-2027 at 9:00\n; am at Sant Xavier Vidyalaya, Kor- :\n- gao, Pernem. Applicants bring :\n- along your application, testimoni- :\n: als, valid employment card, resi- :\n; dence certificate & GTET certifi- :\n; cate. :\n2026037207. °",
-      "classifierPrediction": "review_required",
+      "classifierPrediction": "confirmed",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -2573,7 +2573,7 @@
         5736
       ],
       "ocrPreview": ": Wanted cook waiter Dishwasher\n- house Maid in around panjim food\n- accommodations provided call :\n; 9822102472 :\n2026037210 :",
-      "classifierPrediction": "review_required",
+      "classifierPrediction": "confirmed",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -4193,7 +4193,7 @@
         317
       ],
       "ocrPreview": "Wanted Driver trom Panjim Area\nContact 8308108395\n2026037025",
-      "classifierPrediction": "review_required",
+      "classifierPrediction": "confirmed",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -4253,7 +4253,7 @@
         585
       ],
       "ocrPreview": "Urgent requirements for: 5 star\nhotel calangute Housekeeping—\nRoom Boy— Male— 10, F&B Service— Captain/ Steward — 5, Store\nAssociate- 2, Front Office— Male -2,\nBakery— Commi | - 2 Must have\nHotel Experience Salary best in industry Email us athr @theaven\nuecalangute com Mobile:\n- 9021905042\n2026037039",
-      "classifierPrediction": "review_required",
+      "classifierPrediction": "confirmed",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -4273,7 +4273,7 @@
         470
       ],
       "ocrPreview": "Wanted tandoori! cook kitchen\nhelper and dish washer for om fast\nfood in Quepem call.. 9834592117\n2026037052",
-      "classifierPrediction": "review_required",
+      "classifierPrediction": "confirmed",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -4293,7 +4293,7 @@
         470
       ],
       "ocrPreview": "We are Looking for a Responsible\nand Hardworking Back office staff\nwith knowledge of Tally, Excel and\nWord in our Medical Company at\nTaleigao, Goa. Contact\n83/89/6506. Email:s ales @ar\nSanik.com\n2026037053",
-      "classifierPrediction": "review_required",
+      "classifierPrediction": "confirmed",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -4433,7 +4433,7 @@
         229
       ],
       "ocrPreview": "wanted Drivers jor star hotels\nand ESI 4500 Life Guard Salary\n20000: + ESI PF-4500.. Contact:\n202603 2086:",
-      "classifierPrediction": "confirmed",
+      "classifierPrediction": "review_required",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -7193,7 +7193,7 @@
         395
       ],
       "ocrPreview": "Urgently Required Young Female\nFront Office Assistant. Day Job, Attractive Salary offered. Freshers\nWelcome too. Contact Hotel Miramar on 9822290738\n2026037055",
-      "classifierPrediction": "review_required",
+      "classifierPrediction": "confirmed",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -7653,7 +7653,7 @@
         285
       ],
       "ocrPreview": "wanted office boy (Margao) contact 9822685843, 8668377300.",
-      "classifierPrediction": "review_required",
+      "classifierPrediction": "confirmed",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",
@@ -7673,7 +7673,7 @@
         285
       ],
       "ocrPreview": "looking for civil engineer with 3-5\ncontact 9767887549 -",
-      "classifierPrediction": "review_required",
+      "classifierPrediction": "confirmed",
       "human_label": null,
       "allowed_labels": [
         "genuine_job",

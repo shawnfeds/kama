@@ -257,3 +257,112 @@ def test_csv_worksheet_generated_and_preserves_human_annotations(tmp_path: Path,
         assert rows_after[0]["human_is_job"] == "yes"
         assert rows_after[0]["human_correct_title"] == "Senior Accountant"
         assert rows_after[0]["human_notes"] == "Verified"
+
+
+def test_four_historical_malformed_title_cases_and_address_rejection():
+    cases = [
+        (
+            "Wanted: data entry operator/ office assistant Walk-in Interview Location: Gi Meera Residency, Next\nto BOI ATM, St. Inez, Panaji- Goa\nContact: 9518779301",
+            "data entry operator/ office assistant",
+        ),
+        (
+            "Wanted Urgently Waiter/ Waitress to Furtado Restaurant Sernabatim, South Goa. Five Kilometers\nfrom Margao Railway Station. Food\nand Accommodation — provided.\nContact: 9604251535",
+            "Waiter/ Waitress",
+        ),
+        (
+            "Wanted Drivers for Star Hotels\nPanjim Salary in hand 20000 +\nPF and ES! 4500 Life Guard Salary 20000 + ESI PF-4500. Contact: 9326114585",
+            "Drivers",
+        ),
+        (
+            "202605 4209,\nUrgent Hiring staff below position\nfrom: Goa, Calangute- Hotel., Front\noffice Associate, Room Boy/\nTandoor .cook;. F&B Steward Contact: 7798986046",
+            "office Associate, Room Boy",
+        ),
+    ]
+    for raw, expected in cases:
+        ad = AdBlock(
+            ad_id="ad-title-fix",
+            page_number=1,
+            source_url="https://example.com",
+            section_heading="SITUATIONS VACANT",
+            raw_text=raw,
+            ocr_confidence=0.90,
+            review_status="confirmed",
+        )
+        jobs = extract_jobs_from_ad(ad, "2026-12-26")
+        assert len(jobs) == 1
+        assert jobs[0].title == expected
+        assert is_reliable_title(jobs[0].title) is True
+
+    # Reject address-only, salary/benefit fragments, and generic recruitment phrases
+    assert is_reliable_title("to BOI ATM, St. Inez, Panaji- Goa") is False
+    assert is_reliable_title("from Margao Railway Station. Food") is False
+    assert is_reliable_title("PF and ES! 4500 Life Guard") is False
+    assert is_reliable_title("staff below position from: Goa, Calangute- Hotel") is False
+    assert is_reliable_title("Urgent requirement for") is False
+    # Preserve legitimate role with small number
+    assert is_reliable_title("10th Pass Office Boy") is True
+
+
+def test_split_sibling_regions_with_inherited_bbox_not_flagged_as_duplicates_or_ambiguous():
+    regions = [
+        {
+            "regionId": "2026-12-24-r119-s1",
+            "parentRegionId": "2026-12-24-r119",
+            "childRegionId": "2026-12-24-r119-s1",
+            "isSplitChild": True,
+            "bboxSource": "inherited_from_parent",
+            "pageNumber": 1,
+            "bbox": [3500, 100, 450, 1800],
+            "ocrText": "Wanted Driver for home use in Margao Contact 9823611006",
+            "ocrConfidence": 0.85,
+        },
+        {
+            "regionId": "2026-12-24-r119-s2",
+            "parentRegionId": "2026-12-24-r119",
+            "childRegionId": "2026-12-24-r119-s2",
+            "isSplitChild": True,
+            "bboxSource": "inherited_from_parent",
+            "pageNumber": 1,
+            "bbox": [3500, 100, 450, 1800],
+            "ocrText": "Wanted Teacher for English & Social Science in Pernem Contact 9822123456",
+            "ocrConfidence": 0.86,
+        },
+    ]
+    deduped, pairs = deduplicate_same_page_regions(regions)
+    assert len(pairs) == 0
+    assert all(r["isDuplicate"] is False for r in deduped)
+    assert all(r["ambiguousOverlap"] is False for r in deduped)
+
+
+def test_evaluation_full_ocr_text_and_reconciled_counts(tmp_path: Path):
+    import numpy as np
+    import cv2
+
+    fixtures_dir = tmp_path / "pages"
+    fixtures_dir.mkdir()
+    img = np.full((600, 500, 3), 255, dtype=np.uint8)
+    cv2.rectangle(img, (40, 40), (440, 240), (0, 0, 0), 2)
+    cv2.imwrite(str(fixtures_dir / "2026-12-24.jpg"), img)
+
+    long_ocr = (
+        "Wanted Accountant in Panjim with Tally knowledge and 2 years experience. "
+        + ("Extra details about responsibilities and working hours in Panjim office. " * 10)
+        + "Contact 9822123456."
+    )
+
+    class LongOcrStub:
+        def ocr_image(self, image, psm=6, preprocess=True):
+            if psm == 3:
+                return OcrResult(text="SITUATIONS VACANT", confidence=0.9, word_count=2)
+            return OcrResult(text=long_ocr, confidence=0.90, word_count=len(long_ocr.split()))
+
+    out_dir = tmp_path / "eval"
+    report = run_historical_evaluation(fixtures_dir=fixtures_dir, output_dir=out_dir, ocr_engine=LongOcrStub())
+    s = report["summary"]
+    assert s["confirmedJobs"] + s["reviewRequired"] + s["rejectedNonJobs"] + s["samePageDuplicatesSuppressed"] == s["regionsDetected"]
+    assert s["originalDetectedRegions"] + s["additionalSplitRegions"] == s["regionsDetected"]
+
+    with (out_dir / "human-review-worksheet.csv").open("r", encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+        assert len(rows[0]["fullOcrText"]) > 500
+        assert rows[0]["bboxSource"] == "physical"

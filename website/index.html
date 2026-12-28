@@ -183,14 +183,6 @@
 
     <nav id="paginationControls" class="pagination hidden" aria-label="Job listings pagination"></nav>
 
-    <section id="saved" class="saved-section hidden">
-      <div class="section-header">
-        <h2>Saved Jobs</h2>
-        <button type="button" id="backToAllBtn" class="btn-secondary">Back to all jobs</button>
-      </div>
-      <div id="savedGrid" class="job-grid"></div>
-    </section>
-
     <section id="download" class="download-card">
       <div class="download-info">
         <div class="download-brand-row">
@@ -238,6 +230,22 @@
       </div>
     </div>
   </footer>
+
+  <dialog id="savedModal" class="job-modal saved-modal" aria-labelledby="savedModalTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h2 id="savedModalTitle">Saved Jobs</h2>
+          <p class="modal-company">Stored locally in your browser</p>
+        </div>
+        <button type="button" id="closeSavedBtn" class="icon-btn" aria-label="Close saved jobs">&times;</button>
+      </div>
+      <div id="savedGrid" class="job-grid"></div>
+      <div class="modal-actions">
+        <button type="button" id="backToAllBtn" class="btn-secondary">Back to all jobs</button>
+      </div>
+    </div>
+  </dialog>
 
   <dialog id="jobModal" class="job-modal" aria-labelledby="modalTitle">
     <div class="modal-content">

@@ -56,7 +56,8 @@ const els = {
   pagination: document.getElementById("paginationControls"),
   savedNavLink: document.getElementById("savedNavLink"),
   savedCount: document.getElementById("savedCount"),
-  savedSection: document.getElementById("saved"),
+  savedModal: document.getElementById("savedModal"),
+  closeSavedBtn: document.getElementById("closeSavedBtn"),
   savedGrid: document.getElementById("savedGrid"),
   backToAllBtn: document.getElementById("backToAllBtn"),
   modal: document.getElementById("jobModal"),
@@ -485,7 +486,7 @@ function renderGrid(container, jobs) {
 
 function syncSavedAndJobsViews() {
   renderJobs();
-  if (!els.savedSection.classList.contains("hidden")) {
+  if (els.savedModal?.open) {
     renderSaved();
   }
 }
@@ -642,7 +643,38 @@ function openJobModal(job) {
 
 function renderSaved() {
   const savedList = Object.values(state.saved);
+  if (!savedList.length) {
+    els.savedGrid.innerHTML = `<div class="empty-state">No saved jobs yet. Click the ★ icon on any job listing to save it here.</div>`;
+    return;
+  }
+  const activeIds = new Set((state.feed?.jobs || []).map((j) => j.id));
   renderGrid(els.savedGrid, savedList);
+  els.savedGrid.querySelectorAll(".job-card").forEach((card) => {
+    const jid = card.dataset.jobId;
+    if (jid && state.feed && !activeIds.has(jid)) {
+      const pub = state.saved[jid]?.publicationDate;
+      const badgeRow = card.querySelector(".card-badges");
+      if (badgeRow) {
+        const tag = document.createElement("span");
+        tag.className = "badge badge-muted";
+        tag.textContent = pub ? `From ${pub} edition` : "From earlier edition";
+        badgeRow.appendChild(tag);
+      }
+    }
+  });
+}
+
+function openSaved() {
+  renderSaved();
+  if (els.savedModal && !els.savedModal.open) {
+    els.savedModal.showModal();
+  }
+}
+
+function closeSaved() {
+  if (els.savedModal?.open) {
+    els.savedModal.close();
+  }
 }
 
 async function loadSelectedEdition(val) {
@@ -701,16 +733,17 @@ function bindEvents() {
 
   els.savedNavLink.addEventListener("click", (e) => {
     e.preventDefault();
-    els.jobGrid.classList.add("hidden");
-    els.pagination?.classList.add("hidden");
-    els.savedSection.classList.remove("hidden");
-    renderSaved();
+    openSaved();
   });
 
-  els.backToAllBtn.addEventListener("click", () => {
-    els.savedSection.classList.add("hidden");
-    els.jobGrid.classList.remove("hidden");
-    renderJobs();
+  els.closeSavedBtn?.addEventListener("click", closeSaved);
+  els.backToAllBtn.addEventListener("click", closeSaved);
+  els.savedModal?.addEventListener("click", (e) => {
+    if (e.target === els.savedModal) closeSaved();
+  });
+
+  document.querySelectorAll('.header-nav a[href="#listings"], .header-nav a[href="#top"]').forEach((link) => {
+    link.addEventListener("click", closeSaved);
   });
 
   els.closeModalBtn.addEventListener("click", () => els.modal.close());

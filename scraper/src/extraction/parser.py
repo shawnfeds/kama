@@ -41,7 +41,7 @@ MULTI_ROLE_LINE_RE = re.compile(
     r"^\s*(?:(?:\d+[.)]|[-•*])\s+)([A-Z][A-Za-z0-9 &/()\-]{2,60})$"
 )
 WANTED_PREFIX_RE = re.compile(
-    r"^(?:we(?:'re|\s+re|\s+are)?\s+hiring|wanted|required|hiring|looking\s+for|"
+    r"^(?:we(?:'re|\s+re|\s+are)?\s+hiring|(?:wanted|required)\s+(?:urgently|immediately)|wanted|required|hiring|looking\s+for|"
     r"urgent(?:ly)?\s+(?:required|wanted|hiring|needed|requirement(?:\s+(?:for|of))?)|"
     r"opening(?:s)?\s+(?:for|of)|vacanc(?:y|ies)\s+(?:for|of)|applications?\s+(?:are\s+)?invited\s+for)\s*[:\-–—]?\s*",
     re.IGNORECASE,
@@ -283,7 +283,7 @@ def _split_multi_roles(cleaned_text: str) -> List[Tuple[str, str]]:
 
 def is_reliable_title(title: str) -> bool:
     """Return True if title is a specific, plausible job role rather than a fallback, location, or generic phrase."""
-    cleaned = title.strip(" .,-:|")
+    cleaned = title.strip(" .,-:|;")
     if len(cleaned) < 3 or len(cleaned) > 75:
         return False
     lowered = cleaned.lower()
@@ -293,13 +293,28 @@ def is_reliable_title(title: str) -> bool:
         return False
     if EMAIL_RE.search(cleaned) or PHONE_RE.search(cleaned):
         return False
+    if "!" in cleaned:
+        return False
+    # Reject incomplete sentence fragments starting with prepositions or conjunctions
+    if re.match(r"^(?:to|from|for|at|in|on|of|by|with|near|opp\.?|opposite|behind|next\s+to|and|or)\b", lowered):
+        return False
+    # Reject titles containing address/landmark, salary/benefits, or generic intro noise
+    if re.search(
+        r"\b(?:salary|pf|esi|rs\.?|inr|atm|railway\s+station|bus\s+stand|ktc|food\s+and\s+accommodation|"
+        r"below\s+position|following\s+positions?|contact|whatsapp|email|walk[-\s]?in\s+interview|location|address)\b",
+        lowered,
+    ):
+        return False
+    # Reject large numbers (salaries, years, booking IDs) inside job titles
+    if any(int(num) >= 100 for num in re.findall(r"\b\d+\b", cleaned)):
+        return False
     alpha = sum(1 for ch in cleaned if ch.isalpha())
     digit = sum(1 for ch in cleaned if ch.isdigit())
     if alpha < 3 or digit > alpha:
         return False
     # Reject pure corporate names unless they also contain a clear role word
     if CORP_SUFFIX_RE.search(cleaned) and not re.search(
-        r"\b(?:staff|manager|assistant|operator|driver|waiter|chef|cook|nurse|engineer|executive|clerk|accountant|receptionist|supervisor|technician|sales|helper|guard|teacher|pharmacist|candidate|intern|trainee)\b",
+        r"\b(?:staff|manager|assistant|operator|driver|waiter|waitress|chef|cook|nurse|engineer|executive|clerk|accountant|receptionist|supervisor|technician|sales|helper|guard|teacher|pharmacist|candidate|intern|trainee|associate|steward)\b",
         lowered,
     ):
         return False
@@ -318,13 +333,19 @@ def _is_non_title_line(text: str) -> bool:
 
 
 def _clean_title_candidate(raw: str) -> str:
-    candidate = raw.strip(" :-•*|,.")
+    candidate = re.sub(r"^(?:\d+\s+|[:;\-•*|,.]+\s*)", "", raw).strip(" :-•*|,.;")
     for _ in range(3):
-        candidate = WANTED_PREFIX_RE.sub("", candidate).strip(" :-•*|,.")
-        candidate = DEMOGRAPHIC_PREFIX_RE.sub("", candidate).strip(" :-•*|,.")
-    # Cut trailing clauses that describe employer, location, salary, or contact
+        candidate = WANTED_PREFIX_RE.sub("", candidate).strip(" :-•*|,.;")
+        candidate = DEMOGRAPHIC_PREFIX_RE.sub("", candidate).strip(" :-•*|,.;")
+    # Cut trailing clauses that describe walk-in location, employer, address, salary, or contact
     candidate = re.split(
-        r"\s+(?:to\s+work\s+(?:in|at)|(?:for|near|around)\s+(?:a\s+|an\s+|the\s+)?[A-Z0-9]|for\s+(?:a|an|the)\s+|(?:in|at)\s+[A-Z]|with\s+\d)\b",
+        r"\b(?:walk[-\s]?in\s+interview|location|address|venue|interview\s+at|next\s+to|opp\.?|opposite|email|e-mail|ph|phone|call|contact|mob|whatsapp|salary|minimum|min\.?|qualification|freshers|day\s+job|food\s+and)\b",
+        candidate,
+        maxsplit=1,
+        flags=re.IGNORECASE,
+    )[0].strip(" .,-|:")
+    candidate = re.split(
+        r"\s+(?:to\s+work\s+(?:in|at)|to\s+[A-Z]|(?:for|near|around)\s+(?:a\s+|an\s+|the\s+)?[A-Z0-9]|for\s+(?:a|an|the)\s+|(?:in|at)\s+[A-Z]|with\s+\d)",
         candidate,
         maxsplit=1,
     )[0].strip(" .,-|:")
@@ -334,15 +355,9 @@ def _clean_title_candidate(raw: str) -> str:
         maxsplit=1,
         flags=re.IGNORECASE,
     )[0].strip(" .,-|:")
-    candidate = re.split(
-        r"\b(?:email|e-mail|ph|phone|call|contact|mob|whatsapp|salary|minimum|min\.?|qualification|freshers|day\s+job|food\s+and)\b",
-        candidate,
-        maxsplit=1,
-        flags=re.IGNORECASE,
-    )[0].strip(" .,-|:")
     # Normalize "a Receptionist tor" -> "Receptionist"
     candidate = re.sub(r"^(?:a|an)\s+", "", candidate, flags=re.IGNORECASE)
-    candidate = re.sub(r"\s+(?:tor|to|for)$", "", candidate, flags=re.IGNORECASE).strip(" .,-|:")
+    candidate = re.sub(r"\s+(?:tor|to|for)$", "", candidate, flags=re.IGNORECASE).strip(" .,-|:/")
     # If separated by " - " (e.g. "dishwasher/ kitchen helper - waiter"), replace " - " with " / " for short role lists
     if " - " in candidate and len(candidate) <= 60:
         parts = [p.strip() for p in candidate.split(" - ") if p.strip()]
@@ -355,13 +370,27 @@ def _infer_single_title(lines: List[str]) -> str:
     # Filter out pure section headers and booking IDs at the top
     meaningful = [
         ln.strip() for ln in lines[:6]
-        if ln.strip() and not _is_non_title_line(ln) and not re.match(r"^20\d{8}\b", ln.strip())
+        if ln.strip()
+        and not _is_non_title_line(ln)
+        and not re.match(r"^20\d{4}[\s\d,]*$", ln.strip())
     ]
     if not meaningful:
         return "General Vacancy"
 
+    joined_top = " ".join(meaningful[:4])
+
+    # 0. Handle "staff below position / following positions ...: <Role1, Role2>"
+    below_pos = re.search(
+        r"\b(?:below\s+positions?|following\s+positions?|following\s+vacancies)\b[^:.\n]{0,60}[.,:]+\s*([^\n]{3,90})",
+        joined_top,
+        re.IGNORECASE,
+    )
+    if below_pos:
+        cand = _clean_title_candidate(below_pos.group(1))
+        if is_reliable_title(cand):
+            return cand
+
     # 1. Handle "<Employer> is hiring / needs / requires <Role>"
-    joined_top = " ".join(meaningful[:3])
     hiring_clause = re.search(
         r"\b(?:is\s+hiring|are\s+hiring|hiring|needs|requires|looking\s+for)\s+([^\n.;]{3,75})",
         joined_top,

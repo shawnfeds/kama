@@ -38,10 +38,15 @@ IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 MAX_OCR_PREVIEW_CHARS = 500
 CSV_WORKSHEET_COLUMNS = [
     "regionId",
+    "parentRegionId",
+    "childRegionId",
     "sourceImage",
     "editionDate",
     "pageNumber",
     "bbox",
+    "bboxSource",
+    "splitStatus",
+    "duplicateOf",
     "predictedStatus",
     "adCategory",
     "extractedTitle",
@@ -49,9 +54,12 @@ CSV_WORKSHEET_COLUMNS = [
     "extractedLocation",
     "contactPhone",
     "contactEmail",
+    "titleValidationResult",
+    "contactValidationResult",
     "publicationEligible",
-    "exclusionReasons",
-    "ocrPreview",
+    "publicationExclusionReasons",
+    "classificationEvidence",
+    "fullOcrText",
     "human_is_job",
     "human_correct_title",
     "human_notes",
@@ -189,12 +197,18 @@ def _write_csv_worksheet(csv_path: Path, candidates: List[Dict[str, Any]]) -> No
             jobs = c.get("extractedJobs") or []
             first_job = jobs[0] if jobs else {}
             prev = existing.get(c["regionId"], {})
+            ev_parts = (c.get("positiveEvidence") or []) + (c.get("negativeEvidence") or [])
             writer.writerow({
                 "regionId": c["regionId"],
+                "parentRegionId": c.get("parentRegionId", c["regionId"]),
+                "childRegionId": c.get("childRegionId") or "",
                 "sourceImage": c["sourceImage"],
                 "editionDate": c["editionDate"],
                 "pageNumber": c["pageNumber"],
                 "bbox": json.dumps(c["bbox"]),
+                "bboxSource": c.get("bboxSource", "physical"),
+                "splitStatus": c.get("splitStatus", "single"),
+                "duplicateOf": c.get("duplicateOf") or "",
                 "predictedStatus": c["reviewStatus"],
                 "adCategory": c["adCategory"],
                 "extractedTitle": first_job.get("title", ""),
@@ -202,9 +216,12 @@ def _write_csv_worksheet(csv_path: Path, candidates: List[Dict[str, Any]]) -> No
                 "extractedLocation": first_job.get("location") or "",
                 "contactPhone": "; ".join(first_job.get("contactPhone") or []),
                 "contactEmail": "; ".join(first_job.get("contactEmail") or []),
+                "titleValidationResult": c.get("titleValidationResult", "not_applicable"),
+                "contactValidationResult": c.get("contactValidationResult", "missing"),
                 "publicationEligible": str(c.get("publicationEligible", False)).lower(),
-                "exclusionReasons": "; ".join(c.get("publicationExclusionReasons") or []),
-                "ocrPreview": (c.get("ocrPreview") or "").replace("\n", " "),
+                "publicationExclusionReasons": "; ".join(c.get("publicationExclusionReasons") or []),
+                "classificationEvidence": " | ".join(ev_parts),
+                "fullOcrText": c.get("fullOcrText", c.get("ocrPreview", "")),
                 "human_is_job": prev.get("human_is_job", ""),
                 "human_correct_title": prev.get("human_correct_title", ""),
                 "human_notes": prev.get("human_notes", ""),
@@ -305,11 +322,17 @@ def run_historical_evaluation(
                 continue
 
             sub_texts, multi_ambiguous = split_multi_ad_text(box_ocr.text)
+            is_split = len(sub_texts) > 1
             for sub_i, sub_text in enumerate(sub_texts, start=1):
-                rid = base_region_id if len(sub_texts) == 1 else f"{base_region_id}-s{sub_i}"
+                rid = base_region_id if not is_split else f"{base_region_id}-s{sub_i}"
+                split_status = "split_child" if is_split else ("split_ambiguous" if multi_ambiguous else "single")
                 raw_page_items.append({
                     "regionId": rid,
                     "parentRegionId": base_region_id,
+                    "childRegionId": rid if is_split else None,
+                    "isSplitChild": is_split,
+                    "bboxSource": "inherited_from_parent" if is_split else "physical",
+                    "splitStatus": split_status,
                     "sourceImage": img_path.name,
                     "editionDate": edition_date,
                     "pageNumber": page_idx,
@@ -440,9 +463,24 @@ def run_historical_evaluation(
                 for r in neg_ev or clf.reasons:
                     review_reasons[r] += 1
 
+            contact_val_result = (
+                "valid"
+                if contact_info["hasValidContact"]
+                else ("invalid" if contact_info["contactExclusionReason"] == "invalid_contact_information" else "missing")
+            )
+            title_val_result = (
+                "not_applicable"
+                if not job_summaries
+                else ("valid" if any(j["titleReliable"] for j in job_summaries) else "unreliable")
+            )
+
             candidates.append({
                 "regionId": item["regionId"],
                 "parentRegionId": item.get("parentRegionId", item["regionId"]),
+                "childRegionId": item.get("childRegionId"),
+                "isSplitChild": bool(item.get("isSplitChild", False)),
+                "bboxSource": item.get("bboxSource", "physical"),
+                "splitStatus": item.get("splitStatus", "single"),
                 "sourceImage": img_path.name,
                 "editionDate": edition_date,
                 "pageNumber": page_idx,
@@ -460,11 +498,14 @@ def run_historical_evaluation(
                 "ambiguousOverlap": bool(item.get("ambiguousOverlap")),
                 "multiAdAmbiguous": bool(item.get("multiAdAmbiguous")),
                 "hasValidContact": contact_info["hasValidContact"],
+                "titleValidationResult": title_val_result,
+                "contactValidationResult": contact_val_result,
                 "publicationEligible": publication_eligible,
                 "publicationExclusionReasons": pub_exclusions,
                 "positiveEvidence": clf.positive_evidence,
                 "negativeEvidence": neg_ev,
                 "ocrPreview": cleaned[:MAX_OCR_PREVIEW_CHARS],
+                "fullOcrText": cleaned,
                 "extractedJobs": job_summaries,
             })
 
@@ -523,6 +564,13 @@ def run_historical_evaluation(
 
     metrics = compute_metrics_from_worksheet(candidates, worksheet_candidates)
     ambiguous_overlaps_count = sum(1 for c in candidates if c["ambiguousOverlap"])
+    original_detected_regions = len({c.get("parentRegionId", c["regionId"]) for c in candidates})
+    additional_split_regions = len(candidates) - original_detected_regions
+
+    confirmed_exclusion_counts: Counter[str] = Counter()
+    for c in confirmed_list:
+        for r in c.get("publicationExclusionReasons", []):
+            confirmed_exclusion_counts[r] += 1
 
     report = {
         "evaluatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -532,6 +580,8 @@ def run_historical_evaluation(
         "fixtures": fixtures_meta,
         "summary": {
             "pagesProcessed": len(fixture_files),
+            "originalDetectedRegions": original_detected_regions,
+            "additionalSplitRegions": additional_split_regions,
             "regionsDetected": len(candidates),
             "confirmedJobs": len(confirmed_list),
             "publishableJobs": len(extracted_jobs),
@@ -540,6 +590,9 @@ def run_historical_evaluation(
             "rejectedNonJobs": len(excluded_list),
             "samePageDuplicatesSuppressed": len(duplicate_list),
             "ambiguousOverlaps": ambiguous_overlaps_count,
+            "confirmedMissingContactExclusions": confirmed_exclusion_counts["missing_contact_information"],
+            "confirmedInvalidContactExclusions": confirmed_exclusion_counts["invalid_contact_information"],
+            "confirmedUnreliableTitleExclusions": confirmed_exclusion_counts["unreliable_job_title"],
             "missingContactExclusions": pub_exclusion_counts["missing_contact_information"],
             "invalidContactExclusions": pub_exclusion_counts["invalid_contact_information"],
             "titleExtractionFailures": pub_exclusion_counts["unreliable_job_title"],
@@ -550,6 +603,7 @@ def run_historical_evaluation(
         "confidenceDistribution": dict(sorted(confidence_buckets.items())),
         "commonRejectionReasons": rejection_reasons.most_common(10),
         "commonReviewReasons": review_reasons.most_common(10),
+        "confirmedExclusionCounts": dict(confirmed_exclusion_counts),
         "publicationExclusionCounts": dict(pub_exclusion_counts),
         "groundTruthMetrics": metrics,
         "duplicatePairs": all_duplicate_pairs,
@@ -596,19 +650,23 @@ def _render_markdown_report(report: Dict[str, Any]) -> str:
         "",
         "## Summary (Classification, Extraction & Publication Eligibility)",
         f"- **Newspaper pages processed:** {s['pagesProcessed']}",
-        f"- **Candidate regions evaluated (total):** {s['regionsDetected']}",
-        f"- **Confirmed job ads (non-duplicate):** {s['confirmedJobs']}",
-        f"- **Publishable job ads (with valid contact & reliable title):** {s['publishableAds']}",
-        f"- **Publishable extracted job records:** {s['publishableJobs']}",
-        f"- **Routed to `review_required`:** {s['reviewRequired']}",
-        f"- **Rejected as non-jobs:** {s['rejectedNonJobs']}",
-        f"- **Same-page duplicates suppressed:** {s['samePageDuplicatesSuppressed']}",
+        f"- **Original detected physical regions:** {s['originalDetectedRegions']}",
+        f"- **Additional regions created via splitting:** {s['additionalSplitRegions']}",
+        f"- **Total evaluated regions:** {s['regionsDetected']}",
+        f"- **Confirmed job candidates (non-duplicate):** {s['confirmedJobs']}",
+        f"- **Routed to `review_required` (non-duplicate):** {s['reviewRequired']}",
+        f"- **Rejected as non-jobs (non-duplicate):** {s['rejectedNonJobs']}",
+        f"- **Suppressed same-page duplicates:** {s['samePageDuplicatesSuppressed']}",
+        f"- **Confirmed excluded for missing contact:** {s['confirmedMissingContactExclusions']}",
+        f"- **Confirmed excluded for invalid contact:** {s['confirmedInvalidContactExclusions']}",
+        f"- **Confirmed excluded for unreliable title:** {s['confirmedUnreliableTitleExclusions']}",
+        f"- **Final publishable job ads:** {s['publishableAds']}",
+        f"- **Final publishable job records:** {s['publishableJobs']}",
         f"- **Ambiguous overlaps:** {s['ambiguousOverlaps']}",
-        f"- **Missing contact exclusions:** {s['missingContactExclusions']}",
-        f"- **Invalid contact exclusions:** {s['invalidContactExclusions']}",
-        f"- **Title extraction failures:** {s['titleExtractionFailures']}",
         f"- **Cross-date repeated ads:** {s['crossDateRepetitions']}",
         f"- **OCR errors:** {s['ocrErrors']}",
+        "",
+        "_Note: Mutually exclusive status counts reconcile (`confirmed + review_required + rejected + duplicates == total evaluated regions`). Exclusion reason counts across all candidates may overlap when a candidate has multiple exclusion reasons._",
         "",
         "## Ground-Truth Metrics",
         f"- **Status:** {m['status']}",

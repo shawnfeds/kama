@@ -135,11 +135,24 @@ def deduplicate_same_page_regions(
             seq = txt_m["sequence"]
             tok_c = txt_m["tokenContainment"]
 
+            same_parent_split = bool(
+                r1.get("parentRegionId")
+                and r1.get("parentRegionId") == r2.get("parentRegionId")
+                and (r1.get("isSplitChild") or r2.get("isSplitChild"))
+            )
+            has_inherited_bbox = (
+                r1.get("bboxSource") == "inherited_from_parent"
+                or r2.get("bboxSource") == "inherited_from_parent"
+            )
+
             is_clear_dup = (
                 ((cont >= containment_threshold or iou >= iou_threshold) and (seq >= 0.65 or tok_c >= 0.72))
                 or (cont >= 0.85 and tok_c >= 0.60)
             )
             if is_clear_dup:
+                # Never suppress a sibling split child unless the OCR text itself is genuinely duplicated
+                if same_parent_split and seq < 0.65 and tok_c < 0.72:
+                    continue
                 r2["isDuplicate"] = True
                 r2["duplicateOf"] = r1["regionId"]
                 r2["duplicateReason"] = "same_page_overlap_and_text_match"
@@ -156,7 +169,9 @@ def deduplicate_same_page_regions(
                 r1["overlapEvidence"].append(ev)
                 r2["overlapEvidence"].append(ev)
                 duplicate_pairs.append(ev)
-            elif cont >= containment_threshold or (cont >= ambiguous_containment_min and tok_c >= 0.45):
+            elif not same_parent_split and not has_inherited_bbox and (
+                cont >= containment_threshold or (cont >= ambiguous_containment_min and tok_c >= 0.45)
+            ):
                 # Overlapping bboxes without clear duplicate match -> mark both for review
                 ev = {
                     "regionA": r1["regionId"],
