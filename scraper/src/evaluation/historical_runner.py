@@ -14,22 +14,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from classification.classifier import classify_advertisement
 from config import PipelineConfig
-from deduplication.history import compute_ad_fingerprint, normalize_for_fingerprint
-from deduplication.region_dedup import deduplicate_same_page_regions, split_multi_ad_text
-from extraction.parser import (
-    clean_ocr_text,
-    extract_emails,
-    extract_jobs_from_ad,
-    extract_phones,
-    is_reliable_title,
-    validate_contacts,
-)
-from models import AdBlock
-from ocr.engine import TesseractOcrEngine, detect_job_section_heading
+from deduplication.history import compute_ad_fingerprint
+from ocr.engine import TesseractOcrEngine
 from ocr.preprocessor import load_image
-from ocr.segmenter import segment_newspaper_page
+from pipeline.processor import process_page_regions
 
 logger = logging.getLogger("kama.historical_eval")
 
@@ -269,245 +258,44 @@ def run_historical_evaluation(
             "sha256": _sha256_file(img_path),
         })
 
-        try:
-            page_ocr = engine.ocr_image(img, psm=3, preprocess=True)
-            page_heading = detect_job_section_heading(page_ocr.text)
-        except Exception as exc:
-            page_heading = None
-            ocr_errors.append(f"{img_path.name} full-page OCR failed: {exc}")
+        page_res = process_page_regions(
+            img=img,
+            page_number=page_idx,
+            source_url=f"fixture://{img_path.name}",
+            publication_date=edition_date,
+            source_image_name=img_path.name,
+            region_id_prefix=img_path.stem,
+            ocr_engine=engine,
+            config=cfg,
+        )
+        ocr_errors.extend(page_res.ocr_errors)
+        all_duplicate_pairs.extend(page_res.duplicate_pairs)
 
-        regions = segment_newspaper_page(img)
-        raw_page_items: List[Dict[str, Any]] = []
-        for reg_idx, region in enumerate(regions, start=1):
-            x, y, bw, bh = region.bbox
-            crop = img[y : y + bh, x : x + bw]
-            base_region_id = f"{img_path.stem}-r{reg_idx:03d}"
-
-            try:
-                box_ocr = engine.ocr_image(crop, psm=6, preprocess=True)
-            except Exception as exc:
-                err_msg = f"{base_region_id}: OCR failed ({exc})"
-                ocr_errors.append(err_msg)
-                candidates.append({
-                    "regionId": base_region_id,
-                    "sourceImage": img_path.name,
-                    "editionDate": edition_date,
-                    "pageNumber": page_idx,
-                    "bbox": list(region.bbox),
-                    "layoutType": region.layout_type,
-                    "sectionHeading": page_heading,
-                    "detectionConfidence": round(region.detection_confidence, 4),
-                    "ocrConfidence": 0.0,
-                    "classificationConfidence": 0.0,
-                    "adCategory": "ocr_error",
-                    "reviewStatus": "review_required",
-                    "isDuplicate": False,
-                    "duplicateOf": None,
-                    "duplicateRegionIds": [],
-                    "ambiguousOverlap": False,
-                    "multiAdAmbiguous": False,
-                    "publicationEligible": False,
-                    "publicationExclusionReasons": ["ocr_error"],
-                    "positiveEvidence": [],
-                    "negativeEvidence": [err_msg],
-                    "ocrPreview": "",
-                    "extractedJobs": [],
-                })
+        for cand in page_res.candidates:
+            candidates.append(cand)
+            confidence_buckets[_confidence_bucket(cand["classificationConfidence"])] += 1
+            if cand["adCategory"] == "ocr_error":
                 review_reasons["OCR error"] += 1
-                pub_exclusion_counts["ocr_error"] += 1
-                confidence_buckets[_confidence_bucket(0.0)] += 1
-                continue
+            elif cand["reviewStatus"] == "excluded":
+                for r in cand["negativeEvidence"] or [cand["adCategory"]]:
+                    rejection_reasons[r] += 1
+            elif cand["reviewStatus"] == "review_required":
+                for r in cand["negativeEvidence"] or [cand["adCategory"]]:
+                    review_reasons[r] += 1
 
-            if box_ocr.word_count < 4:
-                continue
-
-            sub_texts, multi_ambiguous = split_multi_ad_text(box_ocr.text)
-            is_split = len(sub_texts) > 1
-            for sub_i, sub_text in enumerate(sub_texts, start=1):
-                rid = base_region_id if not is_split else f"{base_region_id}-s{sub_i}"
-                split_status = "split_child" if is_split else ("split_ambiguous" if multi_ambiguous else "single")
-                raw_page_items.append({
-                    "regionId": rid,
-                    "parentRegionId": base_region_id,
-                    "childRegionId": rid if is_split else None,
-                    "isSplitChild": is_split,
-                    "bboxSource": "inherited_from_parent" if is_split else "physical",
-                    "splitStatus": split_status,
-                    "sourceImage": img_path.name,
-                    "editionDate": edition_date,
-                    "pageNumber": page_idx,
-                    "bbox": list(region.bbox),
-                    "layoutType": region.layout_type,
-                    "detectionConfidence": round(region.detection_confidence, 4),
-                    "ocrConfidence": round(box_ocr.confidence, 4),
-                    "ocrText": sub_text,
-                    "multiAdAmbiguous": multi_ambiguous,
-                })
-
-        deduped_items, dup_pairs = deduplicate_same_page_regions(raw_page_items)
-        all_duplicate_pairs.extend(dup_pairs)
-
-        for item in deduped_items:
-            cleaned = clean_ocr_text(item["ocrText"])
-            ad_heading = detect_job_section_heading(cleaned) or page_heading
-            clf = classify_advertisement(
-                cleaned,
-                section_heading=ad_heading,
-                classification_threshold=cfg.min_classification_confidence,
-            )
-
-            review_status = clf.review_status
-            neg_ev = list(clf.negative_evidence)
-            if (
-                review_status == "confirmed"
-                and (
-                    item["detectionConfidence"] < cfg.min_detection_confidence
-                    or clf.confidence < cfg.min_classification_confidence
-                )
-            ):
-                review_status = "review_required"
-                neg_ev.append("Below confidence threshold")
-
-            if item.get("ambiguousOverlap") and review_status == "confirmed":
-                review_status = "review_required"
-                neg_ev.append("Ambiguous same-page region overlap")
-
-            if item.get("multiAdAmbiguous") and review_status == "confirmed":
-                review_status = "review_required"
-                neg_ev.append("Multiple advertisements detected without reliable split boundary")
-
-            ad = AdBlock(
-                ad_id=f"ad-{item['regionId']}",
-                page_number=page_idx,
-                source_url=f"fixture://{img_path.name}",
-                section_heading=ad_heading,
-                raw_text=item["ocrText"],
-                ocr_confidence=item["ocrConfidence"],
-                bbox=tuple(item["bbox"]),
-                ad_category=clf.ad_category,
-                detection_confidence=item["detectionConfidence"],
-                classification_confidence=clf.confidence,
-                review_status=review_status,
-                classification_reasons=clf.reasons,
-            )
-
-            job_summaries: List[Dict[str, Any]] = []
-            pub_exclusions: List[str] = []
-            if item.get("isDuplicate"):
-                pub_exclusions.append("duplicate_region")
-            if item.get("ambiguousOverlap"):
-                pub_exclusions.append("ambiguous_overlap")
-            if item.get("multiAdAmbiguous"):
-                pub_exclusions.append("multi_ad_ambiguous")
-
-            contact_info = validate_contacts(
-                cleaned, extract_phones(cleaned), extract_emails(cleaned)
-            )
-
-            if clf.is_job or review_status in {"confirmed", "review_required"}:
-                vacancies = extract_jobs_from_ad(ad, edition_date, cfg.low_confidence_threshold)
-                for v in vacancies:
-                    title_ok = is_reliable_title(v.title)
-                    if not title_ok and review_status == "confirmed":
-                        review_status = "review_required"
-                        neg_ev.append(f"Unreliable job title: {v.title!r}")
-                    if not title_ok and "unreliable_job_title" not in pub_exclusions:
-                        pub_exclusions.append("unreliable_job_title")
-                    summary = {
-                        "id": v.id,
-                        "title": v.title,
-                        "titleReliable": title_ok,
-                        "company": v.company,
-                        "location": v.location,
-                        "contactPhone": v.contact_phone,
-                        "contactEmail": v.contact_email,
-                        "salary": v.salary,
-                        "extractionConfidence": round(v.extraction_confidence, 4),
-                    }
-                    job_summaries.append(summary)
-
-            if review_status != "confirmed":
-                pub_exclusions.append(f"status_{review_status}")
-            elif not contact_info["hasValidContact"] and contact_info["contactExclusionReason"]:
-                pub_exclusions.append(contact_info["contactExclusionReason"])
-
-            pub_exclusions = list(dict.fromkeys(pub_exclusions))
-            publication_eligible = (
-                review_status == "confirmed"
-                and not item.get("isDuplicate")
-                and not item.get("ambiguousOverlap")
-                and not item.get("multiAdAmbiguous")
-                and contact_info["hasValidContact"]
-                and any(j["titleReliable"] for j in job_summaries)
-            )
-
-            for r in pub_exclusions:
+            for r in cand["publicationExclusionReasons"]:
                 pub_exclusion_counts[r] += 1
 
-            if publication_eligible:
-                for summary in job_summaries:
+            if cand["publicationEligible"]:
+                for summary in cand["extractedJobs"]:
                     if summary["titleReliable"]:
                         extracted_jobs.append({
                             "sourceImage": img_path.name,
                             "editionDate": edition_date,
-                            "regionId": item["regionId"],
-                            "bbox": item["bbox"],
+                            "regionId": cand["regionId"],
+                            "bbox": cand["bbox"],
                             **summary,
                         })
-
-            confidence_buckets[_confidence_bucket(clf.confidence)] += 1
-            if review_status == "excluded":
-                for r in neg_ev or clf.reasons:
-                    rejection_reasons[r] += 1
-            elif review_status == "review_required":
-                for r in neg_ev or clf.reasons:
-                    review_reasons[r] += 1
-
-            contact_val_result = (
-                "valid"
-                if contact_info["hasValidContact"]
-                else ("invalid" if contact_info["contactExclusionReason"] == "invalid_contact_information" else "missing")
-            )
-            title_val_result = (
-                "not_applicable"
-                if not job_summaries
-                else ("valid" if any(j["titleReliable"] for j in job_summaries) else "unreliable")
-            )
-
-            candidates.append({
-                "regionId": item["regionId"],
-                "parentRegionId": item.get("parentRegionId", item["regionId"]),
-                "childRegionId": item.get("childRegionId"),
-                "isSplitChild": bool(item.get("isSplitChild", False)),
-                "bboxSource": item.get("bboxSource", "physical"),
-                "splitStatus": item.get("splitStatus", "single"),
-                "sourceImage": img_path.name,
-                "editionDate": edition_date,
-                "pageNumber": page_idx,
-                "bbox": item["bbox"],
-                "layoutType": item["layoutType"],
-                "sectionHeading": ad_heading,
-                "detectionConfidence": item["detectionConfidence"],
-                "ocrConfidence": item["ocrConfidence"],
-                "classificationConfidence": round(clf.confidence, 4),
-                "adCategory": clf.ad_category,
-                "reviewStatus": review_status,
-                "isDuplicate": bool(item.get("isDuplicate")),
-                "duplicateOf": item.get("duplicateOf"),
-                "duplicateRegionIds": item.get("duplicateRegionIds", []),
-                "ambiguousOverlap": bool(item.get("ambiguousOverlap")),
-                "multiAdAmbiguous": bool(item.get("multiAdAmbiguous")),
-                "hasValidContact": contact_info["hasValidContact"],
-                "titleValidationResult": title_val_result,
-                "contactValidationResult": contact_val_result,
-                "publicationEligible": publication_eligible,
-                "publicationExclusionReasons": pub_exclusions,
-                "positiveEvidence": clf.positive_evidence,
-                "negativeEvidence": neg_ev,
-                "ocrPreview": cleaned[:MAX_OCR_PREVIEW_CHARS],
-                "fullOcrText": cleaned,
-                "extractedJobs": job_summaries,
-            })
 
     # Detect cross-date repeated advertisements across distinct edition dates
     fp_groups: Dict[str, List[Dict[str, Any]]] = defaultdict(list)

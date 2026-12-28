@@ -9,18 +9,16 @@ import os
 import sys
 import tempfile
 from pathlib import Path
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
 
 from availability.checker import AvailabilityTracker, utc_now
-from classification.classifier import classify_advertisement
 from config import PipelineConfig
 from deduplication.history import AdHistoryStore
-from extraction.parser import clean_ocr_text, extract_jobs_from_ad
 from models import AdBlock, EditionInfo, JobVacancy, PageInfo, PipelineMetrics
 from newspaper.client import HeraldEpaperClient, format_edition_label
-from ocr.engine import TesseractOcrEngine, detect_job_section_heading
-from ocr.preprocessor import compute_dhash, crop_and_save_ad, load_image
-from ocr.segmenter import segment_newspaper_page
+from ocr.engine import TesseractOcrEngine
+from ocr.preprocessor import load_image
+from pipeline.processor import process_page_regions
 from publishing.publisher import build_edition_feed, publish_feed
 
 logging.basicConfig(
@@ -39,126 +37,89 @@ def process_page_image(
     crops_dir: Optional[Path] = None,
     config: Optional[PipelineConfig] = None,
     metrics: Optional[PipelineMetrics] = None,
+    diagnostics_out: Optional[List[Dict[str, Any]]] = None,
 ) -> tuple[List[AdBlock], List[JobVacancy], bool]:
-    """Scan a newspaper page, segment candidate ads, run Stage A classification, then Stage B extraction."""
+    """Scan a newspaper page using the shared segmentation, deduplication, classification, and extraction pipeline."""
     cfg = config or PipelineConfig()
     img = load_image(image_path)
 
-    # Detect page-level section heading context (never used alone to classify all ads on page)
-    page_ocr = ocr_engine.ocr_image(img, psm=3, preprocess=True)
-    page_heading = detect_job_section_heading(page_ocr.text)
+    page_res = process_page_regions(
+        img=img,
+        page_number=page_number,
+        source_url=source_url,
+        publication_date=publication_date,
+        source_image_name=image_path.name,
+        region_id_prefix=f"{publication_date}-p{page_number:02d}",
+        ocr_engine=ocr_engine,
+        config=cfg,
+        crops_dir=crops_dir,
+        save_crops=True,
+    )
 
-    regions = segment_newspaper_page(img)
-    if not regions:
-        return [], [], False
+    if metrics is not None:
+        metrics.ads_excluded_non_job += page_res.excluded_non_jobs
+        metrics.ads_marked_review += page_res.review_required
+        metrics.ads_classified_job += page_res.confirmed_ads
+        metrics.errors.extend(page_res.ocr_errors)
 
-    ads: List[AdBlock] = []
-    all_jobs: List[JobVacancy] = []
-    ad_counter = 0
+    if diagnostics_out is not None:
+        for cand in page_res.candidates:
+            # Store metadata-only diagnostics (never include raw newspaper OCR text)
+            diagnostics_out.append({
+                "regionId": cand["regionId"],
+                "parentRegionId": cand["parentRegionId"],
+                "childRegionId": cand["childRegionId"],
+                "pageNumber": cand["pageNumber"],
+                "splitStatus": cand["splitStatus"],
+                "bboxSource": cand["bboxSource"],
+                "adCategory": cand["adCategory"],
+                "reviewStatus": cand["reviewStatus"],
+                "isDuplicate": cand["isDuplicate"],
+                "duplicateOf": cand["duplicateOf"],
+                "titleValidationResult": cand["titleValidationResult"],
+                "contactValidationResult": cand["contactValidationResult"],
+                "publicationEligible": cand["publicationEligible"],
+                "publicationExclusionReasons": cand["publicationExclusionReasons"],
+                "extractedTitles": [j["title"] for j in cand["extractedJobs"]],
+            })
 
-    for region in regions:
-        x, y, bw, bh = region.bbox
-        crop = img[y : y + bh, x : x + bw]
-        box_ocr = ocr_engine.ocr_image(crop, psm=6, preprocess=True)
-        if box_ocr.word_count < 4:
-            continue
+    return page_res.ads, page_res.jobs, bool(page_res.jobs)
 
-        cleaned_for_clf = clean_ocr_text(box_ocr.text)
-        ad_heading = detect_job_section_heading(cleaned_for_clf) or page_heading
-        # Stage A: Classify individual advertisement using safely cleaned text
-        clf = classify_advertisement(
-            cleaned_for_clf,
-            section_heading=ad_heading,
-            classification_threshold=cfg.min_classification_confidence,
+
+def _is_suspicious_zero_job_run(
+    all_ads: List[AdBlock],
+    all_jobs: List[JobVacancy],
+    metrics: PipelineMetrics,
+) -> tuple[bool, str]:
+    """Detect suspicious runs where plausible employment candidates exist but zero publishable jobs were extracted."""
+    if all_jobs:
+        return False, ""
+
+    plausible_candidates = [
+        ad for ad in all_ads
+        if ad.ad_category in {"job_vacancy", "walk_in_interview", "internship"}
+        or ad.review_status == "confirmed"
+    ]
+    if metrics.ads_classified_job > 0 or len(plausible_candidates) > 0 or len(all_ads) >= 5:
+        reason = (
+            f"Suspicious zero-job run: 0 publishable jobs extracted despite "
+            f"{len(all_ads)} retained candidates ({metrics.ads_classified_job} confirmed, "
+            f"{metrics.ads_marked_review} review_required, {len(plausible_candidates)} plausible job categories)."
         )
+        return True, reason
 
-        if clf.review_status == "excluded":
-            logger.info(
-                "Candidate p%02d-%s -> REJECTED (%s, conf=%.2f, neg=%s)",
-                page_number,
-                region.layout_type,
-                clf.ad_category,
-                clf.confidence,
-                "; ".join(clf.negative_evidence),
-            )
-            if metrics is not None:
-                metrics.ads_excluded_non_job += 1
-            continue
+    return False, "Legitimate zero-job edition: no plausible employment candidates detected."
 
-        ad_counter += 1
-        ad_id = f"ad-{publication_date}-p{page_number:02d}-{ad_counter:02d}"
-        crop_rel = None
-        thumb_rel = None
-        img_hash = compute_dhash(crop)
 
-        if crops_dir and cfg.redistribution_mode == "crops_if_permitted":
-            crop_file = crops_dir / f"{ad_id}.jpg"
-            thumb_file = crops_dir / f"{ad_id}_thumb.jpg"
-            img_hash = crop_and_save_ad(img, region.bbox, crop_file, thumb_file)
-            crop_rel = f"crops/{publication_date}/{crop_file.name}"
-            thumb_rel = f"crops/{publication_date}/{thumb_file.name}"
-
-        review_status = clf.review_status
-        if (
-            region.detection_confidence < cfg.min_detection_confidence
-            or clf.confidence < cfg.min_classification_confidence
-        ):
-            review_status = "review_required"
-
-        ad = AdBlock(
-            ad_id=ad_id,
-            page_number=page_number,
-            source_url=source_url,
-            section_heading=ad_heading,
-            raw_text=box_ocr.text,
-            ocr_confidence=box_ocr.confidence,
-            bbox=region.bbox,
-            crop_path=crop_rel,
-            thumbnail_path=thumb_rel,
-            image_hash=img_hash,
-            ad_category=clf.ad_category,
-            detection_confidence=region.detection_confidence,
-            classification_confidence=clf.confidence,
-            review_status=review_status,
-            classification_reasons=clf.reasons,
-        )
-
-        if review_status == "review_required" or not clf.is_job:
-            logger.info(
-                "Candidate %s -> REVIEW_REQUIRED (%s, det=%.2f, clf=%.2f, pos=%s, neg=%s)",
-                ad_id,
-                clf.ad_category,
-                region.detection_confidence,
-                clf.confidence,
-                "; ".join(clf.positive_evidence) or "none",
-                "; ".join(clf.negative_evidence) or "none",
-            )
-            # Keep for review/verification without publishing to confirmed vacancies
-            if metrics is not None:
-                metrics.ads_marked_review += 1
-            ads.append(ad)
-            continue
-
-        # Stage B: Extract structured job vacancies only for confirmed job advertisements
-        jobs = extract_jobs_from_ad(ad, publication_date, cfg.low_confidence_threshold)
-        if jobs:
-            ad.extraction_confidence = sum(j.extraction_confidence for j in jobs) / len(jobs)
-            logger.info(
-                "Candidate %s -> CONFIRMED (%s, jobs=%d, det=%.2f, clf=%.2f, ext=%.2f, pos=%s)",
-                ad_id,
-                clf.ad_category,
-                len(jobs),
-                region.detection_confidence,
-                clf.confidence,
-                ad.extraction_confidence,
-                "; ".join(clf.positive_evidence),
-            )
-            if metrics is not None:
-                metrics.ads_classified_job += 1
-            ads.append(ad)
-            all_jobs.extend(jobs)
-
-    return ads, all_jobs, bool(all_jobs)
+def _classify_availability_outcome(reason: str, edition_available: bool) -> str:
+    lowered = reason.lower()
+    if "already processed" in lowered:
+        return "skipped"
+    if "waiting" in lowered or "delay" in lowered or "newly detected" in lowered:
+        return "waiting"
+    if not edition_available:
+        return "skipped"
+    return "waiting"
 
 
 def run_pipeline(
@@ -168,6 +129,7 @@ def run_pipeline(
     force: bool = False,
     local_images_dir: Optional[Path] = None,
     config: Optional[PipelineConfig] = None,
+    allow_zero_jobs: bool = False,
 ) -> int:
     """Execute availability check and (if ready) full newspaper OCR & publishing."""
     cfg = config or PipelineConfig()
@@ -198,7 +160,9 @@ def run_pipeline(
         decision = tracker.check_and_record(client, target_date=target_date, force=force)
         logger.info("Availability check: %s", decision.reason)
         if check_only or not decision.should_process:
+            outcome = _classify_availability_outcome(decision.reason, decision.edition_available)
             _write_github_summary(
+                outcome=outcome,
                 edition_detected=decision.edition_available,
                 pub_date=decision.edition_date or "N/A",
                 status_note=decision.reason,
@@ -216,6 +180,13 @@ def run_pipeline(
             pages = client.fetch_edition_pages(edition.edition_url)
         except Exception as exc:
             tracker.mark_failed(edition.publication_date, str(exc))
+            _write_github_summary(
+                outcome="failed",
+                edition_detected=True,
+                pub_date=edition.publication_date,
+                status_note=f"Failed to fetch edition pages: {exc}",
+                metrics=PipelineMetrics(),
+            )
             logger.exception("Failed to fetch edition pages")
             return 1
 
@@ -224,6 +195,13 @@ def run_pipeline(
         logger.warning(msg)
         if local_images_dir is None:
             tracker.mark_failed(edition.publication_date, msg)
+        _write_github_summary(
+            outcome="failed",
+            edition_detected=True,
+            pub_date=edition.publication_date,
+            status_note=msg,
+            metrics=PipelineMetrics(),
+        )
         return 1
 
     ocr_engine = TesseractOcrEngine(config=cfg)
@@ -232,6 +210,7 @@ def run_pipeline(
     all_ads: List[AdBlock] = []
     all_jobs: List[JobVacancy] = []
     job_pages: List[int] = []
+    diagnostics_rows: List[Dict[str, Any]] = []
     crops_dir = data_dir / "crops" / edition.publication_date
 
     with tempfile.TemporaryDirectory(prefix="kama_pages_") as tmpdir:
@@ -253,6 +232,7 @@ def run_pipeline(
                     crops_dir=crops_dir,
                     config=cfg,
                     metrics=metrics,
+                    diagnostics_out=diagnostics_rows,
                 )
                 if is_job_page:
                     job_pages.append(page.page_number)
@@ -271,6 +251,37 @@ def run_pipeline(
     metrics.vacancies_extracted = len(all_jobs)
     metrics.low_confidence_count = sum(1 for j in all_jobs if j.is_low_confidence)
 
+    suspicious_zero, zero_reason = _is_suspicious_zero_job_run(all_ads, all_jobs, metrics)
+    if suspicious_zero and not allow_zero_jobs:
+        logger.error("ZERO-JOB PROTECTION TRIGGERED: %s", zero_reason)
+        diag_dir = data_dir / "state" / "diagnostics"
+        diag_dir.mkdir(parents=True, exist_ok=True)
+        diag_path = diag_dir / f"{edition.publication_date}.json"
+        diag_path.write_text(
+            json.dumps(
+                {
+                    "editionDate": edition.publication_date,
+                    "outcome": "suspicious_zero",
+                    "reason": zero_reason,
+                    "metrics": metrics.to_dict(),
+                    "candidates": diagnostics_rows,
+                },
+                indent=2,
+                ensure_ascii=False,
+            ) + "\n",
+            encoding="utf-8",
+        )
+        if local_images_dir is None:
+            tracker.mark_failed(edition.publication_date, zero_reason)
+        _write_github_summary(
+            outcome="suspicious_zero",
+            edition_detected=True,
+            pub_date=edition.publication_date,
+            status_note=zero_reason,
+            metrics=metrics,
+        )
+        return 2
+
     feed = build_edition_feed(
         edition=edition,
         total_pages=len(pages),
@@ -280,15 +291,35 @@ def run_pipeline(
         metrics=metrics,
         config=cfg,
     )
-    publish_feed(feed, data_dir)
+    try:
+        publish_feed(feed, data_dir)
+    except Exception as exc:
+        logger.exception("Publishing validation failed; preserving last valid feed")
+        if local_images_dir is None:
+            tracker.mark_failed(edition.publication_date, str(exc))
+        _write_github_summary(
+            outcome="failed",
+            edition_detected=True,
+            pub_date=edition.publication_date,
+            status_note=f"Publishing failed (last valid feed preserved): {exc}",
+            metrics=metrics,
+        )
+        return 1
+
     history_store.save()
     if local_images_dir is None:
         tracker.mark_processed(edition.publication_date)
 
+    note = (
+        f"Edition processed with documented zero-job policy ({zero_reason})."
+        if not all_jobs
+        else "Edition processed and published successfully."
+    )
     _write_github_summary(
+        outcome="processed",
         edition_detected=True,
         pub_date=edition.publication_date,
-        status_note="Edition processed and published successfully.",
+        status_note=note,
         metrics=metrics,
     )
     logger.info("Pipeline complete: %s", json.dumps(metrics.to_dict()))
@@ -296,6 +327,7 @@ def run_pipeline(
 
 
 def _write_github_summary(
+    outcome: str,
     edition_detected: bool,
     pub_date: str,
     status_note: str,
@@ -306,13 +338,17 @@ def _write_github_summary(
         return
     lines = [
         "## kāma Daily Pipeline Summary",
+        f"- **Outcome:** `{outcome}`",
         f"- **Edition Detected:** {edition_detected}",
         f"- **Publication Date:** {pub_date}",
         f"- **Status:** {status_note}",
         f"- **Pages Processed:** {metrics.pages_processed}",
-        f"- **Job Ads Detected:** {metrics.ads_detected}",
-        f"- **Vacancies Extracted:** {metrics.vacancies_extracted}",
-        f"- **Duplicates Identified:** {metrics.duplicates_identified}",
+        f"- **Retained Candidates (Confirmed + Review):** {metrics.ads_detected}",
+        f"- **Confirmed Job Ads:** {metrics.ads_classified_job}",
+        f"- **Review-Required Ads:** {metrics.ads_marked_review}",
+        f"- **Excluded Non-Jobs:** {metrics.ads_excluded_non_job}",
+        f"- **Publishable Vacancies Extracted:** {metrics.vacancies_extracted}",
+        f"- **Cross-Date Duplicates Identified:** {metrics.duplicates_identified}",
         f"- **Low-Confidence Extractions:** {metrics.low_confidence_count}",
         f"- **Processing Errors:** {len(metrics.errors)}",
     ]
@@ -326,6 +362,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--check-only", action="store_true", help="Only check edition availability")
     parser.add_argument("--date", type=str, default=None, help="Target edition date (YYYY-MM-DD)")
     parser.add_argument("--force", action="store_true", help="Bypass 30-minute delay and processed check")
+    parser.add_argument(
+        "--allow-zero-jobs",
+        action="store_true",
+        help="Explicitly allow publishing a zero-job edition when verified as job-free",
+    )
     parser.add_argument("--local-images-dir", type=Path, default=None, help="Process local page images")
     args = parser.parse_args(argv)
     return run_pipeline(
@@ -334,6 +375,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         target_date=args.date,
         force=args.force,
         local_images_dir=args.local_images_dir,
+        allow_zero_jobs=args.allow_zero_jobs,
     )
 
 

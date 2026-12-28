@@ -18,6 +18,11 @@ on:
         required: false
         default: false
         type: boolean
+      allow_zero_jobs:
+        description: "Explicitly allow publishing a verified job-free edition"
+        required: false
+        default: false
+        type: boolean
 
 concurrency:
   group: kama-daily-update
@@ -58,6 +63,9 @@ jobs:
           fi
           if [ "${{ inputs.force }}" = "true" ]; then
             ARGS="$ARGS --force"
+          fi
+          if [ "${{ inputs.allow_zero_jobs }}" = "true" ]; then
+            ARGS="$ARGS --allow-zero-jobs"
           fi
           python scraper/src/main.py $ARGS
 

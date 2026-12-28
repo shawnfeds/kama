@@ -29,19 +29,42 @@ def segment_newspaper_page(
     page_area = float(max(1, h * w))
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY) if len(image.shape) == 3 else image
 
-    # 1. Detect bordered rectangular advertisements
+    # 1. Detect bordered rectangular advertisements; subdivide wide multi-column bordered blocks
     bordered_boxes = _detect_bordered_boxes(gray, w, h, page_area, min_width_ratio, min_height_ratio, max_area_ratio)
-    regions: List[SegmentedRegion] = [
-        SegmentedRegion(bbox=b, detection_confidence=0.90, layout_type="bordered_box")
-        for b in bordered_boxes
-    ]
-
-    # 2. Detect vertical column boundaries (using both colour and grayscale) and split by horizontal rules
     _, binary = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
-    col_ranges = _detect_column_ranges(image, binary, w, h)
-
     min_ad_w = max(40, int(w * min_width_ratio))
     min_ad_h = max(24, int(h * min_height_ratio))
+
+    regions: List[SegmentedRegion] = []
+    for bx, by, bw, bh in bordered_boxes:
+        if bw > w * 0.18 and bh > h * 0.18:
+            sub_img = image[by : by + bh, bx : bx + bw]
+            sub_bin = binary[by : by + bh, bx : bx + bw]
+            sub_cols = _detect_column_ranges(sub_img, sub_bin, bw, bh, min_rule_ratio=0.35)
+            if len(sub_cols) > 1:
+                added_sub = False
+                for sx1, sx2 in sub_cols:
+                    scw = sx2 - sx1
+                    if scw < min_ad_w:
+                        continue
+                    sub_y_segs = _split_column_horizontally(sub_bin[:, sx1:sx2], scw, bh, min_ad_h)
+                    for sy1, sy2 in sub_y_segs:
+                        regions.append(
+                            SegmentedRegion(
+                                bbox=(bx + sx1, by + sy1, scw, sy2 - sy1),
+                                detection_confidence=0.86,
+                                layout_type="column_split",
+                            )
+                        )
+                        added_sub = True
+                if added_sub:
+                    continue
+        regions.append(
+            SegmentedRegion(bbox=(bx, by, bw, bh), detection_confidence=0.90, layout_type="bordered_box")
+        )
+
+    # 2. Detect vertical column boundaries (using both colour and grayscale) and split by horizontal rules
+    col_ranges = _detect_column_ranges(image, binary, w, h)
 
     for col_x1, col_x2 in col_ranges:
         col_w = col_x2 - col_x1
