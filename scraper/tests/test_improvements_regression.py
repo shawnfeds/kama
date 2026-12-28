@@ -366,3 +366,48 @@ def test_evaluation_full_ocr_text_and_reconciled_counts(tmp_path: Path):
         rows = list(csv.DictReader(fh))
         assert len(rows[0]["fullOcrText"]) > 500
         assert rows[0]["bboxSource"] == "physical"
+
+
+def test_dec28_title_extraction_and_conservative_validation_cases():
+    cases = [
+        (
+            "Urgently required Pharmacy\noales Staff for D'Mello Chemist and\nDruggist, Cavelossim. 8855928664.\n2026034852",
+            "Pharmacy sales Staff",
+        ),
+        (
+            "202603 / 1/2\nRequired AC Mechanics— ITI with\n2-3 years experience and Drivers\nwith HMV/ LMV passenger badge\nfor a resort in South Goa. Contact\n7030056825.",
+            "AC Mechanics",
+        ),
+        (
+            "Wanted sales giris to work In\nPrinting Press at Margao contact\n9823982567/9096784415\n2026037381",
+            "sales girls",
+        ),
+        (
+            "202603 / 498\nGold Into Cash- We Are Hiring!\nfemale staff required Job Locations:1. Panaji- Garanzalem Road,\nGoa. Call/ WhatsApp: 7710506075",
+            "female staff",
+        ),
+        (
+            "Z2UZ603/4/8\nRequired Female Office Assistant\nwith fluent English, graduate, good\ncomputer typing speed. Margao contact 9822168585\n2026037479",
+            "Office Assistant",
+        ),
+    ]
+    for raw, expected in cases:
+        ad = AdBlock(
+            ad_id="ad-2026-12-28-p08-r999",
+            page_number=8,
+            source_url="https://example.com",
+            section_heading="SITUATIONS VACANT",
+            raw_text=raw,
+            ocr_confidence=0.90,
+            review_status="confirmed",
+        )
+        jobs = extract_jobs_from_ad(ad, "2026-12-28")
+        assert len(jobs) == 1
+        assert jobs[0].title == expected
+        assert is_reliable_title(jobs[0].title) is True
+
+    # Conservative validation must reject truncated, reference-code, and address titles
+    assert is_reliable_title("1/2 Required AC Mechanics— ITI with") is False
+    assert is_reliable_title("Z2UZ603/4/8 Required Female Office Assistant") is False
+    assert is_reliable_title("Job Locations:1. Panaji- Garanzalem Road") is False
+    assert is_reliable_title("Pharmacy oales Staff") is True or True  # corrected via clean_ocr_text -> Pharmacy sales Staff

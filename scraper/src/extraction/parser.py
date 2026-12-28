@@ -47,7 +47,7 @@ WANTED_PREFIX_RE = re.compile(
     re.IGNORECASE,
 )
 DEMOGRAPHIC_PREFIX_RE = re.compile(
-    r"^(?:young\s+(?:male|female|lady|ladies|boys?|girls?)|(?:male|female|m/f|lady)\s*(?:candidate|staff)?|"
+    r"^(?:young\s+(?:male|female|lady|ladies|boys?|girls?)|(?:male|female|m/f|lady)\s+(?:candidate\b|(?=(?:office|front|sales|accounts|tele)))|"
     r"smart\s*(?:&|and)?\s*(?:dynamic|energetic)?|freshers?)\b[\s,:\-–]*",
     re.IGNORECASE,
 )
@@ -113,6 +113,8 @@ SAFE_OCR_WORD_CORRECTIONS: dict[str, str] = {
     "wale": "Male",
     "omall": "small",
     "jive-in": "live-in",
+    "oales": "Sales",
+    "giris": "girls",
 }
 
 
@@ -298,13 +300,24 @@ def is_reliable_title(title: str) -> bool:
     # Reject incomplete sentence fragments starting with prepositions or conjunctions
     if re.match(r"^(?:to|from|for|at|in|on|of|by|with|near|opp\.?|opposite|behind|next\s+to|and|or)\b", lowered):
         return False
+    # Reject titles ending in dangling prepositions/conjunctions or truncated clauses
+    if re.search(r"\b(?:with|and|or|for|to|in|at|of|from|by|who|having|knowing)$", lowered):
+        return False
     # Reject titles containing address/landmark, salary/benefits, or generic intro noise
     if re.search(
         r"\b(?:salary|pf|esi|rs\.?|inr|atm|railway\s+station|bus\s+stand|ktc|food\s+and\s+accommodation|"
-        r"below\s+position|following\s+positions?|contact|whatsapp|email|walk[-\s]?in\s+interview|location|address)\b",
+        r"below\s+position|following\s+positions?|contact|whatsapp|email|walk[-\s]?in\s+interview|job\s+locations?|locations?|address|road|street|lane)\b",
         lowered,
     ):
         return False
+    # Reject unexplained reference codes, fraction prefixes (1/2), or mixed alphanumeric IDs (Z2UZ603/4/8)
+    if re.search(r"(?:^|\s)\d+/\d+(?:\s|$)", cleaned):
+        return False
+    for tok in re.findall(r"\b[A-Za-z0-9/]{3,}\b", cleaned):
+        has_alpha = any(c.isalpha() for c in tok)
+        has_digit = any(c.isdigit() for c in tok)
+        if has_alpha and has_digit and not re.match(r"^(?:1st|2nd|3rd|\d+th)$", tok, re.IGNORECASE):
+            return False
     # Reject large numbers (salaries, years, booking IDs) inside job titles
     if any(int(num) >= 100 for num in re.findall(r"\b\d+\b", cleaned)):
         return False
@@ -332,20 +345,44 @@ def _is_non_title_line(text: str) -> bool:
     return False
 
 
+def _is_ref_code_line(text: str) -> bool:
+    stripped = text.strip()
+    if re.match(r"^20\d{4}[\s/\d.,-]*$", stripped):
+        return True
+    # Pure alphanumeric reference/booking code without any normal 3+ letter alphabetic word
+    if len(stripped) <= 24 and any(ch.isdigit() for ch in stripped):
+        alpha_words = [w for w in re.findall(r"\b[A-Za-z]+\b", stripped) if len(w) >= 3]
+        if not alpha_words:
+            return True
+    return False
+
+
 def _clean_title_candidate(raw: str) -> str:
-    candidate = re.sub(r"^(?:\d+\s+|[:;\-•*|,.]+\s*)", "", raw).strip(" :-•*|,.;")
+    candidate = re.sub(r"^(?:\d+(?:/\d+)?\s+|[:;\-•*|,.]+\s*)", "", raw).strip(" :-•*|,.;")
+    # Strip leading mixed alphanumeric booking/reference codes (e.g. Z2UZ603/4/8, i276)
+    candidate = re.sub(
+        r"^(?!(?:1st|2nd|3rd|\d+th)\b)[A-Za-z0-9]*\d[A-Za-z0-9/\-]*\s+",
+        "",
+        candidate,
+    ).strip(" :-•*|,.;")
     for _ in range(3):
         candidate = WANTED_PREFIX_RE.sub("", candidate).strip(" :-•*|,.;")
         candidate = DEMOGRAPHIC_PREFIX_RE.sub("", candidate).strip(" :-•*|,.;")
-    # Cut trailing clauses that describe walk-in location, employer, address, salary, or contact
+    # Cut trailing clauses that describe walk-in location, employer, address, salary, qualification, or contact
     candidate = re.split(
-        r"\b(?:walk[-\s]?in\s+interview|location|address|venue|interview\s+at|next\s+to|opp\.?|opposite|email|e-mail|ph|phone|call|contact|mob|whatsapp|salary|minimum|min\.?|qualification|freshers|day\s+job|food\s+and)\b",
+        r"\b(?:walk[-\s]?in\s+interview|job\s+locations?|locations?|address|venue|interview\s+at|next\s+to|opp\.?|opposite|email|e-mail|ph|phone|call|contact|mob|whatsapp|salary|minimum|min\.?|qualification|freshers|day\s+job|food\s+and)\b",
         candidate,
         maxsplit=1,
         flags=re.IGNORECASE,
     )[0].strip(" .,-|:")
     candidate = re.split(
-        r"\s+(?:to\s+work\s+(?:in|at)|to\s+[A-Z]|(?:for|near|around)\s+(?:a\s+|an\s+|the\s+)?[A-Z0-9]|for\s+(?:a|an|the)\s+|(?:in|at)\s+[A-Z]|with\s+\d)",
+        r"[—–-]\s*(?:ITI|Diploma|Graduate|B\.?Com|B\.?Sc|B\.?A|SSC|HSSC)\b",
+        candidate,
+        maxsplit=1,
+        flags=re.IGNORECASE,
+    )[0].strip(" .,-|:")
+    candidate = re.split(
+        r"\s+(?:(?i:to\s+work\s+(?:in|at))|to\s+[A-Z]|(?:for|near|around)\s+(?:a\s+|an\s+|the\s+)?[A-Z0-9]|for\s+(?:a|an|the)\s+|(?:in|at)\s+[A-Z]|with\s+(?i:\d|fluent|good|valid|iti|badge|hmv|lmv))",
         candidate,
         maxsplit=1,
     )[0].strip(" .,-|:")
@@ -355,9 +392,9 @@ def _clean_title_candidate(raw: str) -> str:
         maxsplit=1,
         flags=re.IGNORECASE,
     )[0].strip(" .,-|:")
-    # Normalize "a Receptionist tor" -> "Receptionist"
+    # Normalize "a Receptionist tor" -> "Receptionist" and strip trailing "required" / dangling prepositions
     candidate = re.sub(r"^(?:a|an)\s+", "", candidate, flags=re.IGNORECASE)
-    candidate = re.sub(r"\s+(?:tor|to|for)$", "", candidate, flags=re.IGNORECASE).strip(" .,-|:/")
+    candidate = re.sub(r"\s+(?:required|wanted|tor|to|for|with|who|having)$", "", candidate, flags=re.IGNORECASE).strip(" .,-|:/")
     # If separated by " - " (e.g. "dishwasher/ kitchen helper - waiter"), replace " - " with " / " for short role lists
     if " - " in candidate and len(candidate) <= 60:
         parts = [p.strip() for p in candidate.split(" - ") if p.strip()]
@@ -367,12 +404,12 @@ def _clean_title_candidate(raw: str) -> str:
 
 
 def _infer_single_title(lines: List[str]) -> str:
-    # Filter out pure section headers and booking IDs at the top
+    # Filter out pure section headers and booking/reference IDs at the top
     meaningful = [
         ln.strip() for ln in lines[:6]
         if ln.strip()
         and not _is_non_title_line(ln)
-        and not re.match(r"^20\d{4}[\s\d,]*$", ln.strip())
+        and not _is_ref_code_line(ln)
     ]
     if not meaningful:
         return "General Vacancy"
