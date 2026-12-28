@@ -476,7 +476,10 @@ def extract_jobs_from_ad(
             field_score += 0.15
         extraction_conf = round(min(1.0, (0.5 * ad.ocr_confidence) + (0.5 * field_score)), 4)
 
-        job_id = f"job-{publication_date}-p{ad.page_number:02d}-{ad.ad_id.split('-')[-1]}-{idx:02d}"
+        # Preserve full region+split suffix (e.g. "r106-s2") so split children on the same page never collide
+        ad_suffix_match = re.search(r"-(r\d+(?:-s\d+)?)$", ad.ad_id)
+        ad_suffix = ad_suffix_match.group(1) if ad_suffix_match else ad.ad_id.split("-")[-1]
+        job_id = f"job-{publication_date}-p{ad.page_number:02d}-{ad_suffix}-{idx:02d}"
         vacancies.append(
             JobVacancy(
                 id=job_id,

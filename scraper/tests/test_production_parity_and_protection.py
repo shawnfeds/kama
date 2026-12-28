@@ -190,3 +190,32 @@ def test_legitimate_zero_job_edition_completes_cleanly(tmp_path: Path, monkeypat
     latest = json.loads((prod_data / "latest.json").read_text(encoding="utf-8"))
     assert latest["edition"]["publicationDate"] == "2026-12-28"
     assert latest["jobs"] == []
+
+
+def test_split_child_ads_on_same_page_generate_unique_job_ids():
+    from extraction.parser import extract_jobs_from_ad
+    from models import AdBlock
+
+    ad1 = AdBlock(
+        ad_id="ad-2026-12-28-p08-r106-s2",
+        page_number=8,
+        source_url="https://example.com",
+        section_heading="SITUATIONS VACANT",
+        raw_text="Wanted Nanny in Panjim. Call 9822123456.",
+        ocr_confidence=0.90,
+        review_status="confirmed",
+    )
+    ad2 = AdBlock(
+        ad_id="ad-2026-12-28-p08-r114-s2",
+        page_number=8,
+        source_url="https://example.com",
+        section_heading="SITUATIONS VACANT",
+        raw_text="Wanted Driver in Margao. Call 9822654321.",
+        ocr_confidence=0.90,
+        review_status="confirmed",
+    )
+    j1 = extract_jobs_from_ad(ad1, "2026-12-28")[0]
+    j2 = extract_jobs_from_ad(ad2, "2026-12-28")[0]
+    assert j1.id == "job-2026-12-28-p08-r106-s2-01"
+    assert j2.id == "job-2026-12-28-p08-r114-s2-01"
+    assert j1.id != j2.id
