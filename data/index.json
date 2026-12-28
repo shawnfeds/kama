@@ -1,8 +1,15 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-27T08:34:20Z",
-  "latestPublicationDate": "2026-12-27",
+  "updatedAt": "2026-12-28T05:45:04Z",
+  "latestPublicationDate": "2026-12-28",
   "editions": [
+    {
+      "publicationDate": "2026-12-28",
+      "file": "editions/2026-12-28.json",
+      "jobCount": 0,
+      "adCount": 26,
+      "status": "complete"
+    },
     {
       "publicationDate": "2026-12-27",
       "file": "editions/2026-12-27.json",
