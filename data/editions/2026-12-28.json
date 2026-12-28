@@ -1,0 +1,735 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-28T05:45:04Z",
+  "source": {
+    "name": "O Heraldo",
+    "edition": "Goa",
+    "baseUrl": "https://epaper.heraldgoa.in",
+    "editionUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/28-12-2026",
+    "redistributionMode": "metadata_with_source_link"
+  },
+  "edition": {
+    "publicationDate": "2026-12-28",
+    "editionLabel": "28-12-2026",
+    "detectedAt": "2026-12-28T05:37:41Z",
+    "processedAt": "2026-12-28T05:45:04Z",
+    "totalPages": 11,
+    "pagesProcessed": 11,
+    "jobPagesDetected": [],
+    "status": "complete"
+  },
+  "metrics": {
+    "pagesProcessed": 11,
+    "adsDetected": 26,
+    "adsClassifiedJob": 0,
+    "adsExcludedNonJob": 388,
+    "adsMarkedReview": 26,
+    "vacanciesExtracted": 0,
+    "duplicatesIdentified": 0,
+    "lowConfidenceCount": 0,
+    "errors": []
+  },
+  "advertisements": [
+    {
+      "adId": "ad-2026-12-28-p01-01",
+      "pageNumber": 1,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-28/page/1",
+      "sectionHeading": null,
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.9412,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.35,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: clerk, peon",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-28",
+      "lastSeenDate": "2026-12-28",
+      "publicationDates": [
+        "2026-12-28"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "7ddc33245ab4ae3b18caeeef"
+    },
+    {
+      "adId": "ad-2026-12-28-p03-01",
+      "pageNumber": 3,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-28/page/3",
+      "sectionHeading": "WANTED",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.9382,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.35,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Hiring intent cues (1)",
+        "Ambiguous 'wanted' without clear job role or requirements",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-28",
+      "lastSeenDate": "2026-12-28",
+      "publicationDates": [
+        "2026-12-28"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "53d6d94bd518735efc1b7f80"
+    },
+    {
+      "adId": "ad-2026-12-28-p03-02",
+      "pageNumber": 3,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-28/page/3",
+      "sectionHeading": "EMPLOYMENT",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.9223,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.5,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: finance",
+        "Employment attributes (1)",
+        "Job section heading: EMPLOYMENT",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-28",
+      "lastSeenDate": "2026-12-28",
+      "publicationDates": [
+        "2026-12-28"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "02060b5bd4eaded17a2e8114"
+    },
+    {
+      "adId": "ad-2026-12-28-p03-03",
+      "pageNumber": 3,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-28/page/3",
+      "sectionHeading": "EMPLOYMENT",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.939,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.42,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: secretary",
+        "Job section heading: EMPLOYMENT",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-28",
+      "lastSeenDate": "2026-12-28",
+      "publicationDates": [
+        "2026-12-28"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "87dc1923232537dcaf123ab2"
+    },
+    {
+      "adId": "ad-2026-12-28-p03-04",
+      "pageNumber": 3,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-28/page/3",
+      "sectionHeading": "EMPLOYMENT",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.7689,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.59,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: sales, security",
+        "Contact details present",
+        "Job section heading: EMPLOYMENT",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-28",
+      "lastSeenDate": "2026-12-28",
+      "publicationDates": [
+        "2026-12-28"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "979568e0eec85476565d6281"
+    },
+    {
+      "adId": "ad-2026-12-28-p04-01",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-28/page/4",
+      "sectionHeading": null,
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.9417,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.38,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: network",
+        "Employment attributes (1)",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-28",
+      "lastSeenDate": "2026-12-28",
+      "publicationDates": [
+        "2026-12-28"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "2bf82706fd91b69c6f1d3b69"
+    },
+    {
+      "adId": "ad-2026-12-28-p04-02",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-28/page/4",
+      "sectionHeading": null,
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8951,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.38,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: security",
+        "Employment attributes (1)",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-28",
+      "lastSeenDate": "2026-12-28",
+      "publicationDates": [
+        "2026-12-28"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "54125a075803d8ba44e64da5"
+    },
+    {
+      "adId": "ad-2026-12-28-p05-01",
+      "pageNumber": 5,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-28/page/5",
+      "sectionHeading": "WANTED",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.3895,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.35,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: site, web",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-28",
+      "lastSeenDate": "2026-12-28",
+      "publicationDates": [
+        "2026-12-28"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "4c488fbb6473aac7e4ccf736"
+    },
+    {
+      "adId": "ad-2026-12-28-p05-02",
+      "pageNumber": 5,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-28/page/5",
+      "sectionHeading": "WANTED",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.9308,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.38,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: site",
+        "Employment attributes (1)",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-28",
+      "lastSeenDate": "2026-12-28",
+      "publicationDates": [
+        "2026-12-28"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "c5d40502e4f4d3005d780780"
+    },
+    {
+      "adId": "ad-2026-12-28-p05-03",
+      "pageNumber": 5,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-28/page/5",
+      "sectionHeading": "WANTED",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8916,
+      "detectionConfidence": 0.84,
+      "classificationConfidence": 0.38,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: site",
+        "Employment attributes (1)",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-28",
+      "lastSeenDate": "2026-12-28",
+      "publicationDates": [
+        "2026-12-28"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "a719eaa82f10c8d1340afcca"
+    },
+    {
+      "adId": "ad-2026-12-28-p05-04",
+      "pageNumber": 5,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-28/page/5",
+      "sectionHeading": "WANTED",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.9368,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.38,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: principal",
+        "Employment attributes (1)",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-28",
+      "lastSeenDate": "2026-12-28",
+      "publicationDates": [
+        "2026-12-28"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "b49b78ce8290915d774369cf"
+    },
+    {
+      "adId": "ad-2026-12-28-p06-01",
+      "pageNumber": 6,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-28/page/6",
+      "sectionHeading": null,
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.9394,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.38,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: network",
+        "Employment attributes (1)",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-28",
+      "lastSeenDate": "2026-12-28",
+      "publicationDates": [
+        "2026-12-28"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "2a7ef86c510d451ec498fb77"
+    },
+    {
+      "adId": "ad-2026-12-28-p07-01",
+      "pageNumber": 7,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-28/page/7",
+      "sectionHeading": "RECRUITMENT",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.5753,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.54,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: site",
+        "Contact details present",
+        "Job section heading: RECRUITMENT",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-28",
+      "lastSeenDate": "2026-12-28",
+      "publicationDates": [
+        "2026-12-28"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "b90453aa8639f30d941576fe"
+    },
+    {
+      "adId": "ad-2026-12-28-p08-01",
+      "pageNumber": 8,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-28/page/8",
+      "sectionHeading": "STAFF REQUIRED",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.7317,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.45,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Mixed editorial/news content detected alongside recruitment text; requires review"
+      ],
+      "firstSeenDate": "2026-12-28",
+      "lastSeenDate": "2026-12-28",
+      "publicationDates": [
+        "2026-12-28"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "34257941791b839e54e7d1b9"
+    },
+    {
+      "adId": "ad-2026-12-28-p08-02",
+      "pageNumber": 8,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-28/page/8",
+      "sectionHeading": "STAFF REQUIRED",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.7898,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.45,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Mixed editorial/news content detected alongside recruitment text; requires review"
+      ],
+      "firstSeenDate": "2026-12-28",
+      "lastSeenDate": "2026-12-28",
+      "publicationDates": [
+        "2026-12-28"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "5e39d91e5c4ccb645a85f564"
+    },
+    {
+      "adId": "ad-2026-12-28-p08-03",
+      "pageNumber": 8,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-28/page/8",
+      "sectionHeading": "STAFF REQUIRED",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8674,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.42,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: medical",
+        "Job section heading: STAFF REQUIRED",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-28",
+      "lastSeenDate": "2026-12-28",
+      "publicationDates": [
+        "2026-12-28"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "f8c9e810bcc41aece12ccb1e"
+    },
+    {
+      "adId": "ad-2026-12-28-p08-04",
+      "pageNumber": 8,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-28/page/8",
+      "sectionHeading": "STAFF REQUIRED",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.948,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.42,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: security",
+        "Job section heading: STAFF REQUIRED",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-28",
+      "lastSeenDate": "2026-12-28",
+      "publicationDates": [
+        "2026-12-28"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "c7b43e67ebad49ee229ae47c"
+    },
+    {
+      "adId": "ad-2026-12-28-p09-01",
+      "pageNumber": 9,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-28/page/9",
+      "sectionHeading": "EMPLOYMENT",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.2584,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.42,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: web",
+        "Job section heading: EMPLOYMENT",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-28",
+      "lastSeenDate": "2026-12-28",
+      "publicationDates": [
+        "2026-12-28"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "87a60fc66cbe08f830fb792c"
+    },
+    {
+      "adId": "ad-2026-12-28-p09-02",
+      "pageNumber": 9,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-28/page/9",
+      "sectionHeading": "EMPLOYMENT",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.9536,
+      "detectionConfidence": 0.84,
+      "classificationConfidence": 0.42,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: security",
+        "Job section heading: EMPLOYMENT",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-28",
+      "lastSeenDate": "2026-12-28",
+      "publicationDates": [
+        "2026-12-28"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "a778c2ba3b6b876afdb092bb"
+    },
+    {
+      "adId": "ad-2026-12-28-p09-03",
+      "pageNumber": 9,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-28/page/9",
+      "sectionHeading": "EMPLOYMENT",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.5263,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.42,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: security",
+        "Job section heading: EMPLOYMENT",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-28",
+      "lastSeenDate": "2026-12-28",
+      "publicationDates": [
+        "2026-12-28"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "136cbf095a4954e114f78a06"
+    },
+    {
+      "adId": "ad-2026-12-28-p09-04",
+      "pageNumber": 9,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-28/page/9",
+      "sectionHeading": "EMPLOYMENT",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.9256,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.5,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: security",
+        "Employment attributes (1)",
+        "Job section heading: EMPLOYMENT",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-28",
+      "lastSeenDate": "2026-12-28",
+      "publicationDates": [
+        "2026-12-28"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "dbbbec10566d4cc20132d3e6"
+    },
+    {
+      "adId": "ad-2026-12-28-p09-05",
+      "pageNumber": 9,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-28/page/9",
+      "sectionHeading": "EMPLOYMENT",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.9229,
+      "detectionConfidence": 0.84,
+      "classificationConfidence": 0.5,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: security",
+        "Employment attributes (1)",
+        "Job section heading: EMPLOYMENT",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-28",
+      "lastSeenDate": "2026-12-28",
+      "publicationDates": [
+        "2026-12-28"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "2034d363946b7796358e2b19"
+    },
+    {
+      "adId": "ad-2026-12-28-p10-01",
+      "pageNumber": 10,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-28/page/10",
+      "sectionHeading": null,
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8592,
+      "detectionConfidence": 0.84,
+      "classificationConfidence": 0.46,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: secretary",
+        "Employment attributes (2)",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-28",
+      "lastSeenDate": "2026-12-28",
+      "publicationDates": [
+        "2026-12-28"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "2123efd9fd805086e04a1694"
+    },
+    {
+      "adId": "ad-2026-12-28-p10-02",
+      "pageNumber": 10,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-28/page/10",
+      "sectionHeading": null,
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.813,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.38,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: secretary",
+        "Employment attributes (1)",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-28",
+      "lastSeenDate": "2026-12-28",
+      "publicationDates": [
+        "2026-12-28"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "34575ec0e2e66eb9227f0001"
+    },
+    {
+      "adId": "ad-2026-12-28-p10-03",
+      "pageNumber": 10,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-28/page/10",
+      "sectionHeading": null,
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8923,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.38,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: secretary",
+        "Employment attributes (1)",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-28",
+      "lastSeenDate": "2026-12-28",
+      "publicationDates": [
+        "2026-12-28"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "25912f273169b88842691038"
+    },
+    {
+      "adId": "ad-2026-12-28-p10-04",
+      "pageNumber": 10,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-28/page/10",
+      "sectionHeading": null,
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8254,
+      "detectionConfidence": 0.84,
+      "classificationConfidence": 0.35,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: secretary, teacher",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-28",
+      "lastSeenDate": "2026-12-28",
+      "publicationDates": [
+        "2026-12-28"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "79126575df68ecd53e097509"
+    }
+  ],
+  "jobs": []
+}
