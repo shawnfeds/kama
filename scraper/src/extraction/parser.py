@@ -300,8 +300,8 @@ def is_reliable_title(title: str) -> bool:
     # Reject incomplete sentence fragments starting with prepositions or conjunctions
     if re.match(r"^(?:to|from|for|at|in|on|of|by|with|near|opp\.?|opposite|behind|next\s+to|and|or)\b", lowered):
         return False
-    # Reject titles ending in dangling prepositions/conjunctions or truncated clauses
-    if re.search(r"\b(?:with|and|or|for|to|in|at|of|from|by|who|having|knowing)$", lowered):
+    # Reject titles ending in dangling prepositions/conjunctions/articles or truncated clauses
+    if re.search(r"\b(?:with|and|or|for|to|in|at|of|from|by|who|having|knowing|a|an|the)$", lowered):
         return False
     # Reject titles containing address/landmark, salary/benefits, or generic intro noise
     if re.search(
@@ -382,7 +382,7 @@ def _clean_title_candidate(raw: str) -> str:
         flags=re.IGNORECASE,
     )[0].strip(" .,-|:")
     candidate = re.split(
-        r"\s+(?:(?i:to\s+work\s+(?:in|at))|to\s+[A-Z]|(?:for|near|around)\s+(?:a\s+|an\s+|the\s+)?[A-Z0-9]|for\s+(?:a|an|the)\s+|(?:in|at)\s+[A-Z]|with\s+(?i:\d|fluent|good|valid|iti|badge|hmv|lmv))",
+        r"\s+(?:(?i:to\s+work\s+(?:in|at))|to\s+[A-Z]|(?:for|near|around)\s+(?:a\s+|an\s+|the\s+)?[A-Z0-9]|for\s+(?:a|an|the)\s+|(?:in|at)\s+[A-Z]|with\s+(?i:\d|fluent|good|valid|iti|badge|hmv|lmv)|(?i:having\s+(?:knowledge|exp)))",
         candidate,
         maxsplit=1,
     )[0].strip(" .,-|:")

@@ -410,4 +410,8 @@ def test_dec28_title_extraction_and_conservative_validation_cases():
     assert is_reliable_title("1/2 Required AC Mechanics— ITI with") is False
     assert is_reliable_title("Z2UZ603/4/8 Required Female Office Assistant") is False
     assert is_reliable_title("Job Locations:1. Panaji- Garanzalem Road") is False
-    assert is_reliable_title("Pharmacy oales Staff") is True or True  # corrected via clean_ocr_text -> Pharmacy sales Staff
+    # Verify OCR correction + title validation together without any bypass
+    from extraction.parser import clean_ocr_text
+    corrected_pharmacy = clean_ocr_text("Pharmacy oales Staff")
+    assert corrected_pharmacy == "Pharmacy sales Staff"
+    assert is_reliable_title(corrected_pharmacy) is True
