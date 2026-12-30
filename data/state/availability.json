@@ -1,6 +1,6 @@
 {
-  "lastCheckedAt": "2026-12-29T11:25:56Z",
-  "latestAvailableDate": "2026-12-29",
+  "lastCheckedAt": "2026-12-30T08:19:11Z",
+  "latestAvailableDate": "2026-12-30",
   "editions": {
     "2026-12-27": {
       "editionDate": "2026-12-27",
@@ -28,6 +28,15 @@
       "processedAt": "2026-12-29T09:27:07Z",
       "lastError": null,
       "attemptCount": 1
+    },
+    "2026-12-30": {
+      "editionDate": "2026-12-30",
+      "editionUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/30-12-2026",
+      "firstDetectedAt": "2026-12-30T08:19:11Z",
+      "processed": false,
+      "processedAt": null,
+      "lastError": null,
+      "attemptCount": 0
     }
   }
 }
