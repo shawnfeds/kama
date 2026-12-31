@@ -1,348 +1,155 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-30T09:17:17Z",
+  "generatedAt": "2026-12-31T09:16:06Z",
   "source": {
     "name": "O Heraldo",
     "edition": "Goa",
     "baseUrl": "https://epaper.heraldgoa.in",
-    "editionUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/30-12-2026",
+    "editionUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/31-12-2026",
     "redistributionMode": "metadata_with_source_link"
   },
   "edition": {
-    "publicationDate": "2026-12-30",
-    "editionLabel": "30-12-2026",
-    "detectedAt": "2026-12-30T08:19:11Z",
-    "processedAt": "2026-12-30T09:17:17Z",
-    "totalPages": 15,
-    "pagesProcessed": 15,
+    "publicationDate": "2026-12-31",
+    "editionLabel": "31-12-2026",
+    "detectedAt": "2026-12-31T08:21:57Z",
+    "processedAt": "2026-12-31T09:16:06Z",
+    "totalPages": 13,
+    "pagesProcessed": 13,
     "jobPagesDetected": [
       4
     ],
     "status": "complete"
   },
   "metrics": {
-    "pagesProcessed": 15,
-    "adsDetected": 70,
-    "adsClassifiedJob": 28,
-    "adsExcludedNonJob": 641,
-    "adsMarkedReview": 42,
-    "vacanciesExtracted": 25,
-    "duplicatesIdentified": 20,
+    "pagesProcessed": 13,
+    "adsDetected": 85,
+    "adsClassifiedJob": 37,
+    "adsExcludedNonJob": 633,
+    "adsMarkedReview": 48,
+    "vacanciesExtracted": 26,
+    "duplicatesIdentified": 13,
     "lowConfidenceCount": 0,
     "errors": []
   },
   "advertisements": [
     {
-      "adId": "ad-2026-12-30-p02-r001",
-      "pageNumber": 2,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/2",
-      "sectionHeading": "RECRUITMENT",
+      "adId": "ad-2026-12-31-p01-r007",
+      "pageNumber": 1,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/1",
+      "sectionHeading": null,
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.8555,
-      "detectionConfidence": 0.84,
-      "classificationConfidence": 0.42,
-      "extractionConfidence": 0.0,
-      "adCategory": "uncertain_review",
-      "reviewStatus": "review_required",
-      "classificationReasons": [
-        "Job roles matched: couple",
-        "Job section heading: RECRUITMENT",
-        "Below confirmation threshold; marked for review"
-      ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1,
-      "fingerprint": "449d566a757274080e1f9952"
-    },
-    {
-      "adId": "ad-2026-12-30-p02-r002",
-      "pageNumber": 2,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/2",
-      "sectionHeading": "RECRUITMENT",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.9393,
-      "detectionConfidence": 0.84,
-      "classificationConfidence": 0.42,
-      "extractionConfidence": 0.0,
-      "adCategory": "uncertain_review",
-      "reviewStatus": "review_required",
-      "classificationReasons": [
-        "Job roles matched: couple",
-        "Job section heading: RECRUITMENT",
-        "Below confirmation threshold; marked for review"
-      ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1,
-      "fingerprint": "5466f81f14f96fbfee6f3649"
-    },
-    {
-      "adId": "ad-2026-12-30-p02-r005",
-      "pageNumber": 2,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/2",
-      "sectionHeading": "RECRUITMENT",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.8665,
-      "detectionConfidence": 0.84,
-      "classificationConfidence": 0.5,
-      "extractionConfidence": 0.0,
-      "adCategory": "uncertain_review",
-      "reviewStatus": "review_required",
-      "classificationReasons": [
-        "Job roles matched: couple",
-        "Employment attributes (1)",
-        "Job section heading: RECRUITMENT",
-        "Below confirmation threshold; marked for review"
-      ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1,
-      "fingerprint": "da9e5e544f311d3cb495c27d"
-    },
-    {
-      "adId": "ad-2026-12-30-p02-r027",
-      "pageNumber": 2,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/2",
-      "sectionHeading": "RECRUITMENT",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.9435,
+      "ocrConfidence": 0.9502,
       "detectionConfidence": 0.9,
-      "classificationConfidence": 0.42,
+      "classificationConfidence": 0.51,
       "extractionConfidence": 0.0,
       "adCategory": "uncertain_review",
       "reviewStatus": "review_required",
       "classificationReasons": [
-        "Job roles matched: couple",
-        "Job section heading: RECRUITMENT",
+        "Job roles matched: doctor, medical",
+        "Employment attributes (2)",
         "Below confirmation threshold; marked for review"
       ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-31"
       ],
       "occurrenceCount": 1,
-      "fingerprint": "d96fca08f0ae0bd48b42eed6"
+      "fingerprint": "b5614a678411cf4b3d6f236f"
     },
     {
-      "adId": "ad-2026-12-30-p02-r029",
-      "pageNumber": 2,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/2",
-      "sectionHeading": "RECRUITMENT",
+      "adId": "ad-2026-12-31-p01-r020",
+      "pageNumber": 1,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/1",
+      "sectionHeading": null,
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.9143,
+      "ocrConfidence": 0.9071,
       "detectionConfidence": 0.9,
-      "classificationConfidence": 0.42,
+      "classificationConfidence": 0.51,
       "extractionConfidence": 0.0,
       "adCategory": "uncertain_review",
       "reviewStatus": "review_required",
       "classificationReasons": [
-        "Job roles matched: couple",
-        "Job section heading: RECRUITMENT",
+        "Job roles matched: doctor, medical",
+        "Employment attributes (2)",
         "Below confirmation threshold; marked for review"
       ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-31"
       ],
       "occurrenceCount": 1,
-      "fingerprint": "e7b3c9523d29e735ed693072"
+      "fingerprint": "48f510affe84c7b544863f9b"
     },
     {
-      "adId": "ad-2026-12-30-p02-r074",
+      "adId": "ad-2026-12-31-p02-r019",
       "pageNumber": 2,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/2",
-      "sectionHeading": "RECRUITMENT",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.9379,
-      "detectionConfidence": 0.9,
-      "classificationConfidence": 0.58,
-      "extractionConfidence": 0.0,
-      "adCategory": "uncertain_review",
-      "reviewStatus": "review_required",
-      "classificationReasons": [
-        "Hiring intent cues (1)",
-        "Employment attributes (1)",
-        "Job section heading: RECRUITMENT",
-        "Below confirmation threshold; marked for review"
-      ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1,
-      "fingerprint": "1b5b39d31afbaa3e02e80559"
-    },
-    {
-      "adId": "ad-2026-12-30-p02-r077",
-      "pageNumber": 2,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/2",
-      "sectionHeading": "RECRUITMENT",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.9411,
-      "detectionConfidence": 0.9,
-      "classificationConfidence": 0.5,
-      "extractionConfidence": 0.0,
-      "adCategory": "uncertain_review",
-      "reviewStatus": "review_required",
-      "classificationReasons": [
-        "Job roles matched: doctor",
-        "Employment attributes (1)",
-        "Job section heading: RECRUITMENT",
-        "Below confirmation threshold; marked for review"
-      ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1,
-      "fingerprint": "fa1b29486e9809a38f4a848e"
-    },
-    {
-      "adId": "ad-2026-12-30-p04-r012",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/2",
       "sectionHeading": "WANTED",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.8596,
-      "detectionConfidence": 0.86,
-      "classificationConfidence": 0.8,
-      "extractionConfidence": 0.8048,
-      "adCategory": "job_vacancy",
-      "reviewStatus": "confirmed",
+      "ocrConfidence": 0.8688,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.46,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
       "classificationReasons": [
         "Hiring intent cues (1)",
-        "Job roles matched: manager",
-        "Contact details present"
-      ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1,
-      "fingerprint": "23ccd7ca6c6fb34b3879e7ba"
-    },
-    {
-      "adId": "ad-2026-12-30-p04-r014",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "sectionHeading": "STAFF REQUIRED",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.8996,
-      "detectionConfidence": 0.86,
-      "classificationConfidence": 0.54,
-      "extractionConfidence": 0.0,
-      "adCategory": "uncertain_review",
-      "reviewStatus": "review_required",
-      "classificationReasons": [
-        "Job roles matched: sales",
-        "Contact details present",
-        "Job section heading: STAFF REQUIRED",
+        "Employment attributes (1)",
         "Below confirmation threshold; marked for review"
       ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-31"
       ],
       "occurrenceCount": 1,
-      "fingerprint": "188181d58c62a344d948d7c6"
+      "fingerprint": "7c3e6e762dcad71da98ae905"
     },
     {
-      "adId": "ad-2026-12-30-p04-r074",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "sectionHeading": "STAFF REQUIRED",
+      "adId": "ad-2026-12-31-p03-r022",
+      "pageNumber": 3,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/3",
+      "sectionHeading": null,
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.868,
-      "detectionConfidence": 0.82,
-      "classificationConfidence": 0.42,
-      "extractionConfidence": 0.0,
-      "adCategory": "uncertain_review",
-      "reviewStatus": "review_required",
-      "classificationReasons": [
-        "Job roles matched: security",
-        "Job section heading: STAFF REQUIRED",
-        "Below confirmation threshold; marked for review"
-      ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1,
-      "fingerprint": "5c7bc9a4b0702779855e3b61"
-    },
-    {
-      "adId": "ad-2026-12-30-p04-r075",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "sectionHeading": "STAFF REQUIRED",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.756,
-      "detectionConfidence": 0.82,
-      "classificationConfidence": 0.42,
+      "ocrConfidence": 0.9448,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.38,
       "extractionConfidence": 0.0,
       "adCategory": "uncertain_review",
       "reviewStatus": "review_required",
       "classificationReasons": [
         "Job roles matched: site",
-        "Job section heading: STAFF REQUIRED",
+        "Employment attributes (1)",
         "Below confirmation threshold; marked for review"
       ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-31"
       ],
       "occurrenceCount": 1,
-      "fingerprint": "5b6dac586b7052e3f2ffefb6"
+      "fingerprint": "e100bb40529087f579bb2e7b"
     },
     {
-      "adId": "ad-2026-12-30-p04-r090",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "sectionHeading": "STAFF REQUIRED",
+      "adId": "ad-2026-12-31-p03-r053",
+      "pageNumber": 3,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/3",
+      "sectionHeading": null,
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.3175,
-      "detectionConfidence": 0.82,
+      "ocrConfidence": 0.4075,
+      "detectionConfidence": 0.84,
       "classificationConfidence": 0.15,
       "extractionConfidence": 0.0,
       "adCategory": "uncertain_review",
@@ -350,23 +157,106 @@
       "classificationReasons": [
         "Insufficient text for reliable classification"
       ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-31"
       ],
       "occurrenceCount": 1,
-      "fingerprint": "1de4845cd81b200cc68c2266"
+      "fingerprint": "54e7817627b3861600bd6013"
     },
     {
-      "adId": "ad-2026-12-30-p04-r100",
+      "adId": "ad-2026-12-31-p04-r004",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "SITUATIONS VACANT",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8474,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.54,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: couple",
+        "Contact details present",
+        "Job section heading: SITUATIONS VACANT",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "2ddf5e56d324897c8a5426ab"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r019",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "SITUATIONS VACANT",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.812,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.58,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Hiring intent cues (1)",
+        "Employment attributes (1)",
+        "Job section heading: SITUATIONS VACANT",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "d106f9ffd5046360f63145c4"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r027",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "sectionHeading": "WANTED",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.8933,
+      "ocrConfidence": 0.8929,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.35,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Hiring intent cues (1)",
+        "Ambiguous 'wanted' without clear job role or requirements",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "e171cc9ab6edc8ee8432548b"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r051",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "WANTED",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8073,
       "detectionConfidence": 0.82,
       "classificationConfidence": 0.35,
       "extractionConfidence": 0.0,
@@ -379,199 +269,84 @@
         "Below confirmation threshold; marked for review"
       ],
       "firstSeenDate": "2026-12-27",
-      "lastSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
         "2026-12-27",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
-      "occurrenceCount": 2,
+      "occurrenceCount": 3,
       "fingerprint": "9e1dd83bfdc6ddcf0f23e266"
     },
     {
-      "adId": "ad-2026-12-30-p04-r102",
+      "adId": "ad-2026-12-31-p04-r057",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "sectionHeading": "WANTED",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.8526,
+      "ocrConfidence": 0.7831,
       "detectionConfidence": 0.82,
-      "classificationConfidence": 0.35,
+      "classificationConfidence": 0.42,
       "extractionConfidence": 0.0,
       "adCategory": "uncertain_review",
       "reviewStatus": "review_required",
       "classificationReasons": [
-        "Hiring intent cues (1)",
+        "Job roles matched: helper",
         "Contact details present",
-        "Ambiguous 'wanted' without clear job role or requirements",
         "Below confirmation threshold; marked for review"
       ],
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-29",
-        "2026-12-30"
-      ],
-      "occurrenceCount": 2,
-      "fingerprint": "066c74a1abcca25359487b49"
-    },
-    {
-      "adId": "ad-2026-12-30-p04-r106",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "sectionHeading": "URGENTLY REQUIRED",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.8662,
-      "detectionConfidence": 0.82,
-      "classificationConfidence": 0.99,
-      "extractionConfidence": 0.8081,
-      "adCategory": "job_vacancy",
-      "reviewStatus": "confirmed",
-      "classificationReasons": [
-        "Hiring intent cues (1)",
-        "Job roles matched: sales",
-        "Employment attributes (2)",
-        "Contact details present",
-        "Job section heading: URGENTLY REQUIRED"
-      ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1,
-      "fingerprint": "a6cec17ab7f57738ca2899a7"
-    },
-    {
-      "adId": "ad-2026-12-30-p04-r107",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "sectionHeading": "WANTED",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.8458,
-      "detectionConfidence": 0.82,
-      "classificationConfidence": 0.93,
-      "extractionConfidence": 0.0,
-      "adCategory": "job_vacancy",
-      "reviewStatus": "confirmed",
-      "classificationReasons": [
-        "Hiring intent cues (1)",
-        "Job roles matched: driver, helper",
-        "Employment attributes (1)",
-        "Contact details present"
-      ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1,
-      "fingerprint": "3dc5960b622d179a6ceb0e79"
-    },
-    {
-      "adId": "ad-2026-12-30-p04-r109",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "sectionHeading": "WANTED",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.9161,
-      "detectionConfidence": 0.82,
-      "classificationConfidence": 0.8,
-      "extractionConfidence": 0.7581,
-      "adCategory": "job_vacancy",
-      "reviewStatus": "confirmed",
-      "classificationReasons": [
-        "Hiring intent cues (1)",
-        "Job roles matched: helper",
-        "Contact details present"
-      ],
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-29",
-        "2026-12-30"
-      ],
-      "occurrenceCount": 2,
-      "fingerprint": "15d64c991c7e72291be0b163"
-    },
-    {
-      "adId": "ad-2026-12-30-p04-r110-s1",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "sectionHeading": "STAFF REQUIRED",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.9133,
-      "detectionConfidence": 0.82,
-      "classificationConfidence": 0.99,
-      "extractionConfidence": 0.9066,
-      "adCategory": "job_vacancy",
-      "reviewStatus": "confirmed",
-      "classificationReasons": [
-        "Hiring intent cues (1)",
-        "Job roles matched: civil, engineer",
-        "Employment attributes (1)",
-        "Contact details present",
-        "Job section heading: STAFF REQUIRED"
-      ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1,
-      "fingerprint": "a5f13e3a23c46d639a146ba3"
-    },
-    {
-      "adId": "ad-2026-12-30-p04-r110-s2",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "sectionHeading": "STAFF REQUIRED",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.9133,
-      "detectionConfidence": 0.82,
-      "classificationConfidence": 0.97,
-      "extractionConfidence": 0.8317,
-      "adCategory": "job_vacancy",
-      "reviewStatus": "confirmed",
-      "classificationReasons": [
-        "Hiring intent cues (1)",
-        "Job roles matched: marketing, sales",
-        "Contact details present",
-        "Job section heading: STAFF REQUIRED"
-      ],
       "firstSeenDate": "2026-12-27",
-      "lastSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
         "2026-12-27",
-        "2026-12-29",
-        "2026-12-30"
+        "2026-12-31"
       ],
-      "occurrenceCount": 3,
-      "fingerprint": "bb3765d16c77c2715ff80ace"
+      "occurrenceCount": 2,
+      "fingerprint": "74f3722e7a3c01740080167e"
     },
     {
-      "adId": "ad-2026-12-30-p04-r111",
+      "adId": "ad-2026-12-31-p04-r058",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "SITUATIONS VACANT",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8422,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.99,
+      "extractionConfidence": 0.8711,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "classificationReasons": [
+        "Hiring intent cues (1)",
+        "Job roles matched: civil, engineer, marketing, sales",
+        "Employment attributes (1)",
+        "Contact details present",
+        "Job section heading: SITUATIONS VACANT"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "19705d9246d70bca2b8b6b55"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r059",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "sectionHeading": "HIRING",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.8321,
+      "ocrConfidence": 0.8258,
       "detectionConfidence": 0.82,
       "classificationConfidence": 0.97,
-      "extractionConfidence": 0.841,
+      "extractionConfidence": 0.8379,
       "adCategory": "job_vacancy",
       "reviewStatus": "confirmed",
       "classificationReasons": [
@@ -581,26 +356,27 @@
         "Job section heading: HIRING"
       ],
       "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
-      "occurrenceCount": 2,
+      "occurrenceCount": 3,
       "fingerprint": "6f9be74c695051a4061d56e4"
     },
     {
-      "adId": "ad-2026-12-30-p04-r112",
+      "adId": "ad-2026-12-31-p04-r060",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "sectionHeading": "WANTED",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.898,
+      "ocrConfidence": 0.8519,
       "detectionConfidence": 0.82,
       "classificationConfidence": 0.99,
-      "extractionConfidence": 0.899,
+      "extractionConfidence": 0.876,
       "adCategory": "job_vacancy",
       "reviewStatus": "confirmed",
       "classificationReasons": [
@@ -610,83 +386,83 @@
         "Contact details present"
       ],
       "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
-      "occurrenceCount": 2,
+      "occurrenceCount": 3,
       "fingerprint": "96bc859b451b761177b4f77d"
     },
     {
-      "adId": "ad-2026-12-30-p04-r113",
+      "adId": "ad-2026-12-31-p04-r061-s1",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "sectionHeading": "STAFF REQUIRED",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.7996,
-      "detectionConfidence": 0.82,
-      "classificationConfidence": 0.99,
-      "extractionConfidence": 0.8498,
-      "adCategory": "job_vacancy",
-      "reviewStatus": "confirmed",
-      "classificationReasons": [
-        "Hiring intent cues (1)",
-        "Job roles matched: admin, maintenance",
-        "Employment attributes (2)",
-        "Contact details present",
-        "Job section heading: STAFF REQUIRED"
-      ],
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-29",
-        "2026-12-30"
-      ],
-      "occurrenceCount": 2,
-      "fingerprint": "4a027d4844d6b12300b3f9fb"
-    },
-    {
-      "adId": "ad-2026-12-30-p04-r114",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "sectionHeading": "WANTED",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.9206,
+      "ocrConfidence": 0.8563,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.88,
+      "extractionConfidence": 0.8032,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "classificationReasons": [
+        "Hiring intent cues (1)",
+        "Job roles matched: driver",
+        "Employment attributes (1)",
+        "Contact details present"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "23cb647d4a35deba65a3117a"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r061-s2",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "WANTED",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8563,
       "detectionConfidence": 0.82,
       "classificationConfidence": 0.85,
-      "extractionConfidence": 0.8353,
+      "extractionConfidence": 0.8032,
       "adCategory": "job_vacancy",
       "reviewStatus": "confirmed",
       "classificationReasons": [
         "Hiring intent cues (1)",
-        "Job roles matched: dishwasher, helper, kitchen helper",
+        "Job roles matched: chef, dishwasher, helper, kitchen helper",
         "Contact details present"
       ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-29",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-29",
+        "2026-12-31"
       ],
-      "occurrenceCount": 1,
-      "fingerprint": "ef2e77d8b6177332529d63b0"
+      "occurrenceCount": 2,
+      "fingerprint": "be76e25c2601873a86430faa"
     },
     {
-      "adId": "ad-2026-12-30-p04-r115",
+      "adId": "ad-2026-12-31-p04-r062",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "sectionHeading": "WANTED",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.9226,
+      "ocrConfidence": 0.85,
       "detectionConfidence": 0.82,
       "classificationConfidence": 0.66,
-      "extractionConfidence": 0.7613,
+      "extractionConfidence": 0.8,
       "adCategory": "job_vacancy",
       "reviewStatus": "confirmed",
       "classificationReasons": [
@@ -694,23 +470,23 @@
         "Employment attributes (2)",
         "Contact details present"
       ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-31"
       ],
       "occurrenceCount": 1,
-      "fingerprint": "03e3da33b1e31799bbcacdd8"
+      "fingerprint": "1452020975ff482ab0a5d9e2"
     },
     {
-      "adId": "ad-2026-12-30-p04-r116",
+      "adId": "ad-2026-12-31-p04-r063",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "sectionHeading": "WANTED",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.8942,
+      "ocrConfidence": 0.8363,
       "detectionConfidence": 0.82,
       "classificationConfidence": 0.58,
       "extractionConfidence": 0.0,
@@ -723,25 +499,26 @@
         "Below confirmation threshold; marked for review"
       ],
       "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
-      "occurrenceCount": 1,
+      "occurrenceCount": 2,
       "fingerprint": "35afcad3f4353b8e2c8a3d0a"
     },
     {
-      "adId": "ad-2026-12-30-p04-r117",
+      "adId": "ad-2026-12-31-p04-r064",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "sectionHeading": "WANTED",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.8945,
+      "ocrConfidence": 0.8218,
       "detectionConfidence": 0.82,
       "classificationConfidence": 0.96,
-      "extractionConfidence": 0.8972,
+      "extractionConfidence": 0.8609,
       "adCategory": "job_vacancy",
       "reviewStatus": "confirmed",
       "classificationReasons": [
@@ -750,454 +527,281 @@
         "Employment attributes (2)",
         "Contact details present"
       ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-31"
       ],
       "occurrenceCount": 1,
-      "fingerprint": "9c754e7c98f6af51c4cfac21"
+      "fingerprint": "8f2044e03ba29ca850d737ba"
     },
     {
-      "adId": "ad-2026-12-30-p04-r118",
+      "adId": "ad-2026-12-31-p04-r065",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "sectionHeading": "WANTED",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.893,
+      "ocrConfidence": 0.7847,
       "detectionConfidence": 0.82,
-      "classificationConfidence": 0.93,
-      "extractionConfidence": 0.0,
+      "classificationConfidence": 0.88,
+      "extractionConfidence": 0.8423,
       "adCategory": "job_vacancy",
       "reviewStatus": "confirmed",
       "classificationReasons": [
         "Hiring intent cues (1)",
-        "Job roles matched: driver, office assistant, sales",
+        "Job roles matched: office assistant",
         "Employment attributes (1)",
         "Contact details present"
       ],
       "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
-      "occurrenceCount": 1,
+      "occurrenceCount": 2,
       "fingerprint": "679a50da5ab4fefb155e9eae"
     },
     {
-      "adId": "ad-2026-12-30-p04-r119",
+      "adId": "ad-2026-12-31-p04-r066",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "sectionHeading": "WANTED",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "SITUATIONS VACANT",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.934,
-      "detectionConfidence": 0.82,
-      "classificationConfidence": 0.93,
-      "extractionConfidence": 0.917,
-      "adCategory": "job_vacancy",
-      "reviewStatus": "confirmed",
-      "classificationReasons": [
-        "Hiring intent cues (1)",
-        "Job roles matched: accounts, tally",
-        "Employment attributes (1)",
-        "Contact details present"
-      ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1,
-      "fingerprint": "d67d1c226c33a75d76805702"
-    },
-    {
-      "adId": "ad-2026-12-30-p04-r121-s1",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "sectionHeading": "WANTED",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.9182,
-      "detectionConfidence": 0.82,
-      "classificationConfidence": 0.8,
-      "extractionConfidence": 0.8341,
-      "adCategory": "job_vacancy",
-      "reviewStatus": "confirmed",
-      "classificationReasons": [
-        "Hiring intent cues (1)",
-        "Job roles matched: front office",
-        "Contact details present"
-      ],
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-29",
-        "2026-12-30"
-      ],
-      "occurrenceCount": 2,
-      "fingerprint": "f52e15a3c4733d947b8b41b9"
-    },
-    {
-      "adId": "ad-2026-12-30-p04-r121-s2",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "sectionHeading": "URGENTLY REQUIRED",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.9182,
-      "detectionConfidence": 0.82,
-      "classificationConfidence": 0.97,
-      "extractionConfidence": 0.7591,
-      "adCategory": "job_vacancy",
-      "reviewStatus": "confirmed",
-      "classificationReasons": [
-        "Hiring intent cues (1)",
-        "Job roles matched: field officer, security, security guard, supervisor",
-        "Contact details present",
-        "Job section heading: URGENTLY REQUIRED"
-      ],
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-29",
-        "2026-12-30"
-      ],
-      "occurrenceCount": 2,
-      "fingerprint": "bedc6ea3c775aa316975b7ce"
-    },
-    {
-      "adId": "ad-2026-12-30-p04-r123",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "sectionHeading": "STAFF REQUIRED",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.9304,
-      "detectionConfidence": 0.82,
-      "classificationConfidence": 0.67,
-      "extractionConfidence": 0.9152,
-      "adCategory": "job_vacancy",
-      "reviewStatus": "confirmed",
-      "classificationReasons": [
-        "Job roles matched: driver, office assistant",
-        "Employment attributes (1)",
-        "Contact details present",
-        "Job section heading: STAFF REQUIRED"
-      ],
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-29",
-        "2026-12-30"
-      ],
-      "occurrenceCount": 2,
-      "fingerprint": "96302b2fbeed7660952ca528"
-    },
-    {
-      "adId": "ad-2026-12-30-p04-r124",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "sectionHeading": "STAFF REQUIRED",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.8438,
-      "detectionConfidence": 0.84,
-      "classificationConfidence": 0.42,
-      "extractionConfidence": 0.0,
-      "adCategory": "uncertain_review",
-      "reviewStatus": "review_required",
-      "classificationReasons": [
-        "Job roles matched: driver",
-        "Job section heading: STAFF REQUIRED",
-        "Low OCR coherence; high symbol/noise ratio",
-        "Below confirmation threshold; marked for review"
-      ],
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-29",
-        "2026-12-30"
-      ],
-      "occurrenceCount": 2,
-      "fingerprint": "8128d3daad8bd7f0c166e2f9"
-    },
-    {
-      "adId": "ad-2026-12-30-p04-r127",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "sectionHeading": "STAFF REQUIRED",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.8271,
+      "ocrConfidence": 0.7878,
       "detectionConfidence": 0.82,
       "classificationConfidence": 0.7,
-      "extractionConfidence": 0.8385,
+      "extractionConfidence": 0.8189,
       "adCategory": "job_vacancy",
       "reviewStatus": "confirmed",
       "classificationReasons": [
         "Job roles matched: cook",
         "Employment attributes (2)",
         "Contact details present",
-        "Job section heading: STAFF REQUIRED"
+        "Job section heading: SITUATIONS VACANT"
       ],
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-29",
-        "2026-12-30"
+        "2026-12-31"
       ],
-      "occurrenceCount": 2,
-      "fingerprint": "2db546d58525faea369b9e2a"
+      "occurrenceCount": 1,
+      "fingerprint": "be88c9776e4e46e223b45ecd"
     },
     {
-      "adId": "ad-2026-12-30-p04-r131",
+      "adId": "ad-2026-12-31-p04-r067",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "sectionHeading": "STAFF REQUIRED",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "SITUATIONS VACANT",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.914,
+      "ocrConfidence": 0.9379,
       "detectionConfidence": 0.82,
       "classificationConfidence": 0.92,
-      "extractionConfidence": 0.832,
+      "extractionConfidence": 0.769,
       "adCategory": "job_vacancy",
       "reviewStatus": "confirmed",
       "classificationReasons": [
         "Hiring intent cues (1)",
         "Job roles matched: driver",
         "Contact details present",
-        "Job section heading: STAFF REQUIRED"
+        "Job section heading: SITUATIONS VACANT"
       ],
       "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
-      "occurrenceCount": 2,
-      "fingerprint": "43e89b72913be0310abf3895"
-    },
-    {
-      "adId": "ad-2026-12-30-p04-r132",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "sectionHeading": "STAFF REQUIRED",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.8689,
-      "detectionConfidence": 0.84,
-      "classificationConfidence": 0.62,
-      "extractionConfidence": 0.0,
-      "adCategory": "job_vacancy",
-      "reviewStatus": "review_required",
-      "classificationReasons": [
-        "Job roles matched: caretaker",
-        "Employment attributes (1)",
-        "Contact details present",
-        "Job section heading: STAFF REQUIRED"
-      ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1,
-      "fingerprint": "0d4a7cac80c02316d8f332ec"
-    },
-    {
-      "adId": "ad-2026-12-30-p04-r133-s1",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "sectionHeading": "STAFF REQUIRED",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.9145,
-      "detectionConfidence": 0.82,
-      "classificationConfidence": 0.97,
-      "extractionConfidence": 0.7572,
-      "adCategory": "job_vacancy",
-      "reviewStatus": "confirmed",
-      "classificationReasons": [
-        "Hiring intent cues (1)",
-        "Job roles matched: driver, housekeeping",
-        "Contact details present",
-        "Job section heading: STAFF REQUIRED"
-      ],
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-29",
-        "2026-12-30"
-      ],
-      "occurrenceCount": 2,
+      "occurrenceCount": 3,
       "fingerprint": "997fef13ca5de5f596eb21e7"
     },
     {
-      "adId": "ad-2026-12-30-p04-r133-s2",
+      "adId": "ad-2026-12-31-p04-r068",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "SITUATIONS VACANT",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.7808,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.67,
+      "extractionConfidence": 0.8404,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "classificationReasons": [
+        "Job roles matched: office assistant, tally",
+        "Employment attributes (1)",
+        "Contact details present",
+        "Job section heading: SITUATIONS VACANT"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "99815c13ad6e0a693865fc46"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r069",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "sectionHeading": "WANTED",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.9145,
+      "ocrConfidence": 0.9058,
       "detectionConfidence": 0.82,
-      "classificationConfidence": 0.93,
-      "extractionConfidence": 0.9073,
-      "adCategory": "job_vacancy",
-      "reviewStatus": "confirmed",
+      "classificationConfidence": 0.58,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
       "classificationReasons": [
         "Hiring intent cues (1)",
-        "Job roles matched: security, security guard",
         "Employment attributes (1)",
-        "Contact details present"
+        "Contact details present",
+        "Below confirmation threshold; marked for review"
       ],
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-29",
-        "2026-12-30"
+        "2026-12-31"
       ],
-      "occurrenceCount": 2,
-      "fingerprint": "22aa083a0e72262f10330ba5"
+      "occurrenceCount": 1,
+      "fingerprint": "e69ded7775c7e94db589effa"
     },
     {
-      "adId": "ad-2026-12-30-p04-r135",
+      "adId": "ad-2026-12-31-p04-r070",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "sectionHeading": "STAFF REQUIRED",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "SITUATIONS VACANT",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.8729,
+      "ocrConfidence": 0.8428,
       "detectionConfidence": 0.82,
-      "classificationConfidence": 0.75,
-      "extractionConfidence": 0.8115,
-      "adCategory": "job_vacancy",
-      "reviewStatus": "confirmed",
+      "classificationConfidence": 0.54,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
       "classificationReasons": [
-        "Job roles matched: cashier, medical, waiter",
-        "Employment attributes (2)",
+        "Job roles matched: medical",
         "Contact details present",
-        "Job section heading: STAFF REQUIRED"
+        "Job section heading: SITUATIONS VACANT",
+        "Below confirmation threshold; marked for review"
       ],
       "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
-      "occurrenceCount": 2,
+      "occurrenceCount": 3,
       "fingerprint": "20315034cdaa42de6d527d7a"
     },
     {
-      "adId": "ad-2026-12-30-p04-r136-s1",
+      "adId": "ad-2026-12-31-p04-r071-s1",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "sectionHeading": "WANTED",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.9125,
+      "ocrConfidence": 0.8546,
       "detectionConfidence": 0.82,
-      "classificationConfidence": 0.8,
-      "extractionConfidence": 0.8313,
-      "adCategory": "job_vacancy",
-      "reviewStatus": "confirmed",
+      "classificationConfidence": 0.42,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
       "classificationReasons": [
-        "Hiring intent cues (1)",
         "Job roles matched: waiter",
-        "Contact details present"
+        "Contact details present",
+        "Below confirmation threshold; marked for review"
       ],
       "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
-      "occurrenceCount": 2,
+      "occurrenceCount": 3,
       "fingerprint": "7febdbc55b0e551aaba572b2"
     },
     {
-      "adId": "ad-2026-12-30-p04-r136-s2",
+      "adId": "ad-2026-12-31-p04-r071-s2",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "sectionHeading": "STAFF REQUIRED",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "SITUATIONS VACANT",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.9125,
+      "ocrConfidence": 0.8546,
       "detectionConfidence": 0.82,
-      "classificationConfidence": 0.59,
+      "classificationConfidence": 0.47,
       "extractionConfidence": 0.0,
       "adCategory": "uncertain_review",
       "reviewStatus": "review_required",
       "classificationReasons": [
         "Job roles matched: tally, telecaller",
-        "Contact details present",
-        "Job section heading: STAFF REQUIRED",
+        "Job section heading: SITUATIONS VACANT",
         "Below confirmation threshold; marked for review"
       ],
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-29",
-        "2026-12-30"
+        "2026-12-31"
       ],
-      "occurrenceCount": 2,
-      "fingerprint": "71eb9a65868ebef352c4cae7"
+      "occurrenceCount": 1,
+      "fingerprint": "8aee60823ac39e926aef4779"
     },
     {
-      "adId": "ad-2026-12-30-p04-r138",
+      "adId": "ad-2026-12-31-p04-r073",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "sectionHeading": "HIRING",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.9025,
+      "ocrConfidence": 0.8408,
       "detectionConfidence": 0.82,
       "classificationConfidence": 0.99,
-      "extractionConfidence": 0.8262,
+      "extractionConfidence": 0.7954,
       "adCategory": "job_vacancy",
       "reviewStatus": "confirmed",
       "classificationReasons": [
-        "Hiring intent cues (2)",
+        "Hiring intent cues (1)",
         "Job roles matched: office assistant",
-        "Employment attributes (2)",
+        "Employment attributes (1)",
         "Contact details present",
         "Job section heading: HIRING"
       ],
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-29",
-        "2026-12-30"
+        "2026-12-31"
       ],
-      "occurrenceCount": 2,
-      "fingerprint": "087a38f3d2c4f1e3e25d3ea7"
+      "occurrenceCount": 1,
+      "fingerprint": "92c4389eb17e5bf60a65710f"
     },
     {
-      "adId": "ad-2026-12-30-p04-r139",
+      "adId": "ad-2026-12-31-p04-r074",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "sectionHeading": "STAFF REQUIRED",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "SITUATIONS VACANT",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.8675,
+      "ocrConfidence": 0.9015,
       "detectionConfidence": 0.82,
       "classificationConfidence": 0.99,
       "extractionConfidence": 0.0,
@@ -1208,28 +812,29 @@
         "Job roles matched: civil, software",
         "Employment attributes (2)",
         "Contact details present",
-        "Job section heading: STAFF REQUIRED"
+        "Job section heading: SITUATIONS VACANT"
       ],
       "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
-      "occurrenceCount": 1,
+      "occurrenceCount": 2,
       "fingerprint": "b25c8c14eaf3aabde844d7a8"
     },
     {
-      "adId": "ad-2026-12-30-p04-r140",
+      "adId": "ad-2026-12-31-p04-r075",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "sectionHeading": "URGENTLY REQUIRED",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.8686,
+      "ocrConfidence": 0.8925,
       "detectionConfidence": 0.82,
       "classificationConfidence": 0.99,
-      "extractionConfidence": 0.8843,
+      "extractionConfidence": 0.8962,
       "adCategory": "job_vacancy",
       "reviewStatus": "confirmed",
       "classificationReasons": [
@@ -1240,26 +845,27 @@
         "Job section heading: URGENTLY REQUIRED"
       ],
       "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
-      "occurrenceCount": 2,
+      "occurrenceCount": 3,
       "fingerprint": "cf8f85eddb17d8ecee9f628e"
     },
     {
-      "adId": "ad-2026-12-30-p04-r141",
+      "adId": "ad-2026-12-31-p04-r076",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "sectionHeading": "WANTED",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.9368,
+      "ocrConfidence": 0.9272,
       "detectionConfidence": 0.82,
       "classificationConfidence": 0.99,
-      "extractionConfidence": 0.9184,
+      "extractionConfidence": 0.0,
       "adCategory": "job_vacancy",
       "reviewStatus": "confirmed",
       "classificationReasons": [
@@ -1269,25 +875,26 @@
         "Contact details present"
       ],
       "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
-      "occurrenceCount": 1,
+      "occurrenceCount": 2,
       "fingerprint": "924f47d85d73b435a7a3db60"
     },
     {
-      "adId": "ad-2026-12-30-p04-r143",
+      "adId": "ad-2026-12-31-p04-r078",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "sectionHeading": "WANTED",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.8046,
+      "ocrConfidence": 0.8422,
       "detectionConfidence": 0.82,
       "classificationConfidence": 0.85,
-      "extractionConfidence": 0.7773,
+      "extractionConfidence": 0.0,
       "adCategory": "job_vacancy",
       "reviewStatus": "confirmed",
       "classificationReasons": [
@@ -1295,426 +902,689 @@
         "Job roles matched: architect, civil, engineer, office assistant",
         "Contact details present"
       ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-31"
       ],
       "occurrenceCount": 1,
-      "fingerprint": "886c58c5e16b8668456e1e2a"
+      "fingerprint": "80b808263a5de3cbf3e21241"
     },
     {
-      "adId": "ad-2026-12-30-p04-r147",
+      "adId": "ad-2026-12-31-p04-r079",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "sectionHeading": "WALK IN INTERVIEW",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "URGENTLY REQUIRED",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.845,
-      "detectionConfidence": 0.84,
+      "ocrConfidence": 0.7831,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.97,
+      "extractionConfidence": 0.6915,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "classificationReasons": [
+        "Hiring intent cues (1)",
+        "Job roles matched: cook, helper, kitchen helper",
+        "Contact details present",
+        "Job section heading: URGENTLY REQUIRED"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "28ab69ba47540a18d97a49f2"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r081",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "STAFF REQUIRED",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.904,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.99,
+      "extractionConfidence": 0.0,
+      "adCategory": "staff_requirement",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Hiring intent cues (1)",
+        "Job roles matched: driver, supervisor",
+        "Employment attributes (1)",
+        "Contact details present",
+        "Job section heading: STAFF REQUIRED"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "8db17c1deae809ce6545823b"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r082",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "STAFF REQUIRED",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.913,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.62,
+      "extractionConfidence": 0.0,
+      "adCategory": "staff_requirement",
+      "reviewStatus": "confirmed",
+      "classificationReasons": [
+        "Hiring intent cues (1)",
+        "Contact details present",
+        "Job section heading: STAFF REQUIRED"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "9b5abd228e4d1df9cce08bce"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r083",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "HIRING",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8126,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.75,
+      "extractionConfidence": 0.7063,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "classificationReasons": [
+        "Job roles matched: counter sales, sales, supervisor",
+        "Employment attributes (2)",
+        "Contact details present",
+        "Job section heading: HIRING"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "26c2d509b042c13765804f2e"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r084",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "WANTED",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.7887,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.35,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Hiring intent cues (1)",
+        "Contact details present",
+        "Ambiguous 'wanted' without clear job role or requirements",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "6d77b2ab40fbd3560a1acdae"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r085",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "WANTED",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8927,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.85,
+      "extractionConfidence": 0.8214,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "classificationReasons": [
+        "Hiring intent cues (1)",
+        "Job roles matched: cook, dishwasher, maid, waiter",
+        "Contact details present"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "4ad1aad7264ea858ac62dd07"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r089-s1",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "WANTED",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.9297,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.99,
+      "extractionConfidence": 0.9148,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "classificationReasons": [
+        "Hiring intent cues (1)",
+        "Job roles matched: business development, marketing, security",
+        "Employment attributes (3)",
+        "Contact details present"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "00f8f8ab5bbe35b88cd30c63"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r089-s2",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "SITUATIONS VACANT",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.9297,
+      "detectionConfidence": 0.9,
       "classificationConfidence": 0.5,
       "extractionConfidence": 0.0,
       "adCategory": "uncertain_review",
       "reviewStatus": "review_required",
       "classificationReasons": [
         "Hiring intent cues (1)",
-        "Job section heading: WALK IN INTERVIEW",
+        "Job section heading: SITUATIONS VACANT",
         "Below confirmation threshold; marked for review"
       ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-31"
       ],
       "occurrenceCount": 1,
-      "fingerprint": "f7a3aa0ee9f85c57cf8ef2cb"
+      "fingerprint": "e42c806f2fe5b690e7117ed0"
     },
     {
-      "adId": "ad-2026-12-30-p04-r148",
+      "adId": "ad-2026-12-31-p04-r090",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "sectionHeading": "STAFF REQUIRED",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "SITUATIONS VACANT",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.8733,
-      "detectionConfidence": 0.84,
-      "classificationConfidence": 0.47,
+      "ocrConfidence": 0.895,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.7,
+      "extractionConfidence": 0.0,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "classificationReasons": [
+        "Hiring intent cues (1)",
+        "Employment attributes (1)",
+        "Contact details present",
+        "Job section heading: SITUATIONS VACANT"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "6fb011f76753c47d93fd5372"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r091",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "SITUATIONS VACANT",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.7805,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.7,
+      "extractionConfidence": 0.7652,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "classificationReasons": [
+        "Job roles matched: waiter",
+        "Employment attributes (2)",
+        "Contact details present",
+        "Job section heading: SITUATIONS VACANT"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "83447c0a7577e5496d80e711"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r092",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "SITUATIONS VACANT",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.921,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.7,
+      "extractionConfidence": 0.0,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "classificationReasons": [
+        "Job roles matched: manager",
+        "Employment attributes (2)",
+        "Contact details present",
+        "Job section heading: SITUATIONS VACANT"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "961af4cd9d7b1b742084d1f7"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r093",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "SITUATIONS VACANT",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8924,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.62,
+      "extractionConfidence": 0.0,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "classificationReasons": [
+        "Job roles matched: room boy",
+        "Employment attributes (1)",
+        "Contact details present",
+        "Job section heading: SITUATIONS VACANT"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "171699cac3e2a8974337f2c5"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r094",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "WANTED",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.95,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.88,
+      "extractionConfidence": 0.925,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "classificationReasons": [
+        "Hiring intent cues (1)",
+        "Job roles matched: driver",
+        "Employment attributes (1)",
+        "Contact details present"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "aecbfdb048530791a9b16528"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r098",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "SITUATIONS VACANT",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8353,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.58,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: maid",
+        "Employment attributes (2)",
+        "Job section heading: SITUATIONS VACANT",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "68951109136ccf320efabac6"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r099",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "HIRING",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8978,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.59,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: cook, helper, kitchen helper, manager",
+        "Contact details present",
+        "Job section heading: HIRING",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "a40a10f13b8ccddf534d8137"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r100",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "SITUATIONS VACANT",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8275,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.42,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: retail",
+        "Job section heading: SITUATIONS VACANT",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "a0393eb896e02c86d9d09cb8"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r103",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "SITUATIONS VACANT",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.88,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.54,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: accounts",
+        "Contact details present",
+        "Job section heading: SITUATIONS VACANT",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "f0ac87335d32342cb812455b"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r105",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "WANTED",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.83,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.85,
+      "extractionConfidence": 0.0,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Hiring intent cues (1)",
+        "Job roles matched: engineer, site",
+        "Contact details present"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "edb677b9abe1b0c82c718fb0"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r106",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "WANTED",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.9261,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.84,
+      "extractionConfidence": 0.0,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "classificationReasons": [
+        "Hiring intent cues (1)",
+        "Job roles matched: teacher",
+        "Employment attributes (2)"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "9ab14547db5052fa61f9495a"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r108",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "SITUATIONS VACANT",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8404,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.59,
       "extractionConfidence": 0.0,
       "adCategory": "uncertain_review",
       "reviewStatus": "review_required",
       "classificationReasons": [
         "Job roles matched: marketing, sales, sales executive, technician",
-        "Job section heading: STAFF REQUIRED",
+        "Contact details present",
+        "Job section heading: SITUATIONS VACANT",
         "Below confirmation threshold; marked for review"
       ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-31"
       ],
       "occurrenceCount": 1,
-      "fingerprint": "cd6b5d8a7cf94ce5547881e1"
+      "fingerprint": "d45ab277f4efb1c6a628dc1c"
     },
     {
-      "adId": "ad-2026-12-30-p04-r152",
+      "adId": "ad-2026-12-31-p04-r111",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "sectionHeading": "WANTED",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "SITUATIONS VACANT",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.9148,
+      "ocrConfidence": 0.9465,
+      "detectionConfidence": 0.84,
+      "classificationConfidence": 0.42,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: driver",
+        "Job section heading: SITUATIONS VACANT",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "8ed88447d9937bfd7d52bc00"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r112",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "SITUATIONS VACANT",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.7932,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.67,
+      "extractionConfidence": 0.7716,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "classificationReasons": [
+        "Job roles matched: cook, helper, kitchen helper, security",
+        "Employment attributes (1)",
+        "Contact details present",
+        "Job section heading: SITUATIONS VACANT"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "4fd4fc8e8b5a76beebcd7ea7"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r114",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "WALK-IN INTERVIEW",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8986,
       "detectionConfidence": 0.84,
       "classificationConfidence": 0.8,
       "extractionConfidence": 0.0,
-      "adCategory": "job_vacancy",
-      "reviewStatus": "review_required",
+      "adCategory": "walk_in_interview",
+      "reviewStatus": "confirmed",
       "classificationReasons": [
         "Hiring intent cues (1)",
-        "Job roles matched: driver",
-        "Contact details present"
+        "Job roles matched: teacher",
+        "Job section heading: WALK-IN INTERVIEW"
       ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-31"
       ],
       "occurrenceCount": 1,
-      "fingerprint": "c4c9b07ad17b5a52284fb8cf"
+      "fingerprint": "513f8596603f33efcd732202"
     },
     {
-      "adId": "ad-2026-12-30-p04-r156",
+      "adId": "ad-2026-12-31-p04-r115",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "sectionHeading": "STAFF REQUIRED",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "SITUATIONS VACANT",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.8438,
-      "detectionConfidence": 0.84,
-      "classificationConfidence": 0.42,
-      "extractionConfidence": 0.0,
-      "adCategory": "uncertain_review",
-      "reviewStatus": "review_required",
-      "classificationReasons": [
-        "Job roles matched: medical",
-        "Job section heading: STAFF REQUIRED",
-        "Below confirmation threshold; marked for review"
-      ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1,
-      "fingerprint": "2d7ef2990fed0fe9b47f5211"
-    },
-    {
-      "adId": "ad-2026-12-30-p05-r016",
-      "pageNumber": 5,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/5",
-      "sectionHeading": "EMPLOYMENT",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.9448,
-      "detectionConfidence": 0.9,
-      "classificationConfidence": 0.5,
-      "extractionConfidence": 0.0,
-      "adCategory": "uncertain_review",
-      "reviewStatus": "review_required",
-      "classificationReasons": [
-        "Job roles matched: driver",
-        "Employment attributes (1)",
-        "Job section heading: EMPLOYMENT",
-        "Below confirmation threshold; marked for review"
-      ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1,
-      "fingerprint": "7eca8f26d50dccb747cb3f85"
-    },
-    {
-      "adId": "ad-2026-12-30-p05-r023",
-      "pageNumber": 5,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/5",
-      "sectionHeading": "EMPLOYMENT",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.9445,
-      "detectionConfidence": 0.9,
-      "classificationConfidence": 0.42,
-      "extractionConfidence": 0.0,
-      "adCategory": "uncertain_review",
-      "reviewStatus": "review_required",
-      "classificationReasons": [
-        "Job roles matched: security",
-        "Job section heading: EMPLOYMENT",
-        "Below confirmation threshold; marked for review"
-      ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1,
-      "fingerprint": "3ee81004237fc40a9da8e22c"
-    },
-    {
-      "adId": "ad-2026-12-30-p05-r032",
-      "pageNumber": 5,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/5",
-      "sectionHeading": "EMPLOYMENT",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.9294,
-      "detectionConfidence": 0.9,
-      "classificationConfidence": 0.42,
-      "extractionConfidence": 0.0,
-      "adCategory": "uncertain_review",
-      "reviewStatus": "review_required",
-      "classificationReasons": [
-        "Job roles matched: driver",
-        "Job section heading: EMPLOYMENT",
-        "Below confirmation threshold; marked for review"
-      ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1,
-      "fingerprint": "4d2812e1158c645d98f24f73"
-    },
-    {
-      "adId": "ad-2026-12-30-p05-r036",
-      "pageNumber": 5,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/5",
-      "sectionHeading": "EMPLOYMENT",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.92,
-      "detectionConfidence": 0.9,
-      "classificationConfidence": 0.42,
-      "extractionConfidence": 0.0,
-      "adCategory": "uncertain_review",
-      "reviewStatus": "review_required",
-      "classificationReasons": [
-        "Job roles matched: accounts",
-        "Job section heading: EMPLOYMENT",
-        "Below confirmation threshold; marked for review"
-      ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1,
-      "fingerprint": "d8702ab7adb941e9bca594f9"
-    },
-    {
-      "adId": "ad-2026-12-30-p05-r041",
-      "pageNumber": 5,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/5",
-      "sectionHeading": "EMPLOYMENT",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.7246,
-      "detectionConfidence": 0.86,
-      "classificationConfidence": 0.47,
-      "extractionConfidence": 0.0,
-      "adCategory": "uncertain_review",
-      "reviewStatus": "review_required",
-      "classificationReasons": [
-        "Job roles matched: admin, secretary",
-        "Job section heading: EMPLOYMENT",
-        "Below confirmation threshold; marked for review"
-      ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1,
-      "fingerprint": "c5c05f528ea6d77c13381352"
-    },
-    {
-      "adId": "ad-2026-12-30-p05-r044",
-      "pageNumber": 5,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/5",
-      "sectionHeading": "EMPLOYMENT",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.6271,
-      "detectionConfidence": 0.86,
-      "classificationConfidence": 0.47,
-      "extractionConfidence": 0.0,
-      "adCategory": "uncertain_review",
-      "reviewStatus": "review_required",
-      "classificationReasons": [
-        "Job roles matched: admin, secretary",
-        "Job section heading: EMPLOYMENT",
-        "Below confirmation threshold; marked for review"
-      ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1,
-      "fingerprint": "b1a6bbcb510fc4a7c28470da"
-    },
-    {
-      "adId": "ad-2026-12-30-p05-r048",
-      "pageNumber": 5,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/5",
-      "sectionHeading": "EMPLOYMENT",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.9132,
-      "detectionConfidence": 0.9,
-      "classificationConfidence": 0.42,
-      "extractionConfidence": 0.0,
-      "adCategory": "uncertain_review",
-      "reviewStatus": "review_required",
-      "classificationReasons": [
-        "Job roles matched: accounts",
-        "Job section heading: EMPLOYMENT",
-        "Below confirmation threshold; marked for review"
-      ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1,
-      "fingerprint": "0f0ef154aa355aea4f749565"
-    },
-    {
-      "adId": "ad-2026-12-30-p07-r036",
-      "pageNumber": 7,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/7",
-      "sectionHeading": null,
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.8175,
-      "detectionConfidence": 0.9,
-      "classificationConfidence": 0.63,
-      "extractionConfidence": 0.0,
+      "ocrConfidence": 0.9024,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.81,
+      "extractionConfidence": 0.9012,
       "adCategory": "job_vacancy",
-      "reviewStatus": "review_required",
+      "reviewStatus": "confirmed",
       "classificationReasons": [
-        "Job roles matched: delivery, finance",
-        "Employment attributes (2)",
-        "Contact details present"
+        "Job roles matched: billing, sales",
+        "Employment attributes (3)",
+        "Contact details present",
+        "Job section heading: SITUATIONS VACANT"
       ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-31"
       ],
       "occurrenceCount": 1,
-      "fingerprint": "9157758d565d8e2c9632e5ed"
+      "fingerprint": "376c1c3090ab148476ab2683"
     },
     {
-      "adId": "ad-2026-12-30-p10-r043",
-      "pageNumber": 10,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/10",
-      "sectionHeading": null,
+      "adId": "ad-2026-12-31-p04-r119",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "WALK-IN",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.6675,
-      "detectionConfidence": 0.86,
-      "classificationConfidence": 0.15,
-      "extractionConfidence": 0.0,
-      "adCategory": "uncertain_review",
-      "reviewStatus": "review_required",
-      "classificationReasons": [
-        "Insufficient text for reliable classification"
-      ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1,
-      "fingerprint": "62016061f9ae5a9719add670"
-    },
-    {
-      "adId": "ad-2026-12-30-p12-r001",
-      "pageNumber": 12,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/12",
-      "sectionHeading": "WANTED",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.6257,
+      "ocrConfidence": 0.7988,
       "detectionConfidence": 0.84,
-      "classificationConfidence": 0.35,
-      "extractionConfidence": 0.0,
-      "adCategory": "uncertain_review",
-      "reviewStatus": "review_required",
-      "classificationReasons": [
-        "Job roles matched: secretary, security",
-        "Below confirmation threshold; marked for review"
-      ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1,
-      "fingerprint": "3f0711fead5d126b63714cc8"
-    },
-    {
-      "adId": "ad-2026-12-30-p12-r029",
-      "pageNumber": 12,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/12",
-      "sectionHeading": "WANTED",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.9036,
-      "detectionConfidence": 0.84,
-      "classificationConfidence": 0.35,
-      "extractionConfidence": 0.0,
-      "adCategory": "uncertain_review",
-      "reviewStatus": "review_required",
-      "classificationReasons": [
-        "Job roles matched: security, site",
-        "Below confirmation threshold; marked for review"
-      ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1,
-      "fingerprint": "c316262ffff9e4314af5aba3"
-    },
-    {
-      "adId": "ad-2026-12-30-p12-r035",
-      "pageNumber": 12,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/12",
-      "sectionHeading": "WANTED",
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.9377,
-      "detectionConfidence": 0.9,
       "classificationConfidence": 0.35,
       "extractionConfidence": 0.0,
       "adCategory": "uncertain_review",
@@ -1724,104 +1594,535 @@
         "Ambiguous 'wanted' without clear job role or requirements",
         "Below confirmation threshold; marked for review"
       ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-31"
       ],
       "occurrenceCount": 1,
-      "fingerprint": "058eae9bfab2cfa9a0257a62"
+      "fingerprint": "d9673cd280e42096765adbd6"
     },
     {
-      "adId": "ad-2026-12-30-p12-r037",
-      "pageNumber": 12,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/12",
+      "adId": "ad-2026-12-31-p04-r121",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "STAFF REQUIRED",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8433,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.69,
+      "extractionConfidence": 0.7967,
+      "adCategory": "staff_requirement",
+      "reviewStatus": "confirmed",
+      "classificationReasons": [
+        "Hiring intent cues (2)",
+        "Contact details present",
+        "Job section heading: STAFF REQUIRED"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "d5013dc3d10f6a35feeedf3d"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r123",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "sectionHeading": "WANTED",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.9168,
+      "ocrConfidence": 0.9371,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.8,
+      "extractionConfidence": 0.8436,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "classificationReasons": [
+        "Hiring intent cues (1)",
+        "Job roles matched: driver",
+        "Contact details present"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "9d8720b84f8789fa17cccaa4"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r125-s1",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "WANTED",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8205,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.8,
+      "extractionConfidence": 0.7853,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "classificationReasons": [
+        "Hiring intent cues (1)",
+        "Job roles matched: tutor",
+        "Contact details present"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "37c647b49a5d92285b19881f"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r125-s2",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "WANTED",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8205,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.88,
+      "extractionConfidence": 0.0,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "classificationReasons": [
+        "Hiring intent cues (1)",
+        "Job roles matched: maid",
+        "Employment attributes (1)",
+        "Contact details present"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "bf0f31d80e9b6220a2c5842b"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r127",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "WANTED",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.9287,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.96,
+      "extractionConfidence": 0.9143,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "classificationReasons": [
+        "Hiring intent cues (1)",
+        "Job roles matched: office assistant",
+        "Employment attributes (2)",
+        "Contact details present"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "8f093f3b6ffae70050d42c15"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r128",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "WANTED",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8394,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.68,
+      "extractionConfidence": 0.0,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "classificationReasons": [
+        "Hiring intent cues (1)",
+        "Job roles matched: delivery"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "a6352a8e2359d6ddbb72f3a9"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r129",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "SITUATIONS VACANT",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.7979,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.7,
+      "extractionConfidence": 0.849,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "confirmed",
+      "classificationReasons": [
+        "Job roles matched: engineer",
+        "Employment attributes (2)",
+        "Contact details present",
+        "Job section heading: SITUATIONS VACANT"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "65ac583e281d195b587ae0f6"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r130",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "VACANCIES",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.9245,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.55,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: cook, housekeeping",
+        "Employment attributes (1)",
+        "Contact details present",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "a8eaeffb3440ab196be932d8"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r131",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "WALK-IN",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.852,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.46,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Hiring intent cues (1)",
+        "Employment attributes (1)",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "c83979c79e53c86155579e14"
+    },
+    {
+      "adId": "ad-2026-12-31-p04-r133",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "sectionHeading": "SITUATIONS VACANT",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8525,
+      "detectionConfidence": 0.84,
+      "classificationConfidence": 0.5,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: driver",
+        "Employment attributes (1)",
+        "Job section heading: SITUATIONS VACANT",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "958927205359c2b341a6c79e"
+    },
+    {
+      "adId": "ad-2026-12-31-p05-r002",
+      "pageNumber": 5,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/5",
+      "sectionHeading": "WALK-IN",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.847,
       "detectionConfidence": 0.9,
       "classificationConfidence": 0.38,
       "extractionConfidence": 0.0,
       "adCategory": "uncertain_review",
       "reviewStatus": "review_required",
       "classificationReasons": [
-        "Job roles matched: security",
+        "Job roles matched: civil",
         "Employment attributes (1)",
         "Below confirmation threshold; marked for review"
       ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-31"
       ],
       "occurrenceCount": 1,
-      "fingerprint": "2b6bb9188c48771aa518b975"
+      "fingerprint": "6b4ad168287103f0dce19b4d"
     },
     {
-      "adId": "ad-2026-12-30-p12-r038",
-      "pageNumber": 12,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/12",
-      "sectionHeading": "WANTED",
+      "adId": "ad-2026-12-31-p05-r053",
+      "pageNumber": 5,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/5",
+      "sectionHeading": "WALK-IN",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.9411,
+      "ocrConfidence": 0.9419,
       "detectionConfidence": 0.9,
       "classificationConfidence": 0.38,
       "extractionConfidence": 0.0,
       "adCategory": "uncertain_review",
       "reviewStatus": "review_required",
       "classificationReasons": [
-        "Job roles matched: security",
+        "Job roles matched: site",
         "Employment attributes (1)",
         "Below confirmation threshold; marked for review"
       ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-31"
       ],
       "occurrenceCount": 1,
-      "fingerprint": "0149b289c58c5bcb578cdecd"
+      "fingerprint": "b2121fe66cc638689d692e8c"
     },
     {
-      "adId": "ad-2026-12-30-p12-r042",
-      "pageNumber": 12,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/12",
-      "sectionHeading": "WANTED",
+      "adId": "ad-2026-12-31-p05-r065",
+      "pageNumber": 5,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/5",
+      "sectionHeading": "WALK-IN",
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.9356,
-      "detectionConfidence": 0.9,
-      "classificationConfidence": 0.43,
+      "ocrConfidence": 0.9094,
+      "detectionConfidence": 0.84,
+      "classificationConfidence": 0.35,
       "extractionConfidence": 0.0,
       "adCategory": "uncertain_review",
       "reviewStatus": "review_required",
       "classificationReasons": [
-        "Job roles matched: network, site",
-        "Employment attributes (1)",
+        "Job roles matched: delivery, developer, sales",
         "Below confirmation threshold; marked for review"
       ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-31"
       ],
       "occurrenceCount": 1,
-      "fingerprint": "5cbf0f0d5e2bfff8e0f5e331"
+      "fingerprint": "66704d28464e2e946f381c4b"
     },
     {
-      "adId": "ad-2026-12-30-p13-r032",
-      "pageNumber": 13,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/13",
+      "adId": "ad-2026-12-31-p06-r025",
+      "pageNumber": 6,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/6",
       "sectionHeading": null,
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.9279,
+      "ocrConfidence": 0.9258,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.46,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: professor",
+        "Employment attributes (2)",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "b61440ac2735d448b5d53505"
+    },
+    {
+      "adId": "ad-2026-12-31-p06-r030",
+      "pageNumber": 6,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/6",
+      "sectionHeading": null,
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.9454,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.46,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: driver",
+        "Employment attributes (2)",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "9c394666aa6bbe038cf0afe9"
+    },
+    {
+      "adId": "ad-2026-12-31-p07-r026",
+      "pageNumber": 7,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/7",
+      "sectionHeading": null,
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.9193,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.35,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: marketing, sales",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "6f959d806d9630b4eb7edb2e"
+    },
+    {
+      "adId": "ad-2026-12-31-p07-r028",
+      "pageNumber": 7,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/7",
+      "sectionHeading": null,
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.87,
+      "detectionConfidence": 0.84,
+      "classificationConfidence": 0.35,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: sales, security",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "82ed54a3873d8b055c3a0a74"
+    },
+    {
+      "adId": "ad-2026-12-31-p07-r062",
+      "pageNumber": 7,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/7",
+      "sectionHeading": null,
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.22,
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.15,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Insufficient text for reliable classification"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "56dbec332ab091ca66a716e7"
+    },
+    {
+      "adId": "ad-2026-12-31-p08-r021",
+      "pageNumber": 8,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/8",
+      "sectionHeading": null,
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.9514,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.46,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: accounts",
+        "Employment attributes (2)",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "030261551c61666261575f88"
+    },
+    {
+      "adId": "ad-2026-12-31-p08-r044",
+      "pageNumber": 8,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/8",
+      "sectionHeading": null,
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8955,
       "detectionConfidence": 0.9,
       "classificationConfidence": 0.38,
       "extractionConfidence": 0.0,
@@ -1832,78 +2133,157 @@
         "Employment attributes (1)",
         "Below confirmation threshold; marked for review"
       ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-31"
       ],
       "occurrenceCount": 1,
-      "fingerprint": "b486834c183d1cca7020b344"
+      "fingerprint": "236da1c3053808df9014abf0"
     },
     {
-      "adId": "ad-2026-12-30-p13-r039",
-      "pageNumber": 13,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/13",
+      "adId": "ad-2026-12-31-p10-r031",
+      "pageNumber": 10,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/10",
       "sectionHeading": null,
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.8557,
-      "detectionConfidence": 0.9,
-      "classificationConfidence": 0.46,
-      "extractionConfidence": 0.0,
-      "adCategory": "uncertain_review",
-      "reviewStatus": "review_required",
-      "classificationReasons": [
-        "Job roles matched: site",
-        "Employment attributes (2)",
-        "Below confirmation threshold; marked for review"
-      ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1,
-      "fingerprint": "5f7feb8dd877ff4e8458ff0f"
-    },
-    {
-      "adId": "ad-2026-12-30-p14-r016",
-      "pageNumber": 14,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/14",
-      "sectionHeading": null,
-      "cropPath": null,
-      "thumbnailPath": null,
-      "rawText": null,
-      "ocrConfidence": 0.8216,
+      "ocrConfidence": 0.897,
       "detectionConfidence": 0.9,
       "classificationConfidence": 0.38,
       "extractionConfidence": 0.0,
       "adCategory": "uncertain_review",
       "reviewStatus": "review_required",
       "classificationReasons": [
-        "Job roles matched: couple",
+        "Job roles matched: manager",
         "Employment attributes (1)",
         "Below confirmation threshold; marked for review"
       ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-31"
       ],
       "occurrenceCount": 1,
-      "fingerprint": "4ac025a1fa45ceeca2497e01"
+      "fingerprint": "65a26315a5efbbd86c482830"
     },
     {
-      "adId": "ad-2026-12-30-p14-r033",
-      "pageNumber": 14,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/14",
+      "adId": "ad-2026-12-31-p10-r034",
+      "pageNumber": 10,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/10",
       "sectionHeading": null,
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.9094,
+      "ocrConfidence": 0.9395,
       "detectionConfidence": 0.9,
+      "classificationConfidence": 0.38,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: professor",
+        "Employment attributes (1)",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "e9f545435c6b6d21d28b61fe"
+    },
+    {
+      "adId": "ad-2026-12-31-p10-r040",
+      "pageNumber": 10,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/10",
+      "sectionHeading": null,
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.3925,
+      "detectionConfidence": 0.86,
+      "classificationConfidence": 0.15,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Insufficient text for reliable classification"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "4a5190a97f48e23f13a94bb9"
+    },
+    {
+      "adId": "ad-2026-12-31-p11-r011",
+      "pageNumber": 11,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/11",
+      "sectionHeading": "WANTED",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8576,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.38,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: electrician",
+        "Employment attributes (1)",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "fa906a53d0a2125341a3f549"
+    },
+    {
+      "adId": "ad-2026-12-31-p11-r017",
+      "pageNumber": 11,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/11",
+      "sectionHeading": "WANTED",
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.9459,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.76,
+      "extractionConfidence": 0.0,
+      "adCategory": "job_vacancy",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Hiring intent cues (1)",
+        "Job roles matched: secretary",
+        "Employment attributes (1)"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "d3b0a2f6b808d404e6d183dc"
+    },
+    {
+      "adId": "ad-2026-12-31-p12-r007",
+      "pageNumber": 12,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/12",
+      "sectionHeading": null,
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8219,
+      "detectionConfidence": 0.86,
       "classificationConfidence": 0.35,
       "extractionConfidence": 0.0,
       "adCategory": "uncertain_review",
@@ -1912,208 +2292,103 @@
         "Job roles matched: manager, teacher",
         "Below confirmation threshold; marked for review"
       ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-31"
       ],
       "occurrenceCount": 1,
-      "fingerprint": "840ab016c6dfe7a2f668c31a"
+      "fingerprint": "9a40d28512f367e73ddfa2d8"
     },
     {
-      "adId": "ad-2026-12-30-p15-r014",
-      "pageNumber": 15,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/15",
-      "sectionHeading": "WANTED",
+      "adId": "ad-2026-12-31-p12-r012",
+      "pageNumber": 12,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/12",
+      "sectionHeading": null,
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.925,
-      "detectionConfidence": 0.9,
+      "ocrConfidence": 0.9038,
+      "detectionConfidence": 0.86,
+      "classificationConfidence": 0.35,
+      "extractionConfidence": 0.0,
+      "adCategory": "uncertain_review",
+      "reviewStatus": "review_required",
+      "classificationReasons": [
+        "Job roles matched: manager, teacher",
+        "Below confirmation threshold; marked for review"
+      ],
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1,
+      "fingerprint": "21a2395a31f066bad857af99"
+    },
+    {
+      "adId": "ad-2026-12-31-p12-r034",
+      "pageNumber": 12,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/12",
+      "sectionHeading": null,
+      "cropPath": null,
+      "thumbnailPath": null,
+      "rawText": null,
+      "ocrConfidence": 0.8992,
+      "detectionConfidence": 0.86,
       "classificationConfidence": 0.38,
       "extractionConfidence": 0.0,
       "adCategory": "uncertain_review",
       "reviewStatus": "review_required",
       "classificationReasons": [
-        "Job roles matched: delivery",
+        "Job roles matched: site",
         "Employment attributes (1)",
         "Below confirmation threshold; marked for review"
       ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-31"
       ],
       "occurrenceCount": 1,
-      "fingerprint": "5ccf5179961224fdae237c5e"
+      "fingerprint": "359e0dedd196f4f47b0214ec"
     },
     {
-      "adId": "ad-2026-12-30-p15-r020",
-      "pageNumber": 15,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/15",
-      "sectionHeading": "WANTED",
+      "adId": "ad-2026-12-31-p12-r036",
+      "pageNumber": 12,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/12",
+      "sectionHeading": null,
       "cropPath": null,
       "thumbnailPath": null,
       "rawText": null,
-      "ocrConfidence": 0.7696,
-      "detectionConfidence": 0.86,
-      "classificationConfidence": 0.45,
+      "ocrConfidence": 0.8929,
+      "detectionConfidence": 0.84,
+      "classificationConfidence": 0.38,
       "extractionConfidence": 0.0,
       "adCategory": "uncertain_review",
       "reviewStatus": "review_required",
       "classificationReasons": [
-        "Mixed editorial/news content detected alongside recruitment text; requires review"
+        "Job roles matched: business development",
+        "Employment attributes (1)",
+        "Below confirmation threshold; marked for review"
       ],
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-31"
       ],
       "occurrenceCount": 1,
-      "fingerprint": "45660dd486c68c3dceaadaf2"
+      "fingerprint": "2b41d9e1aee162974108201b"
     }
   ],
   "jobs": [
     {
-      "id": "job-2026-12-30-p04-r012-01",
-      "adId": "ad-2026-12-30-p04-r012",
-      "title": "Rental Flat, Bungalow, Room, for transferable family’s, Banker, manager",
+      "id": "job-2026-12-31-p04-r058-01",
+      "adId": "ad-2026-12-31-p04-r058",
+      "title": "civil-engineer wit 3-9 years of experience in’ south",
       "company": null,
-      "location": "Fatorda, Goa",
-      "category": "General",
-      "experience": null,
-      "qualification": null,
-      "salary": null,
-      "salaryAvailable": false,
-      "employmentType": null,
-      "isFresherFriendly": false,
-      "isWalkIn": false,
-      "walkInDetails": null,
-      "description": "Urgently Wanted Rental Flat, Bungalow, Room, for transferable family’s, Banker, manager in Fatorda,\nArlem, KTG, Gogol, Borda, Navelim. Aquem 8888083558",
-      "responsibilities": [],
-      "requirements": [],
-      "contactPhone": [
-        "+918888083558"
-      ],
-      "contactEmail": [],
-      "applicationDeadline": null,
-      "publicationDate": "2026-12-30",
-      "newspaperSource": "O Heraldo",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "adCropRef": null,
-      "thumbnailRef": null,
-      "ocrConfidence": 0.8596,
-      "isLowConfidence": false,
-      "adCategory": "job_vacancy",
-      "detectionConfidence": 0.86,
-      "classificationConfidence": 0.8,
-      "extractionConfidence": 0.8048,
-      "reviewStatus": "confirmed",
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1
-    },
-    {
-      "id": "job-2026-12-30-p04-r106-01",
-      "adId": "ad-2026-12-30-p04-r106",
-      "title": "Pharmacy Sales Staff",
-      "company": null,
-      "location": null,
+      "location": "Goa",
       "category": "Sales & Marketing",
-      "experience": "Minimum 2\nyear experience",
-      "qualification": null,
-      "salary": null,
-      "salaryAvailable": false,
-      "employmentType": null,
-      "isFresherFriendly": false,
-      "isWalkIn": false,
-      "walkInDetails": null,
-      "description": "Urgently required Pharmacy\nSales Staff for D’Mello Chemist and\nDruggist, Cavelossim. Minimum 2\nyear experience. Salary Rs.\n15,000/- onwards. 8855928664.\n2026034852",
-      "responsibilities": [],
-      "requirements": [
-        "Minimum 2\nyear experience"
-      ],
-      "contactPhone": [
-        "+918855928664"
-      ],
-      "contactEmail": [],
-      "applicationDeadline": null,
-      "publicationDate": "2026-12-30",
-      "newspaperSource": "O Heraldo",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "adCropRef": null,
-      "thumbnailRef": null,
-      "ocrConfidence": 0.8662,
-      "isLowConfidence": false,
-      "adCategory": "job_vacancy",
-      "detectionConfidence": 0.82,
-      "classificationConfidence": 0.99,
-      "extractionConfidence": 0.8081,
-      "reviewStatus": "confirmed",
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1
-    },
-    {
-      "id": "job-2026-12-30-p04-r109-01",
-      "adId": "ad-2026-12-30-p04-r109",
-      "title": "Pizza maker male/ female who has the knowledge on Pizza cooking on woodfire",
-      "company": null,
-      "location": null,
-      "category": "Hospitality",
-      "experience": null,
-      "qualification": null,
-      "salary": null,
-      "salaryAvailable": false,
-      "employmentType": null,
-      "isFresherFriendly": false,
-      "isWalkIn": false,
-      "walkInDetails": null,
-      "description": "Wanted urgently Pizza maker\nmale/ female who has the knowledge on Pizza cooking on woodfire.\nAlso require one Helper. Near\nChristo Rie Ghapel, Betalbatim.\nPlease contact 8380009528 or\n9763680683.\n2026037204",
-      "responsibilities": [],
-      "requirements": [],
-      "contactPhone": [
-        "+918380009528",
-        "+919763680683"
-      ],
-      "contactEmail": [],
-      "applicationDeadline": null,
-      "publicationDate": "2026-12-30",
-      "newspaperSource": "O Heraldo",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "adCropRef": null,
-      "thumbnailRef": null,
-      "ocrConfidence": 0.9161,
-      "isLowConfidence": false,
-      "adCategory": "job_vacancy",
-      "detectionConfidence": 0.82,
-      "classificationConfidence": 0.8,
-      "extractionConfidence": 0.7581,
-      "reviewStatus": "confirmed",
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-29",
-        "2026-12-30"
-      ],
-      "occurrenceCount": 2
-    },
-    {
-      "id": "job-2026-12-30-p04-r110-s1-01",
-      "adId": "ad-2026-12-30-p04-r110-s1",
-      "title": "civil engineer",
-      "company": null,
-      "location": "South Goa, Goa",
-      "category": "Engineering & Technical",
       "experience": "3-9\nyears",
       "qualification": null,
       "salary": null,
@@ -2122,7 +2397,7 @@
       "isFresherFriendly": false,
       "isWalkIn": false,
       "walkInDetails": null,
-      "description": "looking for civil engineer with 3-9\nyears of experience in south goa\ncontact 9767887549\n2026037277",
+      "description": "looking for civil-engineer wit 3-9\nyears of experience in’ south. goa\ncontact 9767887549\nRequirement for sales Marketing\nLocation: Zuarinagar. Plot No. D-2,\n28, GIDC Industrial Estate Zuarinagar, Sancodle Goa 403726 In-",
       "responsibilities": [],
       "requirements": [
         "3-9\nyears"
@@ -2132,77 +2407,32 @@
       ],
       "contactEmail": [],
       "applicationDeadline": null,
-      "publicationDate": "2026-12-30",
+      "publicationDate": "2026-12-31",
       "newspaperSource": "O Heraldo",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "adCropRef": null,
       "thumbnailRef": null,
-      "ocrConfidence": 0.9133,
+      "ocrConfidence": 0.8422,
       "isLowConfidence": false,
       "adCategory": "job_vacancy",
       "detectionConfidence": 0.82,
       "classificationConfidence": 0.99,
-      "extractionConfidence": 0.9066,
+      "extractionConfidence": 0.8711,
       "reviewStatus": "confirmed",
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-31"
       ],
       "occurrenceCount": 1
     },
     {
-      "id": "job-2026-12-30-p04-r110-s2-01",
-      "adId": "ad-2026-12-30-p04-r110-s2",
-      "title": "Requirement for sales Marketing",
-      "company": null,
-      "location": "Goa",
-      "category": "Sales & Marketing",
-      "experience": null,
-      "qualification": null,
-      "salary": null,
-      "salaryAvailable": false,
-      "employmentType": null,
-      "isFresherFriendly": false,
-      "isWalkIn": false,
-      "walkInDetails": null,
-      "description": "Requirement for sales Marketing\nLocation: Zuarinagar. Plot No. D-2,\n28, GIDC Industrial Estate Zuarinagar, Sancoale Goa- 403726 Interested Candidates Call:\n9834681957.\n2026037279",
-      "responsibilities": [],
-      "requirements": [],
-      "contactPhone": [
-        "+919834681957"
-      ],
-      "contactEmail": [],
-      "applicationDeadline": null,
-      "publicationDate": "2026-12-30",
-      "newspaperSource": "O Heraldo",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "adCropRef": null,
-      "thumbnailRef": null,
-      "ocrConfidence": 0.9133,
-      "isLowConfidence": false,
-      "adCategory": "job_vacancy",
-      "detectionConfidence": 0.82,
-      "classificationConfidence": 0.97,
-      "extractionConfidence": 0.8317,
-      "reviewStatus": "confirmed",
-      "firstSeenDate": "2026-12-27",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-27",
-        "2026-12-29",
-        "2026-12-30"
-      ],
-      "occurrenceCount": 3
-    },
-    {
-      "id": "job-2026-12-30-p04-r111-01",
-      "adId": "ad-2026-12-30-p04-r111",
+      "id": "job-2026-12-31-p04-r059-01",
+      "adId": "ad-2026-12-31-p04-r059",
       "title": "Front office Associate, Room Boy/ Ghambermaid, Indian",
-      "company": "Goa, Galangute- Hotel",
-      "location": "Goa",
+      "company": "Goa, Calangute- Hotel",
+      "location": "Calangute, Goa",
       "category": "Hospitality",
       "experience": null,
       "qualification": null,
@@ -2212,7 +2442,7 @@
       "isFresherFriendly": false,
       "isWalkIn": false,
       "walkInDetails": null,
-      "description": "Urgent Hiring staff below position\nfrom Goa, Galangute- Hotel. Front\noffice Associate, Room Boy/\nGhambermaid, Indian/\nTandoor cook, F&B Steward Contact: 7798986946\n2026037291",
+      "description": "Urgent Hiring staff below position\nfrom Goa, Calangute- Hotel. Front\noffice Associate, Room Boy/\nGhambermaid, Indian/\nTandoor cook, F&B Steward Contact: 7798986946\n2026037291",
       "responsibilities": [],
       "requirements": [],
       "contactPhone": [
@@ -2220,30 +2450,31 @@
       ],
       "contactEmail": [],
       "applicationDeadline": null,
-      "publicationDate": "2026-12-30",
+      "publicationDate": "2026-12-31",
       "newspaperSource": "O Heraldo",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "adCropRef": null,
       "thumbnailRef": null,
-      "ocrConfidence": 0.8321,
+      "ocrConfidence": 0.8258,
       "isLowConfidence": false,
       "adCategory": "job_vacancy",
       "detectionConfidence": 0.82,
       "classificationConfidence": 0.97,
-      "extractionConfidence": 0.841,
+      "extractionConfidence": 0.8379,
       "reviewStatus": "confirmed",
       "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
-      "occurrenceCount": 2
+      "occurrenceCount": 3
     },
     {
-      "id": "job-2026-12-30-p04-r112-01",
-      "adId": "ad-2026-12-30-p04-r112",
+      "id": "job-2026-12-31-p04-r060-01",
+      "adId": "ad-2026-12-31-p04-r060",
       "title": "Kitchen Helpers",
       "company": null,
       "location": "Benaulim, Goa",
@@ -2256,89 +2487,85 @@
       "isFresherFriendly": false,
       "isWalkIn": false,
       "walkInDetails": null,
-      "description": "Wanted Kitchen Helpers for Gatering Business in Benaulim. Salary\nwill be provided on daily basis.\nContact: 9822128906,\n8329703309.\n2026037314",
+      "description": "Wanted Kitchen Helpers for Gatering Business in Benaulim. Salary\nwill be provided on daily basis.\nContact: 9822128906,\n8329 /03309.\n2026037314",
       "responsibilities": [],
       "requirements": [
         "be provided on daily basis"
       ],
       "contactPhone": [
-        "+919822128906",
-        "+918329703309"
+        "+919822128906"
       ],
       "contactEmail": [],
       "applicationDeadline": null,
-      "publicationDate": "2026-12-30",
+      "publicationDate": "2026-12-31",
       "newspaperSource": "O Heraldo",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "adCropRef": null,
       "thumbnailRef": null,
-      "ocrConfidence": 0.898,
+      "ocrConfidence": 0.8519,
       "isLowConfidence": false,
       "adCategory": "job_vacancy",
       "detectionConfidence": 0.82,
       "classificationConfidence": 0.99,
-      "extractionConfidence": 0.899,
+      "extractionConfidence": 0.876,
       "reviewStatus": "confirmed",
       "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
-      "occurrenceCount": 2
+      "occurrenceCount": 3
     },
     {
-      "id": "job-2026-12-30-p04-r113-01",
-      "adId": "ad-2026-12-30-p04-r113",
-      "title": "Admin Executive’ (F) to manage office correspondence and _ records",
+      "id": "job-2026-12-31-p04-r061-s1-01",
+      "adId": "ad-2026-12-31-p04-r061-s1",
+      "title": "laxi Driver",
       "company": null,
-      "location": "Vasco, Goa",
-      "category": "Administration",
-      "experience": "1-2 years",
-      "qualification": "Graduate with 1-2 years of experience",
+      "location": "Baga, Goa",
+      "category": "Logistics & Driving",
+      "experience": null,
+      "qualification": null,
       "salary": null,
       "salaryAvailable": false,
       "employmentType": null,
       "isFresherFriendly": false,
       "isWalkIn": false,
       "walkInDetails": null,
-      "description": "An aviation maintenance firm In\nZuarinagar (Vasco) needs Admin\nExecutive’ (F) to manage office\ncorrespondence and _ records.\nGraduate with 1-2 years of experience ,profficiency in english language and computer skills, preffered. Email resume toad min\n@antaraaerosystems cc\nom or call 8007861970.\n2026037418",
+      "description": "Wanted laxi Driver in Baga salary\n18000 with’ accommodation and\nover time 9975356973",
       "responsibilities": [],
-      "requirements": [
-        "Graduate with 1-2 years of experience",
-        "1-2 years"
-      ],
+      "requirements": [],
       "contactPhone": [
-        "+918007861970"
+        "+919975356973"
       ],
       "contactEmail": [],
       "applicationDeadline": null,
-      "publicationDate": "2026-12-30",
+      "publicationDate": "2026-12-31",
       "newspaperSource": "O Heraldo",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "adCropRef": null,
       "thumbnailRef": null,
-      "ocrConfidence": 0.7996,
+      "ocrConfidence": 0.8563,
       "isLowConfidence": false,
       "adCategory": "job_vacancy",
       "detectionConfidence": 0.82,
-      "classificationConfidence": 0.99,
-      "extractionConfidence": 0.8498,
+      "classificationConfidence": 0.88,
+      "extractionConfidence": 0.8032,
       "reviewStatus": "confirmed",
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-29",
-        "2026-12-30"
+        "2026-12-31"
       ],
-      "occurrenceCount": 2
+      "occurrenceCount": 1
     },
     {
-      "id": "job-2026-12-30-p04-r114-01",
-      "adId": "ad-2026-12-30-p04-r114",
-      "title": "Goan n tandoor chel, dishwasher, counter boys, kitchen",
+      "id": "job-2026-12-31-p04-r061-s2-01",
+      "adId": "ad-2026-12-31-p04-r061-s2",
+      "title": "Goan n. tandoor chef, dishwasher, counter boys, kitchen",
       "company": null,
       "location": "North Goa, Goa",
       "category": "Hospitality",
@@ -2350,7 +2577,7 @@
       "isFresherFriendly": false,
       "isWalkIn": false,
       "walkInDetails": null,
-      "description": "Wanted Goan n tandoor chel,\ndishwasher, counter boys, kitchen\nhelpers. North Goa. Food accomodation provided 9890422440.\n2026037419",
+      "description": "Wanted Goan n. tandoor chef,\ndishwasher, counter boys, kitchen\nhelpers. North Goa. Food accomodation provided 9890422440.",
       "responsibilities": [],
       "requirements": [],
       "contactPhone": [
@@ -2358,32 +2585,33 @@
       ],
       "contactEmail": [],
       "applicationDeadline": null,
-      "publicationDate": "2026-12-30",
+      "publicationDate": "2026-12-31",
       "newspaperSource": "O Heraldo",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "adCropRef": null,
       "thumbnailRef": null,
-      "ocrConfidence": 0.9206,
+      "ocrConfidence": 0.8563,
       "isLowConfidence": false,
       "adCategory": "job_vacancy",
       "detectionConfidence": 0.82,
       "classificationConfidence": 0.85,
-      "extractionConfidence": 0.8353,
+      "extractionConfidence": 0.8032,
       "reviewStatus": "confirmed",
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-29",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-29",
+        "2026-12-31"
       ],
-      "occurrenceCount": 1
+      "occurrenceCount": 2
     },
     {
-      "id": "job-2026-12-30-p04-r115-01",
-      "adId": "ad-2026-12-30-p04-r115",
-      "title": "English speaking Female and Male staff",
+      "id": "job-2026-12-31-p04-r062-01",
+      "adId": "ad-2026-12-31-p04-r062",
+      "title": "English speaking Female and Male ‘staff fo work: at: Baskin",
       "company": null,
-      "location": null,
+      "location": "Colva, Goa",
       "category": "General",
       "experience": null,
       "qualification": null,
@@ -2393,7 +2621,7 @@
       "isFresherFriendly": false,
       "isWalkIn": false,
       "walkInDetails": null,
-      "description": "Wanted English speaking Female\nand Male staff to work at Baskin\nRobbins ice cream parlor in Navelim/Golva. Day shift 10am to 6pm,\nNight Shift 6pm to 1:30am. Salary\nupto Rs 15500. Contact\n9923053356\n2026037420",
+      "description": "Wanted English speaking Female\nand Male ‘staff fo work: at: Baskin\nRobbins ice: cream parlor. in Navelim/Colva.. Day shift 10am‘ to 6pm,\nNight Shift 6pm to: 1:30am. Salary\nupto Rs 15500. Contact\n9923053356",
       "responsibilities": [],
       "requirements": [],
       "contactPhone": [
@@ -2401,30 +2629,30 @@
       ],
       "contactEmail": [],
       "applicationDeadline": null,
-      "publicationDate": "2026-12-30",
+      "publicationDate": "2026-12-31",
       "newspaperSource": "O Heraldo",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "adCropRef": null,
       "thumbnailRef": null,
-      "ocrConfidence": 0.9226,
+      "ocrConfidence": 0.85,
       "isLowConfidence": false,
       "adCategory": "job_vacancy",
       "detectionConfidence": 0.82,
       "classificationConfidence": 0.66,
-      "extractionConfidence": 0.7613,
+      "extractionConfidence": 0.8,
       "reviewStatus": "confirmed",
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-31"
       ],
       "occurrenceCount": 1
     },
     {
-      "id": "job-2026-12-30-p04-r117-01",
-      "adId": "ad-2026-12-30-p04-r117",
-      "title": "Sales Staff (Female) for otationery Store",
+      "id": "job-2026-12-31-p04-r064-01",
+      "adId": "ad-2026-12-31-p04-r064",
+      "title": "sales Staff (Female) for stationery Store",
       "company": null,
       "location": "Margao, Goa",
       "category": "Sales & Marketing",
@@ -2436,7 +2664,7 @@
       "isFresherFriendly": true,
       "isWalkIn": false,
       "walkInDetails": null,
-      "description": "Wanted Sales Staff (Female) for\notationery Store in Margao. Fresher, 12th / Graduate, basic Computer\nKnowledge must. WhatsApp GV\n9823298078.\n2026037439",
+      "description": "Wanted sales Staff (Female) for\nstationery Store in Margao. Fresher, 12th / Graduate, basic Computer\nKnowledge must. WhatsApp CV\n9823298078.\n2026037439",
       "responsibilities": [],
       "requirements": [
         "12th / Graduate"
@@ -2446,211 +2674,76 @@
       ],
       "contactEmail": [],
       "applicationDeadline": null,
-      "publicationDate": "2026-12-30",
+      "publicationDate": "2026-12-31",
       "newspaperSource": "O Heraldo",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "adCropRef": null,
       "thumbnailRef": null,
-      "ocrConfidence": 0.8945,
+      "ocrConfidence": 0.8218,
       "isLowConfidence": false,
       "adCategory": "job_vacancy",
       "detectionConfidence": 0.82,
       "classificationConfidence": 0.96,
-      "extractionConfidence": 0.8972,
+      "extractionConfidence": 0.8609,
       "reviewStatus": "confirmed",
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-31"
       ],
       "occurrenceCount": 1
     },
     {
-      "id": "job-2026-12-30-p04-r119-01",
-      "adId": "ad-2026-12-30-p04-r119",
-      "title": "ifieds Wanted Accounts Staff (Female)",
-      "company": null,
-      "location": "Margao, Goa",
-      "category": "Finance & Accounts",
-      "experience": null,
-      "qualification": "be residing in and around",
-      "salary": null,
-      "salaryAvailable": false,
-      "employmentType": null,
-      "isFresherFriendly": false,
-      "isWalkIn": false,
-      "walkInDetails": null,
-      "description": "ifieds\nWanted Accounts Staff (Female)\nhaving Knowledge of Tally for a\nGompany in Margao. Candidate\nshould be residing in and around\nMargao. Gontact: 9637083997.\n2026037441",
-      "responsibilities": [],
-      "requirements": [
-        "be residing in and around"
-      ],
-      "contactPhone": [
-        "+919637083997"
-      ],
-      "contactEmail": [],
-      "applicationDeadline": null,
-      "publicationDate": "2026-12-30",
-      "newspaperSource": "O Heraldo",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "adCropRef": null,
-      "thumbnailRef": null,
-      "ocrConfidence": 0.934,
-      "isLowConfidence": false,
-      "adCategory": "job_vacancy",
-      "detectionConfidence": 0.82,
-      "classificationConfidence": 0.93,
-      "extractionConfidence": 0.917,
-      "reviewStatus": "confirmed",
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1
-    },
-    {
-      "id": "job-2026-12-30-p04-r121-s1-01",
-      "adId": "ad-2026-12-30-p04-r121-s1",
-      "title": "computer typist and front office girl",
-      "company": null,
-      "location": "Margao, Goa",
-      "category": "Hospitality",
-      "experience": null,
-      "qualification": null,
-      "salary": null,
-      "salaryAvailable": false,
-      "employmentType": null,
-      "isFresherFriendly": false,
-      "isWalkIn": false,
-      "walkInDetails": null,
-      "description": "Wanted urgently computer typist\nand front office girl in Margao. Contact 8668615588.\n2026037458",
-      "responsibilities": [],
-      "requirements": [],
-      "contactPhone": [
-        "+918668615588"
-      ],
-      "contactEmail": [],
-      "applicationDeadline": null,
-      "publicationDate": "2026-12-30",
-      "newspaperSource": "O Heraldo",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "adCropRef": null,
-      "thumbnailRef": null,
-      "ocrConfidence": 0.9182,
-      "isLowConfidence": false,
-      "adCategory": "job_vacancy",
-      "detectionConfidence": 0.82,
-      "classificationConfidence": 0.8,
-      "extractionConfidence": 0.8341,
-      "reviewStatus": "confirmed",
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-29",
-        "2026-12-30"
-      ],
-      "occurrenceCount": 2
-    },
-    {
-      "id": "job-2026-12-30-p04-r121-s2-01",
-      "adId": "ad-2026-12-30-p04-r121-s2",
-      "title": "Field officer, security supervisor, security guard",
-      "company": null,
-      "location": null,
-      "category": "Engineering & Technical",
-      "experience": null,
-      "qualification": null,
-      "salary": null,
-      "salaryAvailable": false,
-      "employmentType": null,
-      "isFresherFriendly": false,
-      "isWalkIn": false,
-      "walkInDetails": null,
-      "description": "Urgently Required Field officer,\nsecurity supervisor, security guard,\nsecurity lady guard Accommodation available Phone 7507483697,\n7507481397, 9096353001.\n2026037478",
-      "responsibilities": [],
-      "requirements": [],
-      "contactPhone": [
-        "+917507483697",
-        "+917507481397",
-        "+919096353001"
-      ],
-      "contactEmail": [],
-      "applicationDeadline": null,
-      "publicationDate": "2026-12-30",
-      "newspaperSource": "O Heraldo",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "adCropRef": null,
-      "thumbnailRef": null,
-      "ocrConfidence": 0.9182,
-      "isLowConfidence": false,
-      "adCategory": "job_vacancy",
-      "detectionConfidence": 0.82,
-      "classificationConfidence": 0.97,
-      "extractionConfidence": 0.7591,
-      "reviewStatus": "confirmed",
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-29",
-        "2026-12-30"
-      ],
-      "occurrenceCount": 2
-    },
-    {
-      "id": "job-2026-12-30-p04-r123-01",
-      "adId": "ad-2026-12-30-p04-r123",
-      "title": "Office Assistant",
+      "id": "job-2026-12-31-p04-r065-01",
+      "adId": "ad-2026-12-31-p04-r065",
+      "title": "Office Assistant:(2), Driv",
       "company": null,
       "location": "Margao, Goa",
       "category": "Administration",
       "experience": null,
-      "qualification": "graduate",
+      "qualification": "be preferred",
       "salary": null,
       "salaryAvailable": false,
       "employmentType": null,
       "isFresherFriendly": false,
       "isWalkIn": false,
       "walkInDetails": null,
-      "description": "Required Female Office Assistant\nwith fluent English, graduate, good\ncomputer typing speed, two wheeler license and driver with badge\nLMV. Margao contact 9822168585\n2026037479",
+      "description": "Wanted Office Assistant:(2), Driv-\nPass. -Candidates: ‘from ‘in -and\naround, Margao: will be preferred.\nOffice No. 5, Maty’s Abode Building, Shirvodem, PO. Navelim, Margio: Goa. Ph: 7020862323/\n2026037440",
       "responsibilities": [],
       "requirements": [
-        "graduate"
+        "be preferred"
       ],
       "contactPhone": [
-        "+919822168585"
+        "+917020862323"
       ],
       "contactEmail": [],
       "applicationDeadline": null,
-      "publicationDate": "2026-12-30",
+      "publicationDate": "2026-12-31",
       "newspaperSource": "O Heraldo",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "adCropRef": null,
       "thumbnailRef": null,
-      "ocrConfidence": 0.9304,
+      "ocrConfidence": 0.7847,
       "isLowConfidence": false,
       "adCategory": "job_vacancy",
       "detectionConfidence": 0.82,
-      "classificationConfidence": 0.67,
-      "extractionConfidence": 0.9152,
+      "classificationConfidence": 0.88,
+      "extractionConfidence": 0.8423,
       "reviewStatus": "confirmed",
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "occurrenceCount": 2
     },
     {
-      "id": "job-2026-12-30-p04-r127-01",
-      "adId": "ad-2026-12-30-p04-r127",
-      "title": "Reception",
+      "id": "job-2026-12-31-p04-r066-01",
+      "adId": "ad-2026-12-31-p04-r066",
+      "title": "weception",
       "company": "Mayflower Beach Resort",
       "location": "Calangute, Goa",
       "category": "Hospitality",
@@ -2662,7 +2755,7 @@
       "isFresherFriendly": false,
       "isWalkIn": false,
       "walkInDetails": null,
-      "description": "Required Reception salary\n14000-17000, Part time Breaktast\ncooks & full time cooks. Contact\nMayflower Beach Resort. Tito’s\nlane, Calangute, Baga. Between 10\na. mto 4pm. Contact 9822685690\n2026037530",
+      "description": "Required weception salary\n14000-17000, Part time Breakfast\ncooks & full time ‘cooks.. Contact\nMayflower Beach Resort. Tito’s\nlane, Calangute, Baga..Betwéen 10\n4.m'to:4-pm..Contact 9822685690",
       "responsibilities": [],
       "requirements": [],
       "contactPhone": [
@@ -2670,33 +2763,32 @@
       ],
       "contactEmail": [],
       "applicationDeadline": null,
-      "publicationDate": "2026-12-30",
+      "publicationDate": "2026-12-31",
       "newspaperSource": "O Heraldo",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "adCropRef": null,
       "thumbnailRef": null,
-      "ocrConfidence": 0.8271,
+      "ocrConfidence": 0.7878,
       "isLowConfidence": false,
       "adCategory": "job_vacancy",
       "detectionConfidence": 0.82,
       "classificationConfidence": 0.7,
-      "extractionConfidence": 0.8385,
+      "extractionConfidence": 0.8189,
       "reviewStatus": "confirmed",
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-29",
-        "2026-12-30"
+        "2026-12-31"
       ],
-      "occurrenceCount": 2
+      "occurrenceCount": 1
     },
     {
-      "id": "job-2026-12-30-p04-r131-01",
-      "adId": "ad-2026-12-30-p04-r131",
-      "title": "experienced Driver",
+      "id": "job-2026-12-31-p04-r067-01",
+      "adId": "ad-2026-12-31-p04-r067",
+      "title": "driver",
       "company": null,
-      "location": "Verna, Goa",
+      "location": null,
       "category": "Logistics & Driving",
       "experience": null,
       "qualification": null,
@@ -2706,51 +2798,7 @@
       "isFresherFriendly": false,
       "isWalkIn": false,
       "walkInDetails": null,
-      "description": "Uriver required— Verna, Goa. We\nare looking for an experienced\nDriver for an Ashok Leyland Dost\nvehicle in Verna, Goa. please contact: 7391059527\n2026037531",
-      "responsibilities": [],
-      "requirements": [],
-      "contactPhone": [
-        "+917391059527"
-      ],
-      "contactEmail": [],
-      "applicationDeadline": null,
-      "publicationDate": "2026-12-30",
-      "newspaperSource": "O Heraldo",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "adCropRef": null,
-      "thumbnailRef": null,
-      "ocrConfidence": 0.914,
-      "isLowConfidence": false,
-      "adCategory": "job_vacancy",
-      "detectionConfidence": 0.82,
-      "classificationConfidence": 0.92,
-      "extractionConfidence": 0.832,
-      "reviewStatus": "confirmed",
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-29",
-        "2026-12-30"
-      ],
-      "occurrenceCount": 2
-    },
-    {
-      "id": "job-2026-12-30-p04-r133-s1-01",
-      "adId": "ad-2026-12-30-p04-r133-s1",
-      "title": "driver",
-      "company": null,
-      "location": null,
-      "category": "Hospitality",
-      "experience": null,
-      "qualification": null,
-      "salary": null,
-      "salaryAvailable": false,
-      "employmentType": null,
-      "isFresherFriendly": false,
-      "isWalkIn": false,
-      "walkInDetails": null,
-      "description": "Looking for a driver for a housekeeping company in south. Call\n-9881073138\n2026037539",
+      "description": "Looking for a driver for a nousekeeping company in south. Call\n-9881073138\n2026037539",
       "responsibilities": [],
       "requirements": [],
       "contactPhone": [
@@ -2758,166 +2806,81 @@
       ],
       "contactEmail": [],
       "applicationDeadline": null,
-      "publicationDate": "2026-12-30",
+      "publicationDate": "2026-12-31",
       "newspaperSource": "O Heraldo",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "adCropRef": null,
       "thumbnailRef": null,
-      "ocrConfidence": 0.9145,
+      "ocrConfidence": 0.9379,
       "isLowConfidence": false,
       "adCategory": "job_vacancy",
       "detectionConfidence": 0.82,
-      "classificationConfidence": 0.97,
-      "extractionConfidence": 0.7572,
+      "classificationConfidence": 0.92,
+      "extractionConfidence": 0.769,
       "reviewStatus": "confirmed",
       "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
-      "occurrenceCount": 2
+      "occurrenceCount": 3
     },
     {
-      "id": "job-2026-12-30-p04-r133-s2-01",
-      "adId": "ad-2026-12-30-p04-r133-s2",
-      "title": "security guard and Lifeguard",
-      "company": null,
-      "location": "Colva, Goa",
-      "category": "Hospitality",
-      "experience": null,
-      "qualification": "be provided",
-      "salary": null,
-      "salaryAvailable": false,
-      "employmentType": null,
-      "isFresherFriendly": false,
-      "isWalkIn": false,
-      "walkInDetails": null,
-      "description": "security guard and Lifeguard\nwanted for a hotel in Colva. Lifeguard must know how to swim.\nCertification required; training can\nbe provided.Contact: +91\n8788224414\n2026037541",
-      "responsibilities": [],
-      "requirements": [
-        "be provided"
-      ],
-      "contactPhone": [
-        "+918788224414"
-      ],
-      "contactEmail": [],
-      "applicationDeadline": null,
-      "publicationDate": "2026-12-30",
-      "newspaperSource": "O Heraldo",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "adCropRef": null,
-      "thumbnailRef": null,
-      "ocrConfidence": 0.9145,
-      "isLowConfidence": false,
-      "adCategory": "job_vacancy",
-      "detectionConfidence": 0.82,
-      "classificationConfidence": 0.93,
-      "extractionConfidence": 0.9073,
-      "reviewStatus": "confirmed",
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-29",
-        "2026-12-30"
-      ],
-      "occurrenceCount": 2
-    },
-    {
-      "id": "job-2026-12-30-p04-r135-01",
-      "adId": "ad-2026-12-30-p04-r135",
-      "title": "Cashier, Waiters or part time Waiters for night shift",
+      "id": "job-2026-12-31-p04-r068-01",
+      "adId": "ad-2026-12-31-p04-r068",
+      "title": "NECOWINAZANINTT LUM OFFICE ASSISTANT",
       "company": null,
       "location": "Margao, Goa",
-      "category": "Hospitality",
+      "category": "Finance & Accounts",
       "experience": null,
-      "qualification": null,
-      "salary": null,
-      "salaryAvailable": false,
-      "employmentType": "Part-time",
-      "isFresherFriendly": false,
-      "isWalkIn": false,
-      "walkInDetails": null,
-      "description": "Required urgently Cashier, Waiters or part time Waiters for night\nshift for a Restaurant at Margao-\nGolva Road, Goa, provided with\ngood salary, food, accommodation\nand medical. Contact:\n9657704531, 19724567 73,\n9011384531 (call after 12 noon)\n2026037561",
-      "responsibilities": [],
-      "requirements": [],
-      "contactPhone": [
-        "+919657704531",
-        "+919011384531"
-      ],
-      "contactEmail": [],
-      "applicationDeadline": null,
-      "publicationDate": "2026-12-30",
-      "newspaperSource": "O Heraldo",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "adCropRef": null,
-      "thumbnailRef": null,
-      "ocrConfidence": 0.8729,
-      "isLowConfidence": false,
-      "adCategory": "job_vacancy",
-      "detectionConfidence": 0.82,
-      "classificationConfidence": 0.75,
-      "extractionConfidence": 0.8115,
-      "reviewStatus": "confirmed",
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-29",
-        "2026-12-30"
-      ],
-      "occurrenceCount": 2
-    },
-    {
-      "id": "job-2026-12-30-p04-r136-s1-01",
-      "adId": "ad-2026-12-30-p04-r136-s1",
-      "title": "Waiter",
-      "company": null,
-      "location": "South Goa, Goa",
-      "category": "Hospitality",
-      "experience": null,
-      "qualification": null,
+      "qualification": "Graduate",
       "salary": null,
       "salaryAvailable": false,
       "employmentType": null,
       "isFresherFriendly": false,
       "isWalkIn": false,
       "walkInDetails": null,
-      "description": "Wanted Waiter to work In Family\nRestaurant in South Goa. Please\ncontact on WhatsApp 7350771241.\n2026037562",
+      "description": "/NECOWINAZANINTT LUM\nOFFICE ASSISTANT\nREQUIREMENTS:\n1. Graduate.\n2. Fluentin English.\n3. Experienced in Tally Prime, MS Word, MS\nExcel & Other Basic Computer Aplications.\n4. Experienced in Accounting.\nEmailld: |\nar_constructions@yahoo.com.\narenvirotech@yahoo.com’\nWorkplace: F-10, 1* Floor, Profit.\nCentre Building, Opp. Kadamba\nBus Stand, Fatorda, Margao, Goa.\nCall On: 9881883876\n| 9026037797-1.",
       "responsibilities": [],
-      "requirements": [],
-      "contactPhone": [
-        "+917350771241"
+      "requirements": [
+        "Graduate"
       ],
-      "contactEmail": [],
+      "contactPhone": [
+        "+919881883876",
+        "+919026037797"
+      ],
+      "contactEmail": [
+        "ar_constructions@yahoo.com",
+        "arenvirotech@yahoo.com"
+      ],
       "applicationDeadline": null,
-      "publicationDate": "2026-12-30",
+      "publicationDate": "2026-12-31",
       "newspaperSource": "O Heraldo",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "adCropRef": null,
       "thumbnailRef": null,
-      "ocrConfidence": 0.9125,
+      "ocrConfidence": 0.7808,
       "isLowConfidence": false,
       "adCategory": "job_vacancy",
-      "detectionConfidence": 0.82,
-      "classificationConfidence": 0.8,
-      "extractionConfidence": 0.8313,
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.67,
+      "extractionConfidence": 0.8404,
       "reviewStatus": "confirmed",
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-29",
-        "2026-12-30"
+        "2026-12-31"
       ],
-      "occurrenceCount": 2
+      "occurrenceCount": 1
     },
     {
-      "id": "job-2026-12-30-p04-r138-01",
-      "adId": "ad-2026-12-30-p04-r138",
-      "title": "Office Assistant",
+      "id": "job-2026-12-31-p04-r073-01",
+      "adId": "ad-2026-12-31-p04-r073",
+      "title": "we are-hiring. Office Assistant",
       "company": null,
       "location": "Margao, Goa",
       "category": "Administration",
@@ -2926,10 +2889,10 @@
       "salary": null,
       "salaryAvailable": false,
       "employmentType": null,
-      "isFresherFriendly": true,
+      "isFresherFriendly": false,
       "isWalkIn": false,
       "walkInDetails": null,
-      "description": "We are hiring. Office Assistant for\nGomplete Solution- Insurance Office in Pajifond, Margao. Training\nProvided. Salary starting from\n12,000 + incentives. Freshers can\napply. Candidates nearby preferred,\nFemale Preferred. Immediate Hiring\nsend Resume: 8411944275\n2026037569",
+      "description": "we are-hiring. Office Assistant for\nComplete ‘Solution- Insurance Office in Pajifond, Margao. Training\nProvided.. Salary starting: from\nFemale Preterred..!mmediate Hiring\nSend Resume: 8411944275\n2026037569",
       "responsibilities": [],
       "requirements": [],
       "contactPhone": [
@@ -2937,30 +2900,29 @@
       ],
       "contactEmail": [],
       "applicationDeadline": null,
-      "publicationDate": "2026-12-30",
+      "publicationDate": "2026-12-31",
       "newspaperSource": "O Heraldo",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "adCropRef": null,
       "thumbnailRef": null,
-      "ocrConfidence": 0.9025,
+      "ocrConfidence": 0.8408,
       "isLowConfidence": false,
       "adCategory": "job_vacancy",
       "detectionConfidence": 0.82,
       "classificationConfidence": 0.99,
-      "extractionConfidence": 0.8262,
+      "extractionConfidence": 0.7954,
       "reviewStatus": "confirmed",
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-29",
-        "2026-12-30"
+        "2026-12-31"
       ],
-      "occurrenceCount": 2
+      "occurrenceCount": 1
     },
     {
-      "id": "job-2026-12-30-p04-r140-01",
-      "adId": "ad-2026-12-30-p04-r140",
+      "id": "job-2026-12-31-p04-r075-01",
+      "adId": "ad-2026-12-31-p04-r075",
       "title": "dedicated and qualified teachers",
       "company": null,
       "location": "Mapusa, Goa",
@@ -2973,7 +2935,7 @@
       "isFresherFriendly": false,
       "isWalkIn": false,
       "walkInDetails": null,
-      "description": "Urgently Required— leachers. A\nreputed school in Mapusa urgently\nrequires dedicated and qualified\nteachers for the following subjects:\nEnglish Teacher, Mathematics\nTeacher, Science Teacher, Konkani\nTeacher, Physical Education’ Fitness Trainer. Qualification: B.A. B.\nEd. preferred. Should be sincere,\ndedicated, responsible, passionate\nabout teaching. Interested candidates may kindly — contact:\n9923477005 /800773/7733 divin\nemercy///@gmail.com\n2026037577",
+      "description": "Urgently Required— leachers. A\nreputed school in Mapusa urgently\nrequires dedicated and qualified\nteachers for the following subjects:\nEnglish Teacher, Mathematics\nTeacher, Science Teacher, Konkani\nTeacher, Physical Education/ Fitness Trainer. Qualification: B.A. B.\nEd. preferred. Should be sincere,\ndedicated, responsible, passionate\nabout teaching. Interested candidates may Kindly contact:\n9923477005 /8007737/733 divin\nemercy///@gmail.com\n2026037577",
       "responsibilities": [],
       "requirements": [
         "B.A, be sincere"
@@ -2983,79 +2945,35 @@
       ],
       "contactEmail": [],
       "applicationDeadline": null,
-      "publicationDate": "2026-12-30",
+      "publicationDate": "2026-12-31",
       "newspaperSource": "O Heraldo",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "adCropRef": null,
       "thumbnailRef": null,
-      "ocrConfidence": 0.8686,
+      "ocrConfidence": 0.8925,
       "isLowConfidence": false,
       "adCategory": "job_vacancy",
       "detectionConfidence": 0.82,
       "classificationConfidence": 0.99,
-      "extractionConfidence": 0.8843,
+      "extractionConfidence": 0.8962,
       "reviewStatus": "confirmed",
       "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
-      "occurrenceCount": 2
+      "occurrenceCount": 3
     },
     {
-      "id": "job-2026-12-30-p04-r141-01",
-      "adId": "ad-2026-12-30-p04-r141",
-      "title": "graduate or in computers with experience in social media",
+      "id": "job-2026-12-31-p04-r079-01",
+      "adId": "ad-2026-12-31-p04-r079",
+      "title": "walters Kitchen helpers, indian Chinese tandoori",
       "company": null,
-      "location": "Panaji, Goa",
+      "location": null,
       "category": "Hospitality",
-      "experience": null,
-      "qualification": "graduate or in computers",
-      "salary": null,
-      "salaryAvailable": false,
-      "employmentType": null,
-      "isFresherFriendly": false,
-      "isWalkIn": false,
-      "walkInDetails": null,
-      "description": "Wanted graduate or in computers\nwith experience in social media\nmarketing to work for hospitality\nfirm in Panaji Send cv: 8806448765\nwith expected salary\n2026037579",
-      "responsibilities": [],
-      "requirements": [
-        "graduate or in computers"
-      ],
-      "contactPhone": [
-        "+918806448765"
-      ],
-      "contactEmail": [],
-      "applicationDeadline": null,
-      "publicationDate": "2026-12-30",
-      "newspaperSource": "O Heraldo",
-      "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
-      "adCropRef": null,
-      "thumbnailRef": null,
-      "ocrConfidence": 0.9368,
-      "isLowConfidence": false,
-      "adCategory": "job_vacancy",
-      "detectionConfidence": 0.82,
-      "classificationConfidence": 0.99,
-      "extractionConfidence": 0.9184,
-      "reviewStatus": "confirmed",
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
-      "publicationDates": [
-        "2026-12-30"
-      ],
-      "occurrenceCount": 1
-    },
-    {
-      "id": "job-2026-12-30-p04-r143-01",
-      "adId": "ad-2026-12-30-p04-r143",
-      "title": "Office assistants/ Secretary, Architects, Civil Engineers, Office peons",
-      "company": null,
-      "location": "Goa",
-      "category": "Administration",
       "experience": null,
       "qualification": null,
       "salary": null,
@@ -3064,31 +2982,558 @@
       "isFresherFriendly": false,
       "isWalkIn": false,
       "walkInDetails": null,
-      "description": "Wanted Office assistants/ Secretary, Architects, Civil Engineers,\nOffice peons for Architects design\nConsultancy studio. Interested may\nsend GV on :‘mangootatastu\ndio@gmail.comatPorvorim,\nGoa. (Near Secretariat)\n2026037581",
+      "description": "Urgently required walters Kitchen\nhelpers, indian Chinese tandoori\ncook call 9822133048 Tinho\n2026037754\n| ot Fy",
       "responsibilities": [],
       "requirements": [],
-      "contactPhone": [],
-      "contactEmail": [
-        "dio@gmail.comatporvorim"
+      "contactPhone": [
+        "+919822133048"
       ],
+      "contactEmail": [],
       "applicationDeadline": null,
-      "publicationDate": "2026-12-30",
+      "publicationDate": "2026-12-31",
       "newspaperSource": "O Heraldo",
       "pageNumber": 4,
-      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-30/page/4",
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
       "adCropRef": null,
       "thumbnailRef": null,
-      "ocrConfidence": 0.8046,
+      "ocrConfidence": 0.7831,
+      "isLowConfidence": false,
+      "adCategory": "job_vacancy",
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.97,
+      "extractionConfidence": 0.6915,
+      "reviewStatus": "confirmed",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1
+    },
+    {
+      "id": "job-2026-12-31-p04-r083-01",
+      "adId": "ad-2026-12-31-p04-r083",
+      "title": "Urgeni hiring",
+      "company": null,
+      "location": null,
+      "category": "Sales & Marketing",
+      "experience": null,
+      "qualification": null,
+      "salary": null,
+      "salaryAvailable": false,
+      "employmentType": null,
+      "isFresherFriendly": false,
+      "isWalkIn": false,
+      "walkInDetails": null,
+      "description": "Urgeni hiring in Golva- Evening &\nNight shift for Counter Sales. Boys\n& Cafe:Supervisor at Cremeux Bakery Cafe. Attractive salary + Benefits: Gall- 8805596557 —",
+      "responsibilities": [],
+      "requirements": [],
+      "contactPhone": [
+        "+918805596557"
+      ],
+      "contactEmail": [],
+      "applicationDeadline": null,
+      "publicationDate": "2026-12-31",
+      "newspaperSource": "O Heraldo",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "adCropRef": null,
+      "thumbnailRef": null,
+      "ocrConfidence": 0.8126,
+      "isLowConfidence": false,
+      "adCategory": "job_vacancy",
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.75,
+      "extractionConfidence": 0.7063,
+      "reviewStatus": "confirmed",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1
+    },
+    {
+      "id": "job-2026-12-31-p04-r085-01",
+      "adId": "ad-2026-12-31-p04-r085",
+      "title": "cook waiter Dishwasher",
+      "company": null,
+      "location": "Panjim, Goa",
+      "category": "Hospitality",
+      "experience": null,
+      "qualification": null,
+      "salary": null,
+      "salaryAvailable": false,
+      "employmentType": null,
+      "isFresherFriendly": false,
+      "isWalkIn": false,
+      "walkInDetails": null,
+      "description": "Wanted cook waiter Dishwasher\nhouse Maid in around panjim food\naccommodations provided call\n9822102472.\n2026037587",
+      "responsibilities": [],
+      "requirements": [],
+      "contactPhone": [
+        "+919822102472"
+      ],
+      "contactEmail": [],
+      "applicationDeadline": null,
+      "publicationDate": "2026-12-31",
+      "newspaperSource": "O Heraldo",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "adCropRef": null,
+      "thumbnailRef": null,
+      "ocrConfidence": 0.8927,
       "isLowConfidence": false,
       "adCategory": "job_vacancy",
       "detectionConfidence": 0.82,
       "classificationConfidence": 0.85,
-      "extractionConfidence": 0.7773,
+      "extractionConfidence": 0.8214,
       "reviewStatus": "confirmed",
-      "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
       "publicationDates": [
-        "2026-12-30"
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1
+    },
+    {
+      "id": "job-2026-12-31-p04-r089-s1-01",
+      "adId": "ad-2026-12-31-p04-r089-s1",
+      "title": "BUSINESS DEVELOPMENT EXECUTIVE",
+      "company": null,
+      "location": "Margao, Goa",
+      "category": "Sales & Marketing",
+      "experience": null,
+      "qualification": "Graduate, be capable of visiting companies",
+      "salary": null,
+      "salaryAvailable": false,
+      "employmentType": "Contract",
+      "isFresherFriendly": false,
+      "isWalkIn": false,
+      "walkInDetails": null,
+      "description": "202603 / 600\nWANTED\nBUSINESS DEVELOPMENT\nEXECUTIVE\nQualification: Graduate. Candidate\nshould be capable of visiting companies,\nindustries, to promote security and\noutsourcing services. Business\ncontracts. Marketing experience\npreferred. Must have fluent Englishspeaking and communication skills.\nInterview on 5° January 2027,\n10 am to 4 pm)\nAt Kurtarkar Classic A-2 Shop\nNo- G-7, Opp: Lawandes Hospital,\nAquem, Margao, Goal Sand your\nResume on 9421249677\n2026037633-2",
+      "responsibilities": [],
+      "requirements": [
+        "Graduate, be capable of visiting companies"
+      ],
+      "contactPhone": [
+        "+919421249677"
+      ],
+      "contactEmail": [],
+      "applicationDeadline": null,
+      "publicationDate": "2026-12-31",
+      "newspaperSource": "O Heraldo",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "adCropRef": null,
+      "thumbnailRef": null,
+      "ocrConfidence": 0.9297,
+      "isLowConfidence": false,
+      "adCategory": "job_vacancy",
+      "detectionConfidence": 0.9,
+      "classificationConfidence": 0.99,
+      "extractionConfidence": 0.9148,
+      "reviewStatus": "confirmed",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1
+    },
+    {
+      "id": "job-2026-12-31-p04-r091-01",
+      "adId": "ad-2026-12-31-p04-r091",
+      "title": "Urgently require: a waiter",
+      "company": null,
+      "location": "Colva, Goa",
+      "category": "Hospitality",
+      "experience": null,
+      "qualification": null,
+      "salary": null,
+      "salaryAvailable": false,
+      "employmentType": null,
+      "isFresherFriendly": false,
+      "isWalkIn": false,
+      "walkInDetails": null,
+      "description": "Urgently require: a waiter: for\nVailankanni cottages: ‘colva. Break\nshift 7:00. to: 2:00.-and 7:00 to\n11:00. Salary 14k: Accommoda-\n9822159523.",
+      "responsibilities": [],
+      "requirements": [],
+      "contactPhone": [
+        "+919822159523"
+      ],
+      "contactEmail": [],
+      "applicationDeadline": null,
+      "publicationDate": "2026-12-31",
+      "newspaperSource": "O Heraldo",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "adCropRef": null,
+      "thumbnailRef": null,
+      "ocrConfidence": 0.7805,
+      "isLowConfidence": false,
+      "adCategory": "job_vacancy",
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.7,
+      "extractionConfidence": 0.7652,
+      "reviewStatus": "confirmed",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1
+    },
+    {
+      "id": "job-2026-12-31-p04-r094-01",
+      "adId": "ad-2026-12-31-p04-r094",
+      "title": "Driver to driver Hearse Van",
+      "company": null,
+      "location": "Margao, Goa",
+      "category": "Logistics & Driving",
+      "experience": null,
+      "qualification": null,
+      "salary": "Rs. 19,000",
+      "salaryAvailable": true,
+      "employmentType": null,
+      "isFresherFriendly": false,
+      "isWalkIn": false,
+      "walkInDetails": null,
+      "description": "Wanted Driver to driver Hearse\nVan in Margao Accomodation provided. Salary Rs. 19,000 + tips +\ncommission. Call: 8668622294\n2026037609",
+      "responsibilities": [],
+      "requirements": [],
+      "contactPhone": [
+        "+918668622294"
+      ],
+      "contactEmail": [],
+      "applicationDeadline": null,
+      "publicationDate": "2026-12-31",
+      "newspaperSource": "O Heraldo",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "adCropRef": null,
+      "thumbnailRef": null,
+      "ocrConfidence": 0.95,
+      "isLowConfidence": false,
+      "adCategory": "job_vacancy",
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.88,
+      "extractionConfidence": 0.925,
+      "reviewStatus": "confirmed",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1
+    },
+    {
+      "id": "job-2026-12-31-p04-r112-01",
+      "adId": "ad-2026-12-31-p04-r112",
+      "title": "Staff cook Chinese Asst. Cook",
+      "company": null,
+      "location": "Porvorim, Goa",
+      "category": "Hospitality",
+      "experience": null,
+      "qualification": null,
+      "salary": null,
+      "salaryAvailable": false,
+      "employmentType": null,
+      "isFresherFriendly": false,
+      "isWalkIn": false,
+      "walkInDetails": null,
+      "description": "Urgent Required for Restaurant\nStaff cook Chinese Asst. Cook\n,landoori Asst: Gook, Indian Asst.\nCook, Kitchen Helpers, Dish washet, Bar Tenders ,Security Guard (Attractive Salary, food & accommo-\nAshirwad Porvorim. Contact-\n7767955536,",
+      "responsibilities": [],
+      "requirements": [],
+      "contactPhone": [
+        "+917767955536"
+      ],
+      "contactEmail": [],
+      "applicationDeadline": null,
+      "publicationDate": "2026-12-31",
+      "newspaperSource": "O Heraldo",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "adCropRef": null,
+      "thumbnailRef": null,
+      "ocrConfidence": 0.7932,
+      "isLowConfidence": false,
+      "adCategory": "job_vacancy",
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.67,
+      "extractionConfidence": 0.7716,
+      "reviewStatus": "confirmed",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1
+    },
+    {
+      "id": "job-2026-12-31-p04-r115-01",
+      "adId": "ad-2026-12-31-p04-r115",
+      "title": "Female Staff as Sales cum Billing Assistant",
+      "company": null,
+      "location": "Verna, Goa",
+      "category": "Finance & Accounts",
+      "experience": null,
+      "qualification": "be fluent in English and have basic knowle",
+      "salary": null,
+      "salaryAvailable": false,
+      "employmentType": null,
+      "isFresherFriendly": true,
+      "isWalkIn": false,
+      "walkInDetails": null,
+      "description": "Required Female Staff as Sales\ncum Billing Assistant for a Food\nmanufacturing unit in Verna Industrial Estate. Should be fluent in English and have basic knowledge of\nComputers. Salary 20k. Freshers\nmay apply. Email CVonvaznee\nna@gmail.com, whatsapp\n+97649863238.\n2026037680",
+      "responsibilities": [],
+      "requirements": [
+        "be fluent in English and have basic knowle"
+      ],
+      "contactPhone": [],
+      "contactEmail": [
+        "na@gmail.com"
+      ],
+      "applicationDeadline": null,
+      "publicationDate": "2026-12-31",
+      "newspaperSource": "O Heraldo",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "adCropRef": null,
+      "thumbnailRef": null,
+      "ocrConfidence": 0.9024,
+      "isLowConfidence": false,
+      "adCategory": "job_vacancy",
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.81,
+      "extractionConfidence": 0.9012,
+      "reviewStatus": "confirmed",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1
+    },
+    {
+      "id": "job-2026-12-31-p04-r121-01",
+      "adId": "ad-2026-12-31-p04-r121",
+      "title": "Interested candidates, please",
+      "company": null,
+      "location": "Panaji, Goa",
+      "category": "General",
+      "experience": null,
+      "qualification": null,
+      "salary": null,
+      "salaryAvailable": false,
+      "employmentType": null,
+      "isFresherFriendly": false,
+      "isWalkIn": false,
+      "walkInDetails": null,
+      "description": "Gold Into cash— we are hiring! Female staff required Job Locations:\n1. Panaji- Caranzalem Road, Goa.\n2. Porvorim— Pilern, Goa— 403521.\nInterested candidates, please contact us! Call/ © WhatsApp:\n7710506075\n2026037682",
+      "responsibilities": [],
+      "requirements": [],
+      "contactPhone": [
+        "+917710506075"
+      ],
+      "contactEmail": [],
+      "applicationDeadline": null,
+      "publicationDate": "2026-12-31",
+      "newspaperSource": "O Heraldo",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "adCropRef": null,
+      "thumbnailRef": null,
+      "ocrConfidence": 0.8433,
+      "isLowConfidence": false,
+      "adCategory": "staff_requirement",
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.69,
+      "extractionConfidence": 0.7967,
+      "reviewStatus": "confirmed",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1
+    },
+    {
+      "id": "job-2026-12-31-p04-r123-01",
+      "adId": "ad-2026-12-31-p04-r123",
+      "title": "Gare and Extra Curricular Activities",
+      "company": null,
+      "location": "Margao, Goa",
+      "category": "Education",
+      "experience": null,
+      "qualification": null,
+      "salary": null,
+      "salaryAvailable": false,
+      "employmentType": null,
+      "isFresherFriendly": false,
+      "isWalkIn": false,
+      "walkInDetails": null,
+      "description": "Wanted on urgent basis experienced Lady Driver/ Chaffaur to pick\n& drop kids from/ to School/ Day\nGare and Extra Curricular Activities\nin Margao. Contact: 9916902295.\n2026037688",
+      "responsibilities": [],
+      "requirements": [],
+      "contactPhone": [
+        "+919916902295"
+      ],
+      "contactEmail": [],
+      "applicationDeadline": null,
+      "publicationDate": "2026-12-31",
+      "newspaperSource": "O Heraldo",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "adCropRef": null,
+      "thumbnailRef": null,
+      "ocrConfidence": 0.9371,
+      "isLowConfidence": false,
+      "adCategory": "job_vacancy",
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.8,
+      "extractionConfidence": 0.8436,
+      "reviewStatus": "confirmed",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1
+    },
+    {
+      "id": "job-2026-12-31-p04-r125-s1-01",
+      "adId": "ad-2026-12-31-p04-r125-s1",
+      "title": "home tutor",
+      "company": null,
+      "location": "Quepem, Goa",
+      "category": "Healthcare",
+      "experience": null,
+      "qualification": null,
+      "salary": null,
+      "salaryAvailable": false,
+      "employmentType": null,
+      "isFresherFriendly": false,
+      "isWalkIn": false,
+      "walkInDetails": null,
+      "description": "Wanted home tutor for 2 nursery\nchildren in’ Quepem:. call\n8788835504",
+      "responsibilities": [],
+      "requirements": [],
+      "contactPhone": [
+        "+918788835504"
+      ],
+      "contactEmail": [],
+      "applicationDeadline": null,
+      "publicationDate": "2026-12-31",
+      "newspaperSource": "O Heraldo",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "adCropRef": null,
+      "thumbnailRef": null,
+      "ocrConfidence": 0.8205,
+      "isLowConfidence": false,
+      "adCategory": "job_vacancy",
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.8,
+      "extractionConfidence": 0.7853,
+      "reviewStatus": "confirmed",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1
+    },
+    {
+      "id": "job-2026-12-31-p04-r127-01",
+      "adId": "ad-2026-12-31-p04-r127",
+      "title": "office assistants",
+      "company": null,
+      "location": "Margao, Goa",
+      "category": "Administration",
+      "experience": "3+ yrs exp",
+      "qualification": "BCOM/ BCA/, BBA",
+      "salary": null,
+      "salaryAvailable": false,
+      "employmentType": null,
+      "isFresherFriendly": false,
+      "isWalkIn": false,
+      "walkInDetails": null,
+      "description": "Wanted office assistants for Reputed Firm, Margao. BCOM/ BCA/\nBBA, 3+ yrs exp in office management, Proficient in MS Excel &\nWord. Good communication skills.\nWhatsapp CV: 7397901635\n2026037741",
+      "responsibilities": [],
+      "requirements": [
+        "BCOM/ BCA/, BBA",
+        "3+ yrs exp"
+      ],
+      "contactPhone": [
+        "+917397901635"
+      ],
+      "contactEmail": [],
+      "applicationDeadline": null,
+      "publicationDate": "2026-12-31",
+      "newspaperSource": "O Heraldo",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "adCropRef": null,
+      "thumbnailRef": null,
+      "ocrConfidence": 0.9287,
+      "isLowConfidence": false,
+      "adCategory": "job_vacancy",
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.96,
+      "extractionConfidence": 0.9143,
+      "reviewStatus": "confirmed",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
+      ],
+      "occurrenceCount": 1
+    },
+    {
+      "id": "job-2026-12-31-p04-r129-01",
+      "adId": "ad-2026-12-31-p04-r129",
+      "title": "Engineers, or Diploma",
+      "company": null,
+      "location": "Verna, Goa",
+      "category": "Engineering & Technical",
+      "experience": null,
+      "qualification": "Diploma, 12th Pass in Nessai IDC",
+      "salary": null,
+      "salaryAvailable": false,
+      "employmentType": null,
+      "isFresherFriendly": false,
+      "isWalkIn": false,
+      "walkInDetails": null,
+      "description": "required Engineers, or Diploma\nin Electrical Electronics: Mechanical\nEngineering in Reputed. MNC in\nVerna & ‘12th Pass in Nessai IDC\nGoa: Salary as Per ‘Skill; Female\nOnly.. Contact: 9699939555, s m@smcorporationgoa.co\nmM.\n2026037745",
+      "responsibilities": [],
+      "requirements": [
+        "Diploma, 12th Pass in Nessai IDC"
+      ],
+      "contactPhone": [
+        "+919699939555"
+      ],
+      "contactEmail": [
+        "m@smcorporationgoa.co"
+      ],
+      "applicationDeadline": null,
+      "publicationDate": "2026-12-31",
+      "newspaperSource": "O Heraldo",
+      "pageNumber": 4,
+      "sourceUrl": "https://epaper.heraldgoa.in/epaper/oheraldo/2026-12-31/page/4",
+      "adCropRef": null,
+      "thumbnailRef": null,
+      "ocrConfidence": 0.7979,
+      "isLowConfidence": false,
+      "adCategory": "job_vacancy",
+      "detectionConfidence": 0.82,
+      "classificationConfidence": 0.7,
+      "extractionConfidence": 0.849,
+      "reviewStatus": "confirmed",
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2026-12-31",
+      "publicationDates": [
+        "2026-12-31"
       ],
       "occurrenceCount": 1
     }
