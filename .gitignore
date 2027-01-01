@@ -20,3 +20,6 @@ Thumbs.db
 .idea/
 .vscode/
 _site/
+
+# Generated OCR evaluation and diagnostic outputs
+scraper/evaluation-results/
