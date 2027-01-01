@@ -11,7 +11,13 @@ from config import AMBIGUOUS_SECTION_HEADINGS, CATEGORY_KEYWORDS, MIN_CLASSIFICA
 PROPERTY_PATTERNS: Tuple[str, ...] = (
     r"\b[1-5]\s*bhk\b",
     r"\b(?:flat|flats|apartments?)\s+(?:for\s+(?:rent|sale)|wanted|available|in|around)\b",
-    r"\bwanted\s+(?:a\s+)?(?:[1-5]\s*bhk\s+)?(?:flat|flats|apartments?|house|bungalow|villa|plot|plots|shop|shops|office\s+space|land|premises|showroom|godown|warehouse|commercial\s+space)\b",
+    r"\bwanted\s+(?:a\s+)?(?:[1-5]\s*bhk\s+)?(?:flat|flats|fiat|apartments?|house|bungalow|villa|plot|plots|shop|shops|office\s+space|land|premises|showroom|godown|warehouse|commercial\s+space|room|rooms|accommodation)\b",
+    r"\b(?:urgently\s+)?(?:wanted|required|looking\s+for)\s+(?:a\s+)?(?:rental|rented)\b",
+    r"\b(?:urgently\s+)?(?:wanted|required|looking\s+for)\b[^.\n]{0,45}\b(?:flat|flats|fiat|apartments?|house|bungalow|villa|room|rooms|accommodation|pg)\b(?![^.\n]{0,20}\b(?:company|business|agency|firm|hotel|resort|management)\b)",
+    r"\b(?:flat|flats|fiat|apartments?|house|bungalow|villa|room|rooms|accommodation)\s+(?:wanted|required)\b",
+    r"\b(?:car|vehicle|bike|scooter)\s+(?:wanted|required)\s+(?:on|for)\s+rent\b",
+    r"\b(?:rental|rented)\s+(?:flat|fiat|bungalow|room|house|villa|car|vehicle|accommodation)\b(?![^.\n]{0,20}\b(?:company|business|agency|firm)\b)",
+    r"\bfor\s+(?:a\s+)?transferable\s+famil(?:y|ies|y's|y’s)\b",
     r"\b(?:wanted|required|looking\s+for)\s+(?:on|for)\s+(?:rent|lease|outright\s+purchase|sale)\b",
     r"\b(?:[fr]or\s+rent|[fr]or\s+sale|on\s+rent|to\s+let|on\s+lease|outright\s+purchase|pg\s+accommodation|paying\s+guest)\b",
     r"\b(?:sq\.?\s*m(?:t|trs?)?|sq\.?\s*ft|square\s+feet|square\s+metres|square\s+meter)\b",
@@ -75,6 +81,7 @@ AGENCY_PROMO_PATTERNS: Tuple[str, ...] = (
 
 STRONG_JOB_INTENT_PATTERNS: Tuple[str, ...] = (
     r"\b(?:staff\s+required|urgently\s+required|immediately\s+required|urgent\s+hiring)\b",
+    r"\b[a-z]{3,20}\s+required\s+(?:for|at|in|with)\b",
     r"\b(?:walk[-\s]?in\s+interview|walk\s+in\s+interview)\b",
     r"\b(?:applications?\s+(?:are\s+)?invited|apply\s+within|apply\s+(?:with|before|by))\b",
     r"\b(?:send\s+(?:your\s+)?(?:resume|cv|biodata)|email\s+(?:your\s+)?(?:resume|cv|biodata))\b",
@@ -195,14 +202,39 @@ def classify_advertisement(
     positive_ev: List[str] = []
     negative_ev: List[str] = []
 
-    # 1. Hard non-job exclusions (property, matrimonial, business/tenders, courses)
-    if prop_hits and not (len(intent_hits) >= 2 and role_hits):
-        negative_ev.append(f"Property indicators matched ({len(prop_hits)})")
+    # 1. Hard non-job exclusions (property/rental/accommodation-wanted, matrimonial, business/tenders, courses)
+    has_explicit_hiring_cues = bool(
+        re.search(
+            r"\b(?:salary|remuneration|per\s+month|p\.?m\.?|resume|cv|biodata|walk[-\s]?in\s+interview|applications?\s+(?:are\s+)?invited)\b",
+            lowered,
+        )
+    )
+    is_clear_rental_tenant_notice = bool(
+        re.search(r"\bfor\s+(?:a\s+)?transferable\s+famil(?:y|ies|y's|y’s)\b", lowered)
+        or re.search(r"\b(?:wanted|required)\s+(?:a\s+)?(?:rental|rented)\b", lowered)
+        or re.search(r"\b(?:car|vehicle|bike|scooter)\s+(?:wanted|required)\s+(?:on|for)\s+rent\b", lowered)
+        or re.search(r"\b(?:flat|flats|fiat|room|rooms|bungalow|house|villa|accommodation)\b[^.\n]{0,30}\b(?:on|for)\s+rent\b", lowered)
+    )
+    if prop_hits and (
+        (is_clear_rental_tenant_notice and not (len(intent_hits) >= 2 and role_hits))
+        or not (intent_hits and role_hits)
+    ):
+        negative_ev.append(f"Property/rental indicators matched ({len(prop_hits)})")
         return ClassificationResult(
             ad_category="property_advertisement",
             is_job=False,
             confidence=min(0.95, 0.72 + 0.10 * len(prop_hits)),
             review_status="excluded",
+            reasons=negative_ev,
+            negative_evidence=negative_ev,
+        )
+    if prop_hits and not (len(intent_hits) >= 2 and has_explicit_hiring_cues):
+        negative_ev.append("Conflicting property/rental and recruitment signals; requires review")
+        return ClassificationResult(
+            ad_category="uncertain_review",
+            is_job=False,
+            confidence=0.45,
+            review_status="review_required",
             reasons=negative_ev,
             negative_evidence=negative_ev,
         )

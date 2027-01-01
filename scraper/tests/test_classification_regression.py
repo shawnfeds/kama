@@ -279,3 +279,66 @@ def test_fail_closed_publishing_gate_scenarios(tmp_path: Path):
     pub_no_jobs = json.loads((no_jobs_dir / "latest.json").read_text(encoding="utf-8"))
     assert pub_no_jobs["jobs"] == []
     assert len(pub_no_jobs["advertisements"]) == 1
+
+
+def test_jan1_rental_property_vehicle_wanted_excluded_despite_role_word(tmp_path: Path):
+    jan1_fp = (
+        "Urgently Wanted Rental Fiat, Bungalow, Room, for transferable family’s, "
+        "Banker, manager in Fatorda, Arlem, KTC, Gogol, Borda, Navelim, Aquem 8888083558"
+    )
+    res = classify_advertisement(jan1_fp, section_heading="WANTED")
+    assert res.is_job is False
+    assert res.ad_category == "property_advertisement"
+    assert res.review_status == "excluded"
+
+    # Similar rental / accommodation / vehicle wanted notices with tenant occupation words
+    similar_cases = [
+        "Wanted 2BHK Flat or Room on rent for Bank Manager in Panjim. Call 9822123456",
+        "Urgently wanted bungalow or house for transferable officer family in Margao 9822123456",
+        "Car wanted on rent for company executive in Vasco. Contact 9822123456",
+        "Wanted rental vehicle or accommodation for staff in Porvorim 9822123456",
+    ]
+    for text in similar_cases:
+        clf = classify_advertisement(text, section_heading="WANTED")
+        assert clf.is_job is False
+        assert clf.review_status == "excluded"
+
+    # Verify fail-closed publishing gate rejects an ad with excluded status even if a job object was built
+    ad_excluded = AdBlock(
+        ad_id="ad-2027-01-01-p04-r006",
+        page_number=4,
+        source_url="https://epaper.heraldgoa.in/epaper/oheraldo/2027-01-01/page/4",
+        section_heading="WANTED",
+        raw_text=jan1_fp,
+        ocr_confidence=0.90,
+        ad_category=res.ad_category,
+        detection_confidence=0.90,
+        classification_confidence=res.confidence,
+        review_status=res.review_status,
+    )
+    feed = _make_base_feed([ad_excluded], [])
+    publish_feed(feed, tmp_path)
+    published = json.loads((tmp_path / "latest.json").read_text(encoding="utf-8"))
+    assert published["jobs"] == []
+
+
+def test_genuine_recruitment_at_rental_and_property_companies_preserved():
+    genuine_cases = [
+        "Manager required at a car rental company in Panjim. Min 2 yrs exp. Call 9822123456.",
+        "Staff required for a property management company in Margao. Send CV to hr@goaproperties.in",
+        "Driver required for a vehicle rental business in Calangute. Valid badge. Ph: 9822123456",
+    ]
+    for text in genuine_cases:
+        clf = classify_advertisement(text, section_heading="SITUATIONS VACANT")
+        assert clf.is_job is True
+        assert clf.review_status == "confirmed"
+
+
+def test_conflicting_property_and_hiring_signals_routed_to_review():
+    ambiguous = (
+        "Urgently required Manager and staff, also wanted room on rent in Panjim. "
+        "Contact 9822123456."
+    )
+    clf = classify_advertisement(ambiguous, section_heading="WANTED")
+    assert clf.is_job is False
+    assert clf.review_status == "review_required"
