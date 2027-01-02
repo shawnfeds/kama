@@ -75,33 +75,92 @@ def is_text_safe_for_gemini(masked_text: str) -> bool:
     return True
 
 
-def git_persist_execution_marker(state_path: Path, edition_date: str) -> bool:
-    """Commit and push the execution marker to Git before any Gemini API call."""
+VALID_GUARD_STATUSES = {"started", "completed", "failed"}
+
+
+def _git_repo_info(state_path: Path) -> Optional[tuple[Path, str, str]]:
+    """Return (repo_root, rel_path, remote_name) if inside a git repo with a remote, else None."""
     try:
-        repo_root = state_path.resolve().parents[2]
+        probe_dir = state_path.resolve()
+        while (not probe_dir.exists() or probe_dir.is_file()) and probe_dir != probe_dir.parent:
+            probe_dir = probe_dir.parent
+        top = subprocess.run(
+            ["git", "rev-parse", "--show-toplevel"],
+            cwd=str(probe_dir),
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+        repo_root = Path(top).resolve()
         rel_path = state_path.resolve().relative_to(repo_root).as_posix()
+        remotes = subprocess.run(
+            ["git", "remote"],
+            cwd=str(repo_root),
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip().splitlines()
+        if not remotes:
+            return None
+        return repo_root, rel_path, remotes[0].strip()
+    except Exception:
+        return None
+
+
+def _current_branch(repo_root: Path) -> str:
+    return subprocess.run(
+        ["git", "rev-parse", "--abbrev-ref", "HEAD"],
+        cwd=str(repo_root),
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+
+
+def _read_remote_state(repo_root: Path, remote_ref: str, rel_path: str) -> Optional[Dict[str, Any]]:
+    show = subprocess.run(
+        ["git", "show", f"{remote_ref}:{rel_path}"],
+        cwd=str(repo_root),
+        capture_output=True,
+        text=True,
+    )
+    if show.returncode != 0:
+        return None
+    try:
+        data = json.loads(show.stdout)
+        if isinstance(data, dict) and isinstance(data.get("editions"), dict):
+            return data
+    except json.JSONDecodeError:
+        pass
+    return None
+
+
+def git_sync_remote_state(state_path: Path) -> bool:
+    """Fetch and fast-forward/rebase local branch from remote so stale checkouts see latest state."""
+    info = _git_repo_info(state_path)
+    if info is None:
+        return False
+    repo_root, _rel_path, remote = info
+    try:
+        branch = _current_branch(repo_root)
         subprocess.run(
-            ["git", "add", rel_path],
+            ["git", "fetch", remote, branch],
             cwd=str(repo_root),
             check=True,
             capture_output=True,
             text=True,
         )
-        diff = subprocess.run(
-            ["git", "diff", "--cached", "--quiet", "--", rel_path],
+        remote_ref = f"{remote}/{branch}"
+        # Only rebase if remote branch exists
+        ref_check = subprocess.run(
+            ["git", "rev-parse", "--verify", remote_ref],
             cwd=str(repo_root),
             capture_output=True,
+            text=True,
         )
-        if diff.returncode != 0:
+        if ref_check.returncode == 0:
             subprocess.run(
-                ["git", "commit", "-m", f"chore(state): mark gemini shadow started for {edition_date} [skip ci]"],
-                cwd=str(repo_root),
-                check=True,
-                capture_output=True,
-                text=True,
-            )
-            subprocess.run(
-                ["git", "push"],
+                ["git", "rebase", "--autostash", remote_ref],
                 cwd=str(repo_root),
                 check=True,
                 capture_output=True,
@@ -109,31 +168,160 @@ def git_persist_execution_marker(state_path: Path, edition_date: str) -> bool:
             )
         return True
     except Exception as exc:
+        logger.warning("Failed to sync remote Gemini execution state: %s", exc)
+        return False
+
+
+def git_persist_execution_marker(
+    state_path: Path,
+    edition_date: str,
+    phase: str = "started",
+) -> bool:
+    """Commit and push the execution marker to the remote repository (never force-push)."""
+    info = _git_repo_info(state_path)
+    if info is None:
+        logger.warning("No Git remote available to durably persist Gemini marker for %s", edition_date)
+        return False
+
+    repo_root, rel_path, remote = info
+    try:
+        branch = _current_branch(repo_root)
+        remote_ref = f"{remote}/{branch}"
+        local_state = json.loads(state_path.read_text(encoding="utf-8"))
+        desired_entry = local_state["editions"][edition_date]
+
+        def _commit_and_push_only() -> subprocess.CompletedProcess[str]:
+            subprocess.run(
+                ["git", "add", "--", rel_path],
+                cwd=str(repo_root),
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            diff = subprocess.run(
+                ["git", "diff", "--cached", "--quiet", "--", rel_path],
+                cwd=str(repo_root),
+                capture_output=True,
+            )
+            if diff.returncode != 0:
+                subprocess.run(
+                    [
+                        "git",
+                        "commit",
+                        "--only",
+                        rel_path,
+                        "-m",
+                        f"chore(state): mark gemini shadow {phase} for {edition_date} [skip ci]",
+                    ],
+                    cwd=str(repo_root),
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                )
+            return subprocess.run(
+                ["git", "push", remote, branch],
+                cwd=str(repo_root),
+                capture_output=True,
+                text=True,
+            )
+
+        push_res = _commit_and_push_only()
+        if push_res.returncode != 0:
+            # Handle push conflict safely without force-pushing
+            subprocess.run(
+                ["git", "fetch", remote, branch],
+                cwd=str(repo_root),
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            remote_state = _read_remote_state(repo_root, remote_ref, rel_path) or {"editions": {}}
+            if phase == "started" and edition_date in remote_state["editions"]:
+                # Another concurrent run already acquired this edition on the remote!
+                subprocess.run(
+                    ["git", "reset", "--hard", remote_ref],
+                    cwd=str(repo_root),
+                    capture_output=True,
+                    text=True,
+                )
+                return False
+
+            # Merge our edition entry onto remote state (preserving all other editions)
+            subprocess.run(
+                ["git", "reset", "--hard", remote_ref],
+                cwd=str(repo_root),
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            merged_editions = dict(remote_state["editions"])
+            merged_editions[edition_date] = desired_entry
+            state_path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = state_path.with_suffix(".tmp")
+            tmp.write_text(
+                json.dumps({"editions": merged_editions}, indent=2, ensure_ascii=False) + "\n",
+                encoding="utf-8",
+            )
+            tmp.replace(state_path)
+            push_res = _commit_and_push_only()
+            if push_res.returncode != 0:
+                return False
+
+        # Verify remote actually has the marker (never trust "no staged changes" alone)
+        subprocess.run(
+            ["git", "fetch", remote, branch],
+            cwd=str(repo_root),
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        verified_remote = _read_remote_state(repo_root, remote_ref, rel_path)
+        if not verified_remote or edition_date not in verified_remote["editions"]:
+            return False
+        if phase == "started" and verified_remote["editions"][edition_date].get("status") not in VALID_GUARD_STATUSES:
+            return False
+        return True
+    except Exception as exc:
         logger.warning("Failed to durably persist Gemini execution marker for %s: %s", edition_date, exc)
         return False
 
 
 class GeminiExecutionGuard:
-    """Durable per-edition execution guard preventing duplicate or retried Gemini runs."""
+    """Durable fail-closed per-edition execution guard preventing duplicate or retried Gemini runs."""
 
     def __init__(
         self,
         state_path: Path,
-        persist_fn: Optional[Callable[[Path, str], bool]] = None,
+        persist_fn: Optional[Callable[..., bool]] = None,
+        sync_fn: Optional[Callable[[Path], bool]] = None,
     ) -> None:
         self.state_path = state_path
         self.persist_fn = persist_fn or git_persist_execution_marker
+        self.sync_fn = sync_fn
 
-    def load_state(self) -> Dict[str, Any]:
+    def load_state(self) -> tuple[bool, Optional[Dict[str, Any]]]:
+        """Load and validate execution state. Fail closed on corruption, read error, or invalid schema."""
         if not self.state_path.exists():
-            return {"editions": {}}
+            return True, {"editions": {}}
         try:
             data = json.loads(self.state_path.read_text(encoding="utf-8"))
-            if isinstance(data, dict) and isinstance(data.get("editions"), dict):
-                return data
-        except (OSError, json.JSONDecodeError):
-            pass
-        return {"editions": {}}
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+            logger.warning("Gemini execution state unreadable or corrupted (%s); blocking Gemini", type(exc).__name__)
+            return False, None
+
+        if not isinstance(data, dict) or not isinstance(data.get("editions"), dict):
+            logger.warning("Gemini execution state has invalid structure; blocking Gemini")
+            return False, None
+
+        for ed_key, entry in data["editions"].items():
+            if not isinstance(ed_key, str) or not isinstance(entry, dict):
+                logger.warning("Gemini execution state contains invalid edition entry; blocking Gemini")
+                return False, None
+            if entry.get("status") not in VALID_GUARD_STATUSES:
+                logger.warning("Gemini execution state has unknown status; blocking Gemini")
+                return False, None
+
+        return True, data
 
     def save_state(self, state: Dict[str, Any]) -> None:
         self.state_path.parent.mkdir(parents=True, exist_ok=True)
@@ -141,15 +329,31 @@ class GeminiExecutionGuard:
         tmp.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         tmp.replace(self.state_path)
 
+    def _call_persist(self, edition_date: str, phase: str) -> bool:
+        try:
+            return bool(self.persist_fn(self.state_path, edition_date, phase=phase))
+        except TypeError:
+            return bool(self.persist_fn(self.state_path, edition_date))
+
     def try_acquire(self, edition_date: str, model: str) -> tuple[bool, str]:
         """Acquire exclusive per-edition lock and durably persist 'started' before any API call.
 
         Cannot be bypassed by --force, manual dispatch, or reruns.
-        Interrupted ('started') or 'failed' executions remain blocked from automatic retry.
+        Corrupted/invalid state, interrupted ('started'), or 'failed' executions remain blocked.
         """
-        state = self.load_state()
+        if self.sync_fn is not None:
+            if not self.sync_fn(self.state_path):
+                return False, "remote_sync_failed"
+        elif _git_repo_info(self.state_path) is not None:
+            if not git_sync_remote_state(self.state_path):
+                return False, "remote_sync_failed"
+
+        ok, state = self.load_state()
+        if not ok or state is None:
+            return False, "invalid_or_unreadable_state"
+
         existing = state["editions"].get(edition_date)
-        if isinstance(existing, dict) and existing.get("status") in {"started", "completed", "failed"}:
+        if isinstance(existing, dict) and existing.get("status") in VALID_GUARD_STATUSES:
             return False, f"blocked_existing_status_{existing.get('status')}"
 
         now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -164,7 +368,7 @@ class GeminiExecutionGuard:
         }
         self.save_state(state)
 
-        if not self.persist_fn(self.state_path, edition_date):
+        if not self._call_persist(edition_date, phase="started"):
             return False, "marker_persistence_failed"
 
         return True, "acquired"
@@ -175,12 +379,15 @@ class GeminiExecutionGuard:
         status: str,
         requests_attempted: int,
         requests_succeeded: int,
-        persist: bool = False,
-    ) -> None:
-        """Record final 'completed' or 'failed' status without storing any API keys or PII."""
+        persist: bool = True,
+    ) -> bool:
+        """Record final 'completed' or 'failed' status and durably persist it."""
         if status not in {"completed", "failed"}:
             status = "failed"
-        state = self.load_state()
+        ok, state = self.load_state()
+        if not ok or state is None:
+            logger.warning("Skipping final Gemini marker update due to invalid state")
+            return False
         entry = state["editions"].setdefault(edition_date, {"editionDate": edition_date})
         entry["status"] = status
         entry["finishedAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -188,7 +395,8 @@ class GeminiExecutionGuard:
         entry["requestsSucceeded"] = int(requests_succeeded)
         self.save_state(state)
         if persist:
-            self.persist_fn(self.state_path, edition_date)
+            return self._call_persist(edition_date, phase=status)
+        return True
 
 
 @dataclass(frozen=True)
@@ -542,7 +750,7 @@ def run_shadow_analysis(
                 status=final_status,
                 requests_attempted=analyzer.requests_attempted,
                 requests_succeeded=analyzer.requests_succeeded,
-                persist=False,
+                persist=True,
             )
         return out_path
     except Exception:
@@ -552,6 +760,6 @@ def run_shadow_analysis(
                 status="failed",
                 requests_attempted=analyzer.requests_attempted,
                 requests_succeeded=analyzer.requests_succeeded,
-                persist=False,
+                persist=True,
             )
         raise

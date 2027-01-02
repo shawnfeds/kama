@@ -299,3 +299,130 @@ def test_shadow_mode_cannot_alter_production_pipeline_with_force_and_errors(tmp_
     )
     assert rc3 == 0
     mock_post_2.assert_not_called()
+
+
+def test_guard_fail_closed_on_corrupt_unreadable_invalid_and_unknown_status(tmp_path: Path, monkeypatch):
+    state_path = tmp_path / "data" / "state" / "gemini_executions.json"
+    state_path.parent.mkdir(parents=True)
+
+    # 1. Missing state file initializes cleanly
+    missing_path = tmp_path / "data" / "state" / "missing.json"
+    ok_missing, loaded_missing = GeminiExecutionGuard(missing_path, persist_fn=lambda *_: True).load_state()
+    assert ok_missing is True
+    assert loaded_missing == {"editions": {}}
+
+    # 2. Corrupted JSON blocks Gemini and does NOT overwrite file
+    state_path.write_text("{corrupt json", encoding="utf-8")
+    guard = GeminiExecutionGuard(state_path=state_path, persist_fn=lambda *_: True)
+    acq_corrupt, reason_corrupt = guard.try_acquire("2027-01-02", DEFAULT_GEMINI_MODEL)
+    assert acq_corrupt is False
+    assert reason_corrupt == "invalid_or_unreadable_state"
+    assert state_path.read_text(encoding="utf-8") == "{corrupt json"
+
+    # 3. Unreadable state file blocks Gemini
+    monkeypatch.setattr(Path, "read_text", lambda *_a, **_kw: (_ for _ in ()).throw(PermissionError("denied")))
+    ok_unread, _ = guard.load_state()
+    assert ok_unread is False
+    monkeypatch.undo()
+
+    # 4. Invalid structure blocks Gemini
+    state_path.write_text(json.dumps({"editions": ["not-a-dict"]}), encoding="utf-8")
+    acq_struct, reason_struct = guard.try_acquire("2027-01-02", DEFAULT_GEMINI_MODEL)
+    assert acq_struct is False
+    assert reason_struct == "invalid_or_unreadable_state"
+
+    # 5. Unknown execution status blocks Gemini
+    state_path.write_text(json.dumps({"editions": {"2027-01-01": {"status": "weird_status"}}}), encoding="utf-8")
+    acq_unknown, reason_unknown = guard.try_acquire("2027-01-02", DEFAULT_GEMINI_MODEL)
+    assert acq_unknown is False
+    assert reason_unknown == "invalid_or_unreadable_state"
+
+
+def test_real_git_remote_concurrency_local_only_and_final_persistence(tmp_path: Path):
+    import subprocess
+
+    # 1. Local-only git repo (no remote) -> local commit alone is insufficient, must return False
+    local_only = tmp_path / "local_only"
+    local_only.mkdir()
+    subprocess.run(["git", "init"], cwd=str(local_only), check=True, capture_output=True)
+    subprocess.run(["git", "config", "user.name", "test"], cwd=str(local_only), check=True)
+    subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=str(local_only), check=True)
+    local_state = local_only / "data" / "state" / "gemini_executions.json"
+    g_local = GeminiExecutionGuard(state_path=local_state)
+    acq_local, reason_local = g_local.try_acquire("2027-01-02", DEFAULT_GEMINI_MODEL)
+    assert acq_local is False
+    assert reason_local == "marker_persistence_failed"
+
+    # 2. Bare remote + two concurrent clones (checkout_a, checkout_b)
+    bare = tmp_path / "remote.git"
+    subprocess.run(["git", "init", "--bare", str(bare)], check=True, capture_output=True)
+
+    seed = tmp_path / "seed"
+    seed.mkdir()
+    subprocess.run(["git", "init", "-b", "main"], cwd=str(seed), check=True, capture_output=True)
+    subprocess.run(["git", "remote", "add", "origin", str(bare)], cwd=str(seed), check=True)
+    subprocess.run(["git", "config", "user.name", "seed"], cwd=str(seed), check=True)
+    subprocess.run(["git", "config", "user.email", "seed@example.com"], cwd=str(seed), check=True)
+    (seed / "README.md").write_text("seed\n", encoding="utf-8")
+    subprocess.run(["git", "add", "README.md"], cwd=str(seed), check=True)
+    subprocess.run(["git", "commit", "-m", "init"], cwd=str(seed), check=True, capture_output=True)
+    subprocess.run(["git", "push", "-u", "origin", "main"], cwd=str(seed), check=True, capture_output=True)
+
+    clone_a = tmp_path / "clone_a"
+    clone_b = tmp_path / "clone_b"
+    for cl in (clone_a, clone_b):
+        cl.mkdir()
+        subprocess.run(["git", "init", "-b", "main"], cwd=str(cl), check=True, capture_output=True)
+        subprocess.run(["git", "remote", "add", "origin", str(bare)], cwd=str(cl), check=True)
+        subprocess.run(["git", "fetch", "origin", "main"], cwd=str(cl), check=True, capture_output=True)
+        subprocess.run(["git", "reset", "--hard", "origin/main"], cwd=str(cl), check=True, capture_output=True)
+        subprocess.run(["git", "config", "user.name", "github-actions[bot]"], cwd=str(cl), check=True)
+        subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], cwd=str(cl), check=True)
+
+    # Create an unrelated staged file in clone_a to ensure it is NOT accidentally committed
+    (clone_a / "unrelated.txt").write_text("do not commit", encoding="utf-8")
+    subprocess.run(["git", "add", "unrelated.txt"], cwd=str(clone_a), check=True)
+
+    guard_a = GeminiExecutionGuard(state_path=clone_a / "data" / "state" / "gemini_executions.json")
+    guard_b = GeminiExecutionGuard(state_path=clone_b / "data" / "state" / "gemini_executions.json")
+
+    # clone_a acquires 2027-01-02 and pushes 'started' to remote
+    acq_a, reason_a = guard_a.try_acquire("2027-01-02", DEFAULT_GEMINI_MODEL)
+    assert acq_a is True, reason_a
+
+    # Unrelated staged file must still be staged, not committed
+    staged_after = subprocess.run(
+        ["git", "diff", "--cached", "--name-only"],
+        cwd=str(clone_a),
+        capture_output=True,
+        text=True,
+    ).stdout
+    assert "unrelated.txt" in staged_after
+
+    # Concurrent clone_b (which started from stale checkout) tries to acquire same date -> blocked!
+    acq_b, reason_b = guard_b.try_acquire("2027-01-02", DEFAULT_GEMINI_MODEL)
+    assert acq_b is False
+    assert reason_b == "blocked_existing_status_started"
+
+    # clone_a marks finished -> durably pushed to remote
+    assert guard_a.mark_finished("2027-01-02", "completed", 3, 3, persist=True) is True
+
+    # If final-state persistence fails on another edition, remote still has 'started' so rerun stays blocked
+    acq_a2, _ = guard_a.try_acquire("2027-01-03", DEFAULT_GEMINI_MODEL)
+    assert acq_a2 is True
+    # Break remote URL temporarily to simulate failed final push
+    subprocess.run(["git", "remote", "set-url", "origin", str(tmp_path / "missing.git")], cwd=str(clone_a), check=True)
+    assert guard_a.mark_finished("2027-01-03", "completed", 1, 1, persist=True) is False
+    # clone_b still sees 'started' on remote and is blocked
+    acq_b2, reason_b2 = guard_b.try_acquire("2027-01-03", DEFAULT_GEMINI_MODEL)
+    assert acq_b2 is False
+    assert reason_b2 == "blocked_existing_status_started"
+
+
+def test_workflow_configures_git_identity_before_pipeline():
+    wf_text = Path(".github/workflows/daily-update.yml").read_text(encoding="utf-8")
+    idx_identity = wf_text.index("Configure Git identity")
+    idx_run = wf_text.index("Run kāma pipeline")
+    assert idx_identity < idx_run
+    assert "41898282+github-actions[bot]@users.noreply.github.com" in wf_text
+    assert wf_text.count("git config user.name") == 1
