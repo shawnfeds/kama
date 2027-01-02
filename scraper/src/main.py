@@ -11,6 +11,7 @@ import tempfile
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from ai.gemini_shadow import GeminiShadowAnalyzer, run_shadow_analysis
 from availability.checker import AvailabilityTracker, utc_now
 from config import PipelineConfig
 from deduplication.history import AdHistoryStore
@@ -38,6 +39,8 @@ def process_page_image(
     config: Optional[PipelineConfig] = None,
     metrics: Optional[PipelineMetrics] = None,
     diagnostics_out: Optional[List[Dict[str, Any]]] = None,
+    shadow_candidates_out: Optional[List[Dict[str, Any]]] = None,
+    shadow_crops_out: Optional[Dict[str, Any]] = None,
 ) -> tuple[List[AdBlock], List[JobVacancy], bool]:
     """Scan a newspaper page using the shared segmentation, deduplication, classification, and extraction pipeline."""
     cfg = config or PipelineConfig()
@@ -82,6 +85,14 @@ def process_page_image(
                 "publicationExclusionReasons": cand["publicationExclusionReasons"],
                 "extractedTitles": [j["title"] for j in cand["extractedJobs"]],
             })
+
+    if shadow_candidates_out is not None:
+        shadow_candidates_out.extend(page_res.candidates)
+    if shadow_crops_out is not None:
+        for cand in page_res.candidates:
+            if not cand.get("isDuplicate"):
+                x, y, bw, bh = cand["bbox"]
+                shadow_crops_out[cand["regionId"]] = img[y : y + bh, x : x + bw]
 
     return page_res.ads, page_res.jobs, bool(page_res.jobs)
 
@@ -130,6 +141,7 @@ def run_pipeline(
     local_images_dir: Optional[Path] = None,
     config: Optional[PipelineConfig] = None,
     allow_zero_jobs: bool = False,
+    shadow_output_dir: Optional[Path] = None,
 ) -> int:
     """Execute availability check and (if ready) full newspaper OCR & publishing."""
     cfg = config or PipelineConfig()
@@ -211,6 +223,8 @@ def run_pipeline(
     all_jobs: List[JobVacancy] = []
     job_pages: List[int] = []
     diagnostics_rows: List[Dict[str, Any]] = []
+    shadow_candidates: Optional[List[Dict[str, Any]]] = [] if cfg.gemini_api_key else None
+    shadow_crops: Optional[Dict[str, Any]] = {} if cfg.gemini_api_key else None
     crops_dir = data_dir / "crops" / edition.publication_date
 
     with tempfile.TemporaryDirectory(prefix="kama_pages_") as tmpdir:
@@ -233,6 +247,8 @@ def run_pipeline(
                     config=cfg,
                     metrics=metrics,
                     diagnostics_out=diagnostics_rows,
+                    shadow_candidates_out=shadow_candidates,
+                    shadow_crops_out=shadow_crops,
                 )
                 if is_job_page:
                     job_pages.append(page.page_number)
@@ -309,6 +325,27 @@ def run_pipeline(
     history_store.save()
     if local_images_dir is None:
         tracker.mark_processed(edition.publication_date)
+
+    # Shadow-mode Gemini analysis (diagnostic only, never alters production data or exit code)
+    if cfg.gemini_api_key and shadow_candidates is not None and shadow_crops is not None:
+        try:
+            analyzer = GeminiShadowAnalyzer(
+                api_key=cfg.gemini_api_key,
+                model=cfg.gemini_model,
+                max_requests=cfg.gemini_max_requests,
+            )
+            out_dir = shadow_output_dir or (Path(__file__).resolve().parents[1] / "evaluation-results" / "gemini-shadow")
+            shadow_path = run_shadow_analysis(
+                candidates=shadow_candidates,
+                crops_by_region_id=shadow_crops,
+                analyzer=analyzer,
+                edition_date=edition.publication_date,
+                output_dir=out_dir,
+            )
+            if shadow_path:
+                logger.info("Gemini shadow diagnostics saved to %s", shadow_path)
+        except Exception as exc:
+            logger.warning("Gemini shadow analysis failed safely: %s", type(exc).__name__)
 
     note = (
         f"Edition processed with documented zero-job policy ({zero_reason})."

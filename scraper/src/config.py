@@ -21,6 +21,12 @@ REQUEST_TIMEOUT_SECONDS = 25
 MAX_RETRIES = 3
 RETRY_BACKOFF_SECONDS = 2.0
 
+# Optional Gemini shadow-mode settings (never alters production decisions)
+DEFAULT_GEMINI_MODEL = "gemini-3-flash-preview"
+DEFAULT_GEMINI_MAX_REQUESTS = 15
+GEMINI_TIMEOUT_SECONDS = 20
+GEMINI_MAX_RETRIES = 2
+
 # OCR & confidence thresholds
 LOW_CONFIDENCE_THRESHOLD = 0.60
 MIN_DETECTION_CONFIDENCE = 0.50
@@ -188,4 +194,13 @@ class PipelineConfig:
     )
     tesseract_cmd: str | None = field(
         default_factory=lambda: os.environ.get("TESSERACT_CMD")
+    )
+    gemini_api_key: str | None = field(
+        default_factory=lambda: os.environ.get("GEMINI_API_KEY") or None
+    )
+    gemini_model: str = field(
+        default_factory=lambda: os.environ.get("GEMINI_MODEL") or DEFAULT_GEMINI_MODEL
+    )
+    gemini_max_requests: int = field(
+        default_factory=lambda: int(os.environ.get("GEMINI_MAX_REQUESTS", str(DEFAULT_GEMINI_MAX_REQUESTS)))
     )

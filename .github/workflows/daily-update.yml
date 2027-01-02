@@ -56,6 +56,8 @@ jobs:
       - name: Run kāma pipeline
         env:
           PYTHONPATH: ${{ github.workspace }}/scraper/src
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3-flash-preview' }}
         run: |
           ARGS="--data-dir data"
           if [ -n "${{ inputs.edition_date }}" ]; then
