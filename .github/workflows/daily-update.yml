@@ -2,11 +2,8 @@ name: Daily Newspaper Update
 
 on:
   schedule:
-    # IST = UTC + 5:30: 07:00, 07:35, 08:10, 09:00 IST
-    - cron: "30 1 * * *"
-    - cron: "5 2 * * *"
-    - cron: "40 2 * * *"
-    - cron: "30 3 * * *"
+    # 08:30 AM IST (UTC+5:30)
+    - cron: "0 3 * * *"
   workflow_dispatch:
     inputs:
       edition_date:
@@ -20,6 +17,11 @@ on:
         type: boolean
       allow_zero_jobs:
         description: "Explicitly allow publishing a verified job-free edition"
+        required: false
+        default: false
+        type: boolean
+      run_gemini_shadow:
+        description: "Run optional text-only Gemini shadow analysis (guarded per edition)"
         required: false
         default: false
         type: boolean
@@ -57,7 +59,8 @@ jobs:
         env:
           PYTHONPATH: ${{ github.workspace }}/scraper/src
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3-flash-preview' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          KAMA_RUN_GEMINI_SHADOW: ${{ github.event_name == 'schedule' && 'true' || inputs.run_gemini_shadow }}
         run: |
           ARGS="--data-dir data"
           if [ -n "${{ inputs.edition_date }}" ]; then

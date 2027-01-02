@@ -22,10 +22,11 @@ MAX_RETRIES = 3
 RETRY_BACKOFF_SECONDS = 2.0
 
 # Optional Gemini shadow-mode settings (never alters production decisions)
-DEFAULT_GEMINI_MODEL = "gemini-3-flash-preview"
-DEFAULT_GEMINI_MAX_REQUESTS = 15
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
+DEFAULT_GEMINI_MAX_REQUESTS = 10
+HARD_MAX_GEMINI_REQUESTS = 10
 GEMINI_TIMEOUT_SECONDS = 20
-GEMINI_MAX_RETRIES = 2
+GEMINI_MAX_RETRIES = 0
 
 # OCR & confidence thresholds
 LOW_CONFIDENCE_THRESHOLD = 0.60
@@ -202,5 +203,8 @@ class PipelineConfig:
         default_factory=lambda: os.environ.get("GEMINI_MODEL") or DEFAULT_GEMINI_MODEL
     )
     gemini_max_requests: int = field(
-        default_factory=lambda: int(os.environ.get("GEMINI_MAX_REQUESTS", str(DEFAULT_GEMINI_MAX_REQUESTS)))
+        default_factory=lambda: min(
+            HARD_MAX_GEMINI_REQUESTS,
+            max(0, int(os.environ.get("GEMINI_MAX_REQUESTS", str(DEFAULT_GEMINI_MAX_REQUESTS)))),
+        )
     )

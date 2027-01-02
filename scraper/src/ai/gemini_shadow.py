@@ -1,23 +1,23 @@
-"""Shadow-mode Google Gemini advertisement analyzer (diagnostic only, never alters production)."""
+"""Shadow-mode Google Gemini advertisement analyzer (text-only, diagnostic only, never alters production)."""
 
 from __future__ import annotations
 
-import base64
 import json
 import logging
 import re
-import time
+import subprocess
 from dataclasses import asdict, dataclass
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional
 
-import cv2
-import numpy as np
-import pytesseract
 import requests
 
-from config import DEFAULT_GEMINI_MODEL, GEMINI_MAX_RETRIES, GEMINI_TIMEOUT_SECONDS
-from ocr.preprocessor import resize_for_ocr
+from config import (
+    DEFAULT_GEMINI_MODEL,
+    GEMINI_TIMEOUT_SECONDS,
+    HARD_MAX_GEMINI_REQUESTS,
+)
 
 logger = logging.getLogger("kama.gemini_shadow")
 
@@ -38,28 +38,6 @@ _CONTACT_CUE_RE = re.compile(
     re.IGNORECASE,
 )
 _BOOKING_ID_RE = re.compile(r"^20\d{8}$")
-
-
-@dataclass(frozen=True)
-class OcrWordBox:
-    """Single OCR word token and its bounding box in crop-image pixel coordinates."""
-
-    text: str
-    x: int
-    y: int
-    w: int
-    h: int
-
-
-@dataclass
-class ImageRedactionResult:
-    """Outcome of attempting to redact contact regions from an ad crop."""
-
-    redacted_image: Optional[np.ndarray]
-    image_redacted: bool
-    redacted_regions_count: int
-    text_only_fallback: bool
-    reason: Optional[str] = None
 
 
 def mask_contact_info(text: str) -> str:
@@ -84,195 +62,133 @@ def mask_contact_info(text: str) -> str:
     return _PHONE_MASK_RE.sub(_replace_phone, masked)
 
 
-def _has_contact_signals(text: str) -> bool:
-    """Return True if text appears to contain a phone number or email address."""
-    if not text:
+def is_text_safe_for_gemini(masked_text: str) -> bool:
+    """Verify that masked text contains no residual email '@' or unmasked >=7-digit contact numbers."""
+    if not (masked_text or "").strip():
         return False
-    if "@" in text or _COMPACT_EMAIL_RE.search(text):
-        return True
-    for m in _PHONE_MASK_RE.finditer(text):
+    if "@" in masked_text:
+        return False
+    for m in re.finditer(r"\b\d[\d\s\-/]{5,14}\d\b", masked_text):
         digits = re.sub(r"\D", "", m.group(0))
         if len(digits) >= 7 and not _BOOKING_ID_RE.match(digits):
-            return True
-    return False
+            return False
+    return True
 
 
-def extract_ocr_word_boxes(image: np.ndarray) -> List[OcrWordBox]:
-    """Extract word bounding boxes in original crop coordinates using Tesseract."""
-    if image is None or image.size == 0:
-        return []
-    orig_h, orig_w = image.shape[:2]
-    upscaled = resize_for_ocr(image)
-    up_h, up_w = upscaled.shape[:2]
-    scale_x = up_w / float(max(1, orig_w))
-    scale_y = up_h / float(max(1, orig_h))
-
-    gray = cv2.cvtColor(upscaled, cv2.COLOR_BGR2GRAY) if len(upscaled.shape) == 3 else upscaled
-    data = pytesseract.image_to_data(
-        gray,
-        lang="eng",
-        config="--oem 3 --psm 6",
-        output_type=pytesseract.Output.DICT,
-    )
-    boxes: List[OcrWordBox] = []
-    texts = data.get("text", [])
-    for i, raw_tok in enumerate(texts):
-        tok = (raw_tok or "").strip()
-        if not tok:
-            continue
-        x = int(round(int(data["left"][i]) / scale_x))
-        y = int(round(int(data["top"][i]) / scale_y))
-        w = int(round(int(data["width"][i]) / scale_x))
-        h = int(round(int(data["height"][i]) / scale_y))
-        if w > 0 and h > 0:
-            boxes.append(OcrWordBox(text=tok, x=x, y=y, w=w, h=h))
-    return boxes
-
-
-def _is_valid_box(box: OcrWordBox, img_w: int, img_h: int) -> bool:
-    return (
-        box.w > 0
-        and box.h > 0
-        and box.x >= 0
-        and box.y >= 0
-        and box.x < img_w
-        and box.y < img_h
-    )
-
-
-def _find_contact_box_indices(word_boxes: List[OcrWordBox]) -> set[int]:
-    """Identify indices of word boxes that contain or form part of phone/email contacts."""
-    hit_indices: set[int] = set()
-    n = len(word_boxes)
-
-    # 1. Single-token checks
-    for i, wb in enumerate(word_boxes):
-        tok = wb.text.strip()
-        digits = re.sub(r"\D", "", tok)
-        if "@" in tok or _COMPACT_EMAIL_RE.search(tok):
-            hit_indices.add(i)
-            continue
-        if len(digits) >= 7 and not _BOOKING_ID_RE.match(digits):
-            hit_indices.add(i)
-            continue
-        if re.match(r"^(?:\+91|0091|0832)$", re.sub(r"[\s\-()]", "", tok)):
-            hit_indices.add(i)
-
-    # 2. Multi-token / cross-line sliding window (handles split phones & spaced emails)
-    max_window = 8
-    for start in range(n):
-        joined_space = ""
-        joined_compact = ""
-        for end in range(start, min(n, start + max_window)):
-            tok = word_boxes[end].text.strip()
-            joined_space = f"{joined_space} {tok}".strip()
-            joined_compact += tok
-            if end == start:
-                continue
-
-            if _COMPACT_EMAIL_RE.search(joined_compact):
-                # Only treat multi-token span as a split/spaced email if tokens look like email fragments (not unrelated prose)
-                if all(
-                    len(word_boxes[k].text.strip()) <= 2
-                    or "@" in word_boxes[k].text
-                    or "." in word_boxes[k].text
-                    for k in range(start, end + 1)
-                ):
-                    hit_indices.update(range(start, end + 1))
-                continue
-
-            digits_compact = re.sub(r"\D", "", joined_compact)
-            # Only treat as a split phone span if tokens in the span are primarily numeric/phone punctuation
-            non_phone_alpha = re.findall(r"[A-Za-z]{3,}", joined_space)
-            if (
-                not non_phone_alpha
-                and 7 <= len(digits_compact) <= 14
-                and not _BOOKING_ID_RE.match(digits_compact)
-                and _PHONE_MASK_RE.search(joined_space)
-            ):
-                hit_indices.update(range(start, end + 1))
-
-    return hit_indices
-
-
-def prepare_redacted_image(
-    crop_image: Optional[np.ndarray],
-    ocr_text: str,
-    word_box_fn: Optional[Callable[[np.ndarray], List[OcrWordBox]]] = None,
-) -> ImageRedactionResult:
-    """Create a redacted copy of crop_image for Gemini, or fail closed to text-only."""
-    if crop_image is None or crop_image.size == 0:
-        return ImageRedactionResult(
-            redacted_image=None,
-            image_redacted=False,
-            redacted_regions_count=0,
-            text_only_fallback=False,
-            reason=None,
-        )
-
-    img_h, img_w = crop_image.shape[:2]
-    extractor = word_box_fn or extract_ocr_word_boxes
+def git_persist_execution_marker(state_path: Path, edition_date: str) -> bool:
+    """Commit and push the execution marker to Git before any Gemini API call."""
     try:
-        word_boxes = extractor(crop_image)
-    except Exception:
-        return ImageRedactionResult(
-            redacted_image=None,
-            image_redacted=False,
-            redacted_regions_count=0,
-            text_only_fallback=True,
-            reason="ocr_word_box_extraction_failed_text_only_fallback",
+        repo_root = state_path.resolve().parents[2]
+        rel_path = state_path.resolve().relative_to(repo_root).as_posix()
+        subprocess.run(
+            ["git", "add", rel_path],
+            cwd=str(repo_root),
+            check=True,
+            capture_output=True,
+            text=True,
         )
-
-    if not word_boxes:
-        return ImageRedactionResult(
-            redacted_image=None,
-            image_redacted=False,
-            redacted_regions_count=0,
-            text_only_fallback=True,
-            reason="no_ocr_word_boxes_text_only_fallback",
+        diff = subprocess.run(
+            ["git", "diff", "--cached", "--quiet", "--", rel_path],
+            cwd=str(repo_root),
+            capture_output=True,
         )
-
-    contact_indices = _find_contact_box_indices(word_boxes)
-    if _has_contact_signals(ocr_text) and not contact_indices:
-        # Fail closed: text has contacts but we could not locate them in image boxes
-        return ImageRedactionResult(
-            redacted_image=None,
-            image_redacted=False,
-            redacted_regions_count=0,
-            text_only_fallback=True,
-            reason="contact_detected_but_boxes_not_located_text_only_fallback",
-        )
-
-    for idx in contact_indices:
-        if not _is_valid_box(word_boxes[idx], img_w, img_h):
-            return ImageRedactionResult(
-                redacted_image=None,
-                image_redacted=False,
-                redacted_regions_count=0,
-                text_only_fallback=True,
-                reason="invalid_contact_bounding_box_text_only_fallback",
+        if diff.returncode != 0:
+            subprocess.run(
+                ["git", "commit", "-m", f"chore(state): mark gemini shadow started for {edition_date} [skip ci]"],
+                cwd=str(repo_root),
+                check=True,
+                capture_output=True,
+                text=True,
             )
+            subprocess.run(
+                ["git", "push"],
+                cwd=str(repo_root),
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+        return True
+    except Exception as exc:
+        logger.warning("Failed to durably persist Gemini execution marker for %s: %s", edition_date, exc)
+        return False
 
-    # Always draw on a separate copy; never mutate crop_image
-    redacted = crop_image.copy()
-    fill_color: Any = (0, 0, 0) if len(redacted.shape) == 3 else 0
-    for idx in sorted(contact_indices):
-        wb = word_boxes[idx]
-        pad_x = max(8, int(wb.w * 0.15))
-        pad_y = max(6, int(wb.h * 0.25))
-        x1 = max(0, wb.x - pad_x)
-        y1 = max(0, wb.y - pad_y)
-        x2 = min(img_w, wb.x + wb.w + pad_x)
-        y2 = min(img_h, wb.y + wb.h + pad_y)
-        cv2.rectangle(redacted, (x1, y1), (x2, y2), fill_color, thickness=-1)
 
-    return ImageRedactionResult(
-        redacted_image=redacted,
-        image_redacted=True,
-        redacted_regions_count=len(contact_indices),
-        text_only_fallback=False,
-        reason=None,
-    )
+class GeminiExecutionGuard:
+    """Durable per-edition execution guard preventing duplicate or retried Gemini runs."""
+
+    def __init__(
+        self,
+        state_path: Path,
+        persist_fn: Optional[Callable[[Path, str], bool]] = None,
+    ) -> None:
+        self.state_path = state_path
+        self.persist_fn = persist_fn or git_persist_execution_marker
+
+    def load_state(self) -> Dict[str, Any]:
+        if not self.state_path.exists():
+            return {"editions": {}}
+        try:
+            data = json.loads(self.state_path.read_text(encoding="utf-8"))
+            if isinstance(data, dict) and isinstance(data.get("editions"), dict):
+                return data
+        except (OSError, json.JSONDecodeError):
+            pass
+        return {"editions": {}}
+
+    def save_state(self, state: Dict[str, Any]) -> None:
+        self.state_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = self.state_path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        tmp.replace(self.state_path)
+
+    def try_acquire(self, edition_date: str, model: str) -> tuple[bool, str]:
+        """Acquire exclusive per-edition lock and durably persist 'started' before any API call.
+
+        Cannot be bypassed by --force, manual dispatch, or reruns.
+        Interrupted ('started') or 'failed' executions remain blocked from automatic retry.
+        """
+        state = self.load_state()
+        existing = state["editions"].get(edition_date)
+        if isinstance(existing, dict) and existing.get("status") in {"started", "completed", "failed"}:
+            return False, f"blocked_existing_status_{existing.get('status')}"
+
+        now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        state["editions"][edition_date] = {
+            "editionDate": edition_date,
+            "status": "started",
+            "startedAt": now_iso,
+            "finishedAt": None,
+            "model": model,
+            "requestsAttempted": 0,
+            "requestsSucceeded": 0,
+        }
+        self.save_state(state)
+
+        if not self.persist_fn(self.state_path, edition_date):
+            return False, "marker_persistence_failed"
+
+        return True, "acquired"
+
+    def mark_finished(
+        self,
+        edition_date: str,
+        status: str,
+        requests_attempted: int,
+        requests_succeeded: int,
+        persist: bool = False,
+    ) -> None:
+        """Record final 'completed' or 'failed' status without storing any API keys or PII."""
+        if status not in {"completed", "failed"}:
+            status = "failed"
+        state = self.load_state()
+        entry = state["editions"].setdefault(edition_date, {"editionDate": edition_date})
+        entry["status"] = status
+        entry["finishedAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        entry["requestsAttempted"] = int(requests_attempted)
+        entry["requestsSucceeded"] = int(requests_succeeded)
+        self.save_state(state)
+        if persist:
+            self.persist_fn(self.state_path, edition_date)
 
 
 @dataclass(frozen=True)
@@ -308,10 +224,11 @@ def compare_with_classifier(existing_review_status: str, gemini_classification: 
 
 def select_shadow_candidates(
     candidates: List[Dict[str, Any]],
-    max_requests: int = 15,
+    max_requests: int = HARD_MAX_GEMINI_REQUESTS,
 ) -> List[Dict[str, Any]]:
-    """Prioritize review_required and conflicting/borderline candidates within request cap."""
-    if max_requests <= 0:
+    """Prioritize review_required and conflicting/borderline candidates within hard request cap."""
+    capped = min(HARD_MAX_GEMINI_REQUESTS, max(0, int(max_requests)))
+    if capped <= 0:
         return []
 
     eligible = [c for c in candidates if not c.get("isDuplicate")]
@@ -334,20 +251,7 @@ def select_shadow_candidates(
         or any(w in (c.get("fullOcrText") or "").lower() for w in ("wanted", "required", "hiring", "vacancy"))
     ]
     shortlisted.sort(key=_priority)
-    return shortlisted[:max_requests]
-
-
-def _encode_crop_jpeg(crop: Optional[np.ndarray], max_dim: int = 1024) -> Optional[str]:
-    if crop is None or crop.size == 0:
-        return None
-    h, w = crop.shape[:2]
-    if max(h, w) > max_dim:
-        scale = max_dim / float(max(h, w))
-        crop = cv2.resize(crop, (max(1, int(w * scale)), max(1, int(h * scale))), interpolation=cv2.INTER_AREA)
-    ok, buf = cv2.imencode(".jpg", crop, [int(cv2.IMWRITE_JPEG_QUALITY), 85])
-    if not ok:
-        return None
-    return base64.b64encode(buf.tobytes()).decode("ascii")
+    return shortlisted[:capped]
 
 
 def _parse_gemini_json(raw_text: str) -> Optional[GeminiAnalysis]:
@@ -394,27 +298,27 @@ def _parse_gemini_json(raw_text: str) -> Optional[GeminiAnalysis]:
 
 
 class GeminiShadowAnalyzer:
-    """Optional shadow-mode Gemini analyzer using the official REST API."""
+    """Optional text-only shadow-mode Gemini analyzer with strict 10-request cap and zero retries."""
 
     def __init__(
         self,
         api_key: Optional[str],
         model: str = DEFAULT_GEMINI_MODEL,
-        max_requests: int = 15,
+        max_requests: int = HARD_MAX_GEMINI_REQUESTS,
         timeout_seconds: int = GEMINI_TIMEOUT_SECONDS,
-        max_retries: int = GEMINI_MAX_RETRIES,
         session: Optional[requests.Session] = None,
-        word_box_fn: Optional[Callable[[np.ndarray], List[OcrWordBox]]] = None,
     ) -> None:
         self.api_key = (api_key or "").strip() or None
         self.model = (model or DEFAULT_GEMINI_MODEL).strip()
-        self.max_requests = max(0, int(max_requests))
+        self.max_requests = min(HARD_MAX_GEMINI_REQUESTS, max(0, int(max_requests)))
         self.timeout_seconds = timeout_seconds
-        self.max_retries = max_retries
         self.session = session or requests.Session()
-        self.word_box_fn = word_box_fn
-        self.requests_made = 0
+        self.requests_attempted = 0
+        self.requests_succeeded = 0
+        self.requests_skipped = 0
+        self.requests_failed = 0
         self.quota_exhausted = False
+        self._attempted_ids: set[str] = set()
 
     @property
     def enabled(self) -> bool:
@@ -423,35 +327,38 @@ class GeminiShadowAnalyzer:
     def analyze_candidate(
         self,
         ocr_text: str,
-        crop_image: Optional[np.ndarray] = None,
+        crop_image: Any = None,  # Ignored: images are never encoded or transmitted to Gemini
         section_heading: Optional[str] = None,
+        candidate_id: Optional[str] = None,
     ) -> tuple[Optional[GeminiAnalysis], Optional[str], Dict[str, Any]]:
-        """Analyze one masked/redacted advertisement. Never raises and never sends unredacted images."""
+        """Analyze one masked advertisement text. Never transmits images and never retries."""
+        del crop_image  # Explicitly discard any image input
         privacy_meta: Dict[str, Any] = {
-            "imageRedacted": False,
-            "redactedRegionsCount": 0,
             "imageSent": False,
-            "textOnlyFallback": False,
-            "fallbackReason": None,
+            "textMasked": True,
         }
         if not self.enabled:
+            self.requests_skipped += 1
             return None, "disabled_or_missing_api_key", privacy_meta
+        if candidate_id and candidate_id in self._attempted_ids:
+            self.requests_skipped += 1
+            return None, "duplicate_candidate_attempt_blocked", privacy_meta
         if self.quota_exhausted:
+            self.requests_skipped += 1
             return None, "quota_exhausted_skipped", privacy_meta
-        if self.requests_made >= self.max_requests:
+        if self.requests_attempted >= self.max_requests:
+            self.requests_skipped += 1
             return None, "max_requests_limit_reached", privacy_meta
 
         masked_text = mask_contact_info(ocr_text)
         masked_heading = mask_contact_info(section_heading or "") or "Unknown"
 
-        redaction = prepare_redacted_image(crop_image, ocr_text, word_box_fn=self.word_box_fn)
-        privacy_meta["imageRedacted"] = redaction.image_redacted
-        privacy_meta["redactedRegionsCount"] = redaction.redacted_regions_count
-        privacy_meta["textOnlyFallback"] = redaction.text_only_fallback
-        privacy_meta["fallbackReason"] = redaction.reason
+        if not is_text_safe_for_gemini(masked_text):
+            self.requests_skipped += 1
+            return None, "skipped_unsafe_or_empty_ocr_text", privacy_meta
 
-        if not masked_text.strip() and redaction.redacted_image is None:
-            return None, "skipped_no_safe_text_or_redacted_image", privacy_meta
+        if candidate_id:
+            self._attempted_ids.add(candidate_id)
 
         prompt = (
             "You are analyzing a single Indian newspaper classified advertisement from Goa (O Heraldo).\n"
@@ -469,15 +376,8 @@ class GeminiShadowAnalyzer:
             "location (string|null), requirements_summary (string|null), confidence (0..1), reason (short string)."
         )
 
-        parts: List[Dict[str, Any]] = [{"text": prompt}]
-        if redaction.redacted_image is not None:
-            encoded_img = _encode_crop_jpeg(redaction.redacted_image)
-            if encoded_img:
-                parts.append({"inline_data": {"mime_type": "image/jpeg", "data": encoded_img}})
-                privacy_meta["imageSent"] = True
-
         payload = {
-            "contents": [{"parts": parts}],
+            "contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {
                 "temperature": 0.0,
                 "responseMimeType": "application/json",
@@ -489,60 +389,62 @@ class GeminiShadowAnalyzer:
             "x-goog-api-key": self.api_key,
         }
 
-        last_err = "unknown_error"
-        for attempt in range(self.max_retries + 1):
-            self.requests_made += 1
-            try:
-                resp = self.session.post(
-                    url,
-                    headers=headers,
-                    json=payload,
-                    timeout=self.timeout_seconds,
-                )
-            except requests.Timeout:
-                last_err = "timeout"
-            except requests.RequestException as exc:
-                last_err = f"request_error:{type(exc).__name__}"
-            else:
-                if resp.status_code == 429:
-                    body_low = (resp.text or "").lower()
-                    if "quota" in body_low or "resource_exhausted" in body_low:
-                        self.quota_exhausted = True
-                        return None, "quota_exhausted", privacy_meta
-                    last_err = "rate_limited_429"
-                elif resp.status_code >= 500:
-                    last_err = f"server_error_{resp.status_code}"
-                elif resp.status_code != 200:
-                    return None, f"http_error_{resp.status_code}", privacy_meta
-                else:
-                    try:
-                        body = resp.json()
-                        cand_text = body["candidates"][0]["content"]["parts"][0]["text"]
-                    except (ValueError, KeyError, IndexError, TypeError):
-                        return None, "malformed_api_envelope", privacy_meta
-                    parsed = _parse_gemini_json(cand_text)
-                    if parsed is None:
-                        return None, "invalid_structured_json", privacy_meta
-                    return parsed, None, privacy_meta
+        # Strictly 1 HTTP attempt per candidate (zero automatic retries)
+        self.requests_attempted += 1
+        try:
+            resp = self.session.post(
+                url,
+                headers=headers,
+                json=payload,
+                timeout=self.timeout_seconds,
+            )
+        except requests.Timeout:
+            self.requests_failed += 1
+            return None, "timeout", privacy_meta
+        except requests.RequestException as exc:
+            self.requests_failed += 1
+            return None, f"request_error:{type(exc).__name__}", privacy_meta
 
-            if attempt < self.max_retries and self.requests_made < self.max_requests:
-                time.sleep(min(2.0, 0.5 * (attempt + 1)))
-            else:
-                break
+        if resp.status_code == 429:
+            self.requests_failed += 1
+            self.quota_exhausted = True
+            return None, "rate_limited_or_quota_exhausted", privacy_meta
+        if resp.status_code != 200:
+            self.requests_failed += 1
+            return None, f"http_error_{resp.status_code}", privacy_meta
 
-        return None, last_err, privacy_meta
+        try:
+            body = resp.json()
+            cand_text = body["candidates"][0]["content"]["parts"][0]["text"]
+        except (ValueError, KeyError, IndexError, TypeError):
+            self.requests_failed += 1
+            return None, "malformed_api_envelope", privacy_meta
+
+        parsed = _parse_gemini_json(cand_text)
+        if parsed is None:
+            self.requests_failed += 1
+            return None, "invalid_structured_json", privacy_meta
+
+        self.requests_succeeded += 1
+        return parsed, None, privacy_meta
 
 
 def run_shadow_analysis(
     candidates: List[Dict[str, Any]],
-    crops_by_region_id: Dict[str, np.ndarray],
     analyzer: GeminiShadowAnalyzer,
     edition_date: str,
     output_dir: Path,
+    guard: Optional[GeminiExecutionGuard] = None,
 ) -> Optional[Path]:
-    """Run shadow-mode Gemini analysis on shortlisted candidates and save non-sensitive diagnostics."""
+    """Run text-only shadow-mode Gemini analysis on shortlisted candidates and save diagnostics."""
     if not analyzer.enabled:
         return None
+
+    if guard is not None:
+        acquired, reason = guard.try_acquire(edition_date, analyzer.model)
+        if not acquired:
+            logger.info("Gemini shadow execution skipped by guard for %s: %s", edition_date, reason)
+            return None
 
     shortlist = select_shadow_candidates(candidates, max_requests=analyzer.max_requests)
     results: List[Dict[str, Any]] = []
@@ -554,69 +456,102 @@ def run_shadow_analysis(
         "skippedOrErrors": 0,
     }
 
-    for cand in shortlist:
-        rid = cand["regionId"]
-        crop = crops_by_region_id.get(rid)
-        raw_text = cand.get("fullOcrText") or cand.get("ocrPreview") or ""
-        analysis, err, privacy_meta = analyzer.analyze_candidate(
-            ocr_text=raw_text,
-            crop_image=crop,
-            section_heading=cand.get("sectionHeading"),
-        )
-        if analysis is None:
-            counts["skippedOrErrors"] += 1
+    try:
+        for cand in shortlist:
+            rid = cand["regionId"]
+            raw_text = cand.get("fullOcrText") or cand.get("ocrPreview") or ""
+            analysis, err, privacy_meta = analyzer.analyze_candidate(
+                ocr_text=raw_text,
+                section_heading=cand.get("sectionHeading"),
+                candidate_id=rid,
+            )
+            if analysis is None:
+                counts["skippedOrErrors"] += 1
+                results.append({
+                    "regionId": rid,
+                    "pageNumber": cand.get("pageNumber"),
+                    "existingStatus": cand.get("reviewStatus"),
+                    "existingCategory": cand.get("adCategory"),
+                    "maskedOcrPreview": mask_contact_info(raw_text)[:300],
+                    "imageSent": False,
+                    "privacy": privacy_meta,
+                    "gemini": None,
+                    "diagnostic": "Skipped",
+                    "skipReason": err,
+                })
+                continue
+
+            diag = compare_with_classifier(cand.get("reviewStatus", ""), analysis.classification)
+            counts[diag] = counts.get(diag, 0) + 1
             results.append({
                 "regionId": rid,
                 "pageNumber": cand.get("pageNumber"),
                 "existingStatus": cand.get("reviewStatus"),
                 "existingCategory": cand.get("adCategory"),
                 "maskedOcrPreview": mask_contact_info(raw_text)[:300],
+                "imageSent": False,
                 "privacy": privacy_meta,
-                "gemini": None,
-                "diagnostic": "Skipped",
-                "skipReason": err,
+                "gemini": {
+                    "classification": analysis.classification,
+                    "is_recruitment": analysis.is_recruitment,
+                    "job_title": mask_contact_info(analysis.job_title or "") or None,
+                    "company_name": mask_contact_info(analysis.company_name or "") or None,
+                    "location": analysis.location,
+                    "requirements_summary": mask_contact_info(analysis.requirements_summary or "") or None,
+                    "confidence": analysis.confidence,
+                    "reason": mask_contact_info(analysis.reason),
+                },
+                "diagnostic": diag,
+                "skipReason": None,
             })
-            continue
 
-        diag = compare_with_classifier(cand.get("reviewStatus", ""), analysis.classification)
-        counts[diag] = counts.get(diag, 0) + 1
-        results.append({
-            "regionId": rid,
-            "pageNumber": cand.get("pageNumber"),
-            "existingStatus": cand.get("reviewStatus"),
-            "existingCategory": cand.get("adCategory"),
-            "maskedOcrPreview": mask_contact_info(raw_text)[:300],
-            "privacy": privacy_meta,
-            "gemini": {
-                "classification": analysis.classification,
-                "is_recruitment": analysis.is_recruitment,
-                "job_title": mask_contact_info(analysis.job_title or "") or None,
-                "company_name": mask_contact_info(analysis.company_name or "") or None,
-                "location": analysis.location,
-                "requirements_summary": mask_contact_info(analysis.requirements_summary or "") or None,
-                "confidence": analysis.confidence,
-                "reason": mask_contact_info(analysis.reason),
-            },
-            "diagnostic": diag,
-            "skipReason": None,
-        })
+        logger.info(
+            "Gemini shadow summary (%s): attempted=%d succeeded=%d skipped=%d failed=%d",
+            edition_date,
+            analyzer.requests_attempted,
+            analyzer.requests_succeeded,
+            analyzer.requests_skipped,
+            analyzer.requests_failed,
+        )
 
-    output_dir.mkdir(parents=True, exist_ok=True)
-    out_path = output_dir / f"{edition_date}.json"
-    out_path.write_text(
-        json.dumps(
-            {
-                "editionDate": edition_date,
-                "model": analyzer.model,
-                "requestsMade": analyzer.requests_made,
-                "maxRequests": analyzer.max_requests,
-                "shortlistedCount": len(shortlist),
-                "summary": counts,
-                "results": results,
-            },
-            indent=2,
-            ensure_ascii=False,
-        ) + "\n",
-        encoding="utf-8",
-    )
-    return out_path
+        output_dir.mkdir(parents=True, exist_ok=True)
+        out_path = output_dir / f"{edition_date}.json"
+        out_path.write_text(
+            json.dumps(
+                {
+                    "editionDate": edition_date,
+                    "model": analyzer.model,
+                    "requestsAttempted": analyzer.requests_attempted,
+                    "requestsSucceeded": analyzer.requests_succeeded,
+                    "requestsSkipped": analyzer.requests_skipped,
+                    "requestsFailed": analyzer.requests_failed,
+                    "maxRequests": analyzer.max_requests,
+                    "shortlistedCount": len(shortlist),
+                    "summary": counts,
+                    "results": results,
+                },
+                indent=2,
+                ensure_ascii=False,
+            ) + "\n",
+            encoding="utf-8",
+        )
+        if guard is not None:
+            final_status = "failed" if (analyzer.requests_attempted > 0 and analyzer.requests_succeeded == 0) else "completed"
+            guard.mark_finished(
+                edition_date,
+                status=final_status,
+                requests_attempted=analyzer.requests_attempted,
+                requests_succeeded=analyzer.requests_succeeded,
+                persist=False,
+            )
+        return out_path
+    except Exception:
+        if guard is not None:
+            guard.mark_finished(
+                edition_date,
+                status="failed",
+                requests_attempted=analyzer.requests_attempted,
+                requests_succeeded=analyzer.requests_succeeded,
+                persist=False,
+            )
+        raise
