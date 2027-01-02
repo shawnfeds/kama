@@ -1,8 +1,15 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2027-01-01T09:38:36Z",
-  "latestPublicationDate": "2027-01-01",
+  "updatedAt": "2027-01-02T09:01:01Z",
+  "latestPublicationDate": "2027-01-02",
   "editions": [
+    {
+      "publicationDate": "2027-01-02",
+      "file": "editions/2027-01-02.json",
+      "jobCount": 22,
+      "adCount": 69,
+      "status": "partial"
+    },
     {
       "publicationDate": "2027-01-01",
       "file": "editions/2027-01-01.json",
